@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Promo slider: a standard carousel, so the carousel options apply -->
+<template id="s_rt_hero" name="Organic Promo Slider">
+    <section class="s_carousel_wrapper s_rt_hero p-0" data-snippet="s_rt_hero" data-name="Organic Promo Slider" data-vxml="001" data-vcss="001">
+        <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+        <div t-attf-id="rtHero{{uniq}}" class="s_carousel s_carousel_default o_carousel_pause_btn_hidden carousel slide carousel-fade d-flex flex-column-reverse" data-bs-ride="carousel" data-bs-interval="5000" role="region" aria-roledescription="carousel">
+            <button class="o_carousel_pause o_snippet_not_selectable o_not_editable o_btn_reset z-2" t-attf-aria-controls="rtHero{{uniq}}" title="Pause slides">
+                <span class="o_carousel_pause_icon oi oi-filled" data-icon="pause" aria-hidden="true"/>
+                <span class="visually-hidden">Pause slides</span>
+            </button>
+            <button class="carousel-control-prev o_not_editable" contenteditable="false" t-attf-data-bs-target="#rtHero{{uniq}}" t-attf-aria-controls="rtHero{{uniq}}_inner" data-bs-slide="prev" aria-label="Previous slide" title="Previous slide">
+                <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Previous slide</span>
+            </button>
+            <button class="carousel-control-next o_not_editable" contenteditable="false" t-attf-data-bs-target="#rtHero{{uniq}}" t-attf-aria-controls="rtHero{{uniq}}_inner" data-bs-slide="next" aria-label="Next slide" title="Next slide">
+                <span class="carousel-control-next-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Next slide</span>
+            </button>
+            <div class="carousel-indicators o_not_editable" role="tablist">
+                <button type="button" t-attf-data-bs-target="#rtHero{{uniq}}" data-bs-slide-to="0" class="active" aria-label="Slide 1 of 3" role="tab" t-attf-aria-controls="rtHero{{uniq}}_1" aria-selected="true"/>
+                <button type="button" t-attf-data-bs-target="#rtHero{{uniq}}" data-bs-slide-to="1" aria-label="Slide 2 of 3" role="tab" t-attf-aria-controls="rtHero{{uniq}}_2" aria-selected="false"/>
+                <button type="button" t-attf-data-bs-target="#rtHero{{uniq}}" data-bs-slide-to="2" aria-label="Slide 3 of 3" role="tab" t-attf-aria-controls="rtHero{{uniq}}_3" aria-selected="false"/>
+            </div>
+            <div class="carousel-inner" t-attf-id="rtHero{{uniq}}_inner" aria-live="off">
+                <div class="carousel-item active oe_img_bg o_bg_img_center pt48 pb48" style="background-image: url('/theme_rt_organic_food/static/src/img/hero_honey.svg');" data-name="Slide" t-attf-id="rtHero{{uniq}}_1" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row align-items-center">
+                            <div class="carousel-content col-lg-6 text-center text-lg-start">
+                                <p><span class="rt_offer">Special Offer</span></p>
+                                <h2 class="rt_hero_title mt-3">Sundarban Honey</h2>
+                                <p class="mt-3"><span class="rt_old_price me-3">950</span> <span class="rt_new_price">850</span></p>
+                                <p class="lead">Raw forest honey, collected by hand and never heated.</p>
+                                <p><a href="/shop" class="btn btn-primary btn-lg">Order Now</a></p>
+                            </div>
+                            <div class="col-lg-6 text-center">
+                                <img class="rt_hero_img" src="/theme_rt_organic_food/static/src/img/products/honey_sundarban.png" alt="Sundarban Honey jar"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item oe_img_bg o_bg_img_center pt48 pb48" style="background-image: url('/theme_rt_organic_food/static/src/img/hero_fresh.svg');" data-name="Slide" t-attf-id="rtHero{{uniq}}_2" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row align-items-center">
+                            <div class="carousel-content col-lg-6 text-center text-lg-start">
+                                <p class="text-uppercase fw-bold" style="letter-spacing: .15em;">Back to nature</p>
+                                <h2 class="rt_hero_title">Safe food at your doorstep</h2>
+                                <p class="lead mt-3">Honey, ghee, oils, rice and spices from farms we know by name.</p>
+                                <p><a href="/shop" class="btn btn-primary btn-lg">Shop Organic</a></p>
+                            </div>
+                            <div class="col-lg-6 text-center">
+                                <img class="rt_hero_img" src="/theme_rt_organic_food/static/src/img/products/ghee_cow.png" alt="Pure cow ghee jar"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item oe_img_bg o_bg_img_center pt48 pb48" style="background-image: url('/theme_rt_organic_food/static/src/img/hero_green.svg');" data-name="Slide" t-attf-id="rtHero{{uniq}}_3" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row align-items-center">
+                            <div class="carousel-content col-lg-6 text-center text-lg-start">
+                                <p><span class="rt_offer">15 Years of Trust</span></p>
+                                <h2 class="rt_hero_title mt-3">Superfoods for every day</h2>
+                                <p class="lead mt-3">Moringa, chia and black seed, packed fresh in small batches.</p>
+                                <p><a href="/shop" class="btn btn-primary btn-lg">Discover More</a></p>
+                            </div>
+                            <div class="col-lg-6 text-center">
+                                <img class="rt_hero_img" src="/theme_rt_organic_food/static/src/img/products/powder_moringa.png" alt="Moringa powder pouch"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Round category icons, linked to the shop categories -->
+<template id="s_rt_categories" name="Organic Categories">
+    <section class="s_rt_categories pt48 pb32" data-snippet="s_rt_categories" data-name="Organic Categories">
+        <div class="container">
+            <div class="row rt_cat_row row-cols-3 row-cols-md-4 g-4 justify-content-center">
+                <t t-foreach="[('fish', 'fish_rui', 'Fish &amp; Meat'), ('ghee', 'ghee_cow', 'Ghee'), ('gift', 'gift_honey', 'Gift Items'), ('herbal', 'powder_moringa', 'Herbal &amp; Powder'), ('honey', 'honey_mustard', 'Honey'), ('nuts', 'nuts_almond', 'Nuts &amp; Seeds'), ('oil', 'oil_mustard', 'Oil')]" t-as="cat">
+                    <t t-set="categ" t-value="env.ref('theme_rt_organic_food.categ_%s' % cat[0], raise_if_not_found=False)"/>
+                    <div class="col">
+                        <a class="rt_cat" t-att-href="('/shop/category/%s' % env['ir.http']._slug(categ)) if categ else '/shop'">
+                            <div class="rt_cat_img"><img t-att-src="'/theme_rt_organic_food/static/src/img/products/%s.png' % cat[1]" t-att-alt="cat[2]"/></div>
+                            <h3 t-out="categ.name if categ else cat[2]"/>
+                            <small t-out="'%s products' % len(categ.product_tmpl_ids) if categ else 'Shop now'"/>
+                        </a>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- New products: Odoo's Tabs block (add, remove and rename tabs in the
+     editor), each tab holding a live product grid of one category. -->
+<template id="s_rt_product_tabs" name="Organic Product Tabs">
+    <section class="s_tabs_common s_tabs s_rt_product_tabs pt48 pb48" data-snippet="s_rt_product_tabs" data-name="Organic Product Tabs" data-vcss="003" data-vxml="002">
+        <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+        <div class="container">
+            <h2 class="rt_title">New Products</h2>
+            <span class="rt_title_line"/>
+            <div class="s_tabs_main o_direction_horizontal">
+                <div class="s_tabs_nav mb-3 overflow-y-hidden overflow-x-auto" data-name="Tab Header" role="navigation">
+                    <ul class="nav nav-underline flex-nowrap" role="tablist">
+                        <t t-foreach="[('1', 'Best Selling'), ('2', 'Herbal Powder'), ('3', 'Essential Oil'), ('4', 'Fish and Meat')]" t-as="tab">
+                            <li class="nav-item" role="presentation">
+                                <a t-attf-class="oe_unremovable nav-link text-break {{'active' if tab[0] == '1' else ''}}" t-attf-id="rt_tab_link_{{uniq}}_{{tab[0]}}" data-bs-toggle="tab" t-attf-href="#rt_tab_{{uniq}}_{{tab[0]}}" role="tab" t-attf-aria-controls="rt_tab_{{uniq}}_{{tab[0]}}" t-att-aria-selected="'true' if tab[0] == '1' else 'false'" t-out="tab[1]"/>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+                <div class="s_tabs_content tab-content">
+                    <t t-foreach="[('1', 'theme_rt_organic_food.public_category_root'), ('2', 'theme_rt_organic_food.categ_herbal'), ('3', 'theme_rt_organic_food.categ_oil'), ('4', 'theme_rt_organic_food.categ_fish')]" t-as="pane">
+                        <div t-attf-class="tab-pane fade {{'show active' if pane[0] == '1' else ''}}" t-attf-id="rt_tab_{{uniq}}_{{pane[0]}}" role="tabpanel" t-attf-aria-labelledby="rt_tab_link_{{uniq}}_{{pane[0]}}">
+                            <div class="oe_structure">
+                                <t t-call="theme_rt_organic_food.s_rt_products_grid" rt_categ="pane[1]" rt_no_title="True"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Why shop with us -->
+<template id="s_rt_features" name="Organic Features">
+    <section class="s_rt_features o_cc o_cc2 pt40 pb40" data-snippet="s_rt_features" data-name="Organic Features">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3"><div class="rt_feature"><img src="/theme_rt_organic_food/static/src/img/icon_organic.svg" alt=""/><div><h3>100% Organic</h3><p>No chemicals, no shortcuts.</p></div></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="rt_feature"><img src="/theme_rt_organic_food/static/src/img/icon_delivery.svg" alt=""/><div><h3>Home Delivery</h3><p>To your door, in 24 to 72 hours.</p></div></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="rt_feature"><img src="/theme_rt_organic_food/static/src/img/icon_cash.svg" alt=""/><div><h3>Cash on Delivery</h3><p>Pay when the box arrives.</p></div></div></div>
+                <div class="col-sm-6 col-lg-3"><div class="rt_feature"><img src="/theme_rt_organic_food/static/src/img/icon_quality.svg" alt=""/><div><h3>Lab Tested</h3><p>Every batch checked for purity.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Two promo banners -->
+<template id="s_rt_promo_banners" name="Organic Promo Banners">
+    <section class="s_rt_promo_banners pt32 pb32" data-snippet="s_rt_promo_banners" data-name="Organic Promo Banners">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="rt_banner" style="background-image: url('/theme_rt_organic_food/static/src/img/banner_honey.svg');">
+                        <div class="rt_banner_text">
+                            <p class="text-uppercase fw-bold mb-1" style="color: #D98E04;">Up to 15% off</p>
+                            <h3>Raw honey from the mangrove forest</h3>
+                            <p><a href="/shop" class="btn btn-primary">Shop Honey</a></p>
+                        </div>
+                        <img class="rt_banner_img" src="/theme_rt_organic_food/static/src/img/products/honey_sundarban.png" alt="Honey jar"/>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="rt_banner" style="background-image: url('/theme_rt_organic_food/static/src/img/banner_ghee.svg');">
+                        <div class="rt_banner_text">
+                            <p class="text-uppercase fw-bold mb-1" style="color: #495C29;">Slow cooked</p>
+                            <h3>Golden ghee, made the old way</h3>
+                            <p><a href="/shop" class="btn btn-primary">Shop Ghee</a></p>
+                        </div>
+                        <img class="rt_banner_img" src="/theme_rt_organic_food/static/src/img/products/ghee_buffalo.png" alt="Ghee jar"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- News and health tips -->
+<template id="s_rt_blog_cards" name="Organic Blog Cards">
+    <section class="s_rt_blog_cards pt48 pb48" data-snippet="s_rt_blog_cards" data-name="Organic Blog Cards">
+        <div class="container">
+            <h2 class="rt_title">Health Tips</h2>
+            <span class="rt_title_line"/>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="#" class="rt_post">
+                        <img src="/theme_rt_organic_food/static/src/img/blog_fresh_food.svg" alt="A bowl of fresh fruit and vegetables"/>
+                        <span class="rt_post_date">21<small>Aug</small></span>
+                        <span class="rt_post_overlay"><span class="rt_post_tag">News</span><h3>What is really on our plates?</h3></span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="rt_post">
+                        <img src="/theme_rt_organic_food/static/src/img/blog_red_rice.svg" alt="A bowl of red rice"/>
+                        <span class="rt_post_date">01<small>Oct</small></span>
+                        <span class="rt_post_overlay"><span class="rt_post_tag">Health</span><h3>Why eat red rice?</h3></span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="#" class="rt_post">
+                        <img src="/theme_rt_organic_food/static/src/img/blog_black_seed.svg" alt="A bowl of black seeds"/>
+                        <span class="rt_post_date">01<small>Oct</small></span>
+                        <span class="rt_post_overlay"><span class="rt_post_tag">Tips</span><h3>The power of black seed</h3></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Decorated collection with a live product grid -->
+<template id="s_rt_tea_showcase" name="Organic Collection Showcase">
+    <section class="s_rt_tea_showcase pt64 pb80" data-snippet="s_rt_tea_showcase" data-name="Organic Collection Showcase">
+        <img class="rt_decor rt_decor_left" src="/theme_rt_organic_food/static/src/img/decor_tea_left.svg" alt=""/>
+        <img class="rt_decor rt_decor_right" src="/theme_rt_organic_food/static/src/img/decor_tea_right.svg" alt=""/>
+        <img class="rt_wave" src="/theme_rt_organic_food/static/src/img/decor_wave.svg" alt=""/>
+        <div class="container">
+            <h2 class="rt_title">Fresh Handcrafted Tea Collection</h2>
+            <span class="rt_title_line"/>
+            <p class="rt_subtitle">Garden fresh tea leaves from the hills, packed the day they are dried.</p>
+            <div class="oe_structure">
+                <t t-call="theme_rt_organic_food.s_rt_products_grid" rt_categ="'theme_rt_organic_food.categ_tea'" rt_no_title="True" rt_columns="'4'"/>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Order by phone band -->
+<template id="s_rt_cta" name="Organic Call to Action">
+    <section class="s_rt_cta pt32 pb32" data-snippet="s_rt_cta" data-name="Organic Call to Action">
+        <div class="container">
+            <div class="rt_cta_box o_cc o_cc5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="/theme_rt_organic_food/static/src/img/icon_phone.svg" alt=""/>
+                    <div>
+                        <h3 class="h4 mb-1">Prefer to order by phone?</h3>
+                        <p class="mb-0">Call us from 9 am to 9 pm, seven days a week.</p>
+                    </div>
+                </div>
+                <p class="mb-0"><a href="tel:+8809600000000" class="btn btn-primary btn-lg">+880 9600 000000</a></p>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Title banner for inner pages -->
+<template id="s_rt_page_banner" name="Organic Page Banner">
+    <section class="s_rt_page_banner oe_img_bg o_bg_img_center pt48 pb48" data-snippet="s_rt_page_banner" data-name="Organic Page Banner"
+             style="background-image: url('/theme_rt_organic_food/static/src/img/hero_green.svg');">
+        <div class="container">
+            <h1 class="display-5">Page Title</h1>
+        </div>
+    </section>
+</template>
+
+<!-- Story with picture -->
+<template id="s_rt_about" name="Organic Story">
+    <section class="s_rt_about pt64 pb64" data-snippet="s_rt_about" data-name="Organic Story">
+        <div class="container">
+            <div class="row align-items-center gx-4 gy-5">
+                <div class="col-lg-6">
+                    <img src="/theme_rt_organic_food/static/src/img/blog_fresh_food.svg" class="img-fluid rounded-4 shadow" alt="Fresh food from our farms"/>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-3">Safe food, from farms we know</h2>
+                    <p class="lead">We started with one jar of honey and a promise: nothing on our shelf that we would not give our own family.</p>
+                    <p>Today we work with beekeepers, dairy farmers and growers across the country. Every product is tested, packed in small batches and delivered fresh to your door.</p>
+                    <p><a href="/shop" class="btn btn-primary">Visit the Shop</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+</odoo>

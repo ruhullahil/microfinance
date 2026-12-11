@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Card design for the dynamic Products snippets ("Organic Food Cards" in the
+     Template option): image, discount and ribbon badges, name, price, weight
+     (the "Weight" attribute that creates no variant) and Add to Cart. -->
+<template id="dynamic_filter_template_product_product_rt_organic" name="Organic Food Cards"
+          data-number-of-elements="5" data-number-of-elements-sm="2" data-number-of-elements-fetch="12">
+    <t t-foreach="records" t-as="data">
+        <t t-set="product" t-value="data['_record']"/>
+        <t t-set="product_template" t-value="product if not product.is_product_variant else product.product_tmpl_id"/>
+        <t t-set="product_variant" t-value="product if product.is_product_variant else product_template._create_first_product_variant()"/>
+        <t t-set="weight" t-value="product_template.attribute_line_ids.filtered(lambda l: l.attribute_id.name == 'Weight' and l.attribute_id.create_variant == 'no_variant')[:1]"/>
+        <t t-set="compare" t-value="data.get('compare_list_price') or (data.get('list_price') if data.get('has_discounted_price') else 0) or product_template.compare_list_price"/>
+        <div class="rt_card oe_product_cart" role="article" t-att-aria-label="product_template.name"
+             t-att-data-publish="product.website_published and 'on' or 'off'">
+            <a t-att-href="product.website_url" class="rt_card_img">
+                <div class="rt_card_badges">
+                    <span t-if="compare and data.get('price') and compare &gt; data['price']"
+                          t-out="'-' + str(round(100 - data['price'] * 100 / compare)) + '%'"/>
+                    <span t-if="product_template.website_ribbon_id" class="rt_ribbon" t-out="product_template.website_ribbon_id.name"/>
+                </div>
+                <img t-if="data.get('is_sample')" t-att-src="data.get('image_512')" t-att-alt="product_template.name" loading="lazy"/>
+                <img t-else="" t-att-src="'/web/image/product.template/%s/image_512' % product_template.id" t-att-alt="product_template.name" loading="lazy"/>
+            </a>
+            <h3 class="rt_card_name"><a t-att-href="product.website_url" t-out="product_template.name"/></h3>
+            <div class="rt_card_price">
+                <t t-call="website_sale.price_dynamic_filter_template_product_product"/>
+            </div>
+            <div t-if="weight" class="rt_card_unit" t-out="', '.join(weight.value_ids.mapped('name'))"/>
+            <div class="oe_website_sale rt_card_actions">
+                <button t-if="not data.get('is_sample') and product_variant._website_show_quick_add()"
+                        name="add_to_cart" class="btn btn-sm" title="Add to Cart"
+                        t-att-data-product-id="product_variant.id"
+                        t-att-data-product-selected="product.is_product_variant"
+                        t-att-data-product-template-id="product_template.id"
+                        t-att-data-product-type="product.type"
+                        t-att-data-show-quantity="is_view_active('website_sale.product_quantity')">Add to Cart</button>
+                <a t-else="" t-att-href="product.website_url" class="btn btn-sm">View</a>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- Sample cards shown in the editor's block dialog. The editor removes
+     .s_dialog_preview when the block is dropped, and the theme removes it when
+     it renders its pages, so live products replace them. -->
+<template id="rt_preview_cards" name="Organic Food preview cards">
+    <div class="s_dialog_preview row g-3 py-3">
+        <t t-foreach="[('honey_sundarban', 'Sundarban Honey', '850'), ('ghee_cow', 'Pure Cow Ghee', '1,200'), ('oil_mustard', 'Mustard Oil', '320'), ('rice_red', 'Red Aush Rice', '160'), ('powder_moringa', 'Moringa Powder', '250'), ('nuts_almond', 'Almonds', '550')]" t-as="p">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="rt_card">
+                    <span class="rt_card_img"><img t-att-src="'/theme_rt_organic_food/static/src/img/products/%s.png' % p[0]" alt=""/></span>
+                    <h3 class="rt_card_name" t-out="p[1]"/>
+                    <div class="rt_card_price" t-out="p[2]"/>
+                    <div class="rt_card_actions"><span class="btn btn-sm">Add to Cart</span></div>
+                </div>
+            </div>
+        </t>
+    </div>
+</template>
+
+<!-- Grid section, preconfigured so it renders without the editor: products of
+     one category (rt_categ, an xml id; the "Organic" root by default), the
+     Organic Food card, 6 columns. -->
+<template id="s_rt_products_grid_template" inherit_id="website_sale.s_dynamic_snippet_product_grid_template" primary="True">
+    <section id="main_section" position="attributes">
+        <attribute name="t-att-data-grid-columns">rt_columns or '6'</attribute>
+        <attribute name="t-att-data-mobile-columns">'2'</attribute>
+        <attribute name="t-att-data-number-of-records">rt_limit or '12'</attribute>
+        <attribute name="t-att-data-filter-id">env.ref('website_sale.dynamic_filter_all_products').id</attribute>
+        <attribute name="data-template-key">theme_rt_organic_food.dynamic_filter_template_product_product_rt_organic</attribute>
+        <attribute name="t-att-data-product-category-id">(env.ref(rt_categ or 'theme_rt_organic_food.public_category_root', raise_if_not_found=False) or env['product.public.category']).id or 'all'</attribute>
+    </section>
+    <xpath expr="//section[contains(@t-attf-class, 's_dynamic_snippet_title')]" position="attributes">
+        <attribute name="t-attf-class">{{'d-none' if rt_no_title else 'd-flex'}} justify-content-between flex-column flex-md-row s_dynamic_snippet_title oe_unremovable oe_unmovable mb-lg-0 pb-3 pb-md-0 s_col_no_resize</attribute>
+    </xpath>
+</template>
+
+<!-- Carousel section, same defaults, 5 cards per slide -->
+<template id="s_rt_products_carousel_template" inherit_id="website.s_dynamic_snippet_template" primary="True">
+    <section id="main_section" position="attributes">
+        <attribute name="t-att-data-number-of-records">rt_limit or '12'</attribute>
+        <attribute name="data-number-of-elements">5</attribute>
+        <attribute name="data-number-of-elements-small-devices">2</attribute>
+        <attribute name="t-att-data-filter-id">env.ref('website_sale.dynamic_filter_all_products').id</attribute>
+        <attribute name="data-template-key">theme_rt_organic_food.dynamic_filter_template_product_product_rt_organic</attribute>
+        <attribute name="t-att-data-product-category-id">(env.ref(rt_categ or 'theme_rt_organic_food.public_category_root', raise_if_not_found=False) or env['product.public.category']).id or 'all'</attribute>
+    </section>
+</template>
+
+<!-- Live product grid -->
+<template id="s_rt_products_grid" inherit_id="website_sale.s_dynamic_snippet_products_grid" primary="True" name="Organic Products Grid">
+    <xpath expr="//t[@t-call='website_sale.s_dynamic_snippet_product_grid_template']" position="attributes">
+        <attribute name="t-call">theme_rt_organic_food.s_rt_products_grid_template</attribute>
+        <attribute name="snippet_classes">'oe_website_sale o_dynamic_carousel_snippet s_dynamic_snippet_products o_carousel_multi_items s_product_product_rt_organic s_rt_products rt_cards rt_cards_hover'</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_title']" position="attributes">
+        <attribute name="t-valuef">Fresh From the Farm</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_description']" position="attributes">
+        <attribute name="t-valuef">Honey, ghee, oils, rice and more, picked for you this week.</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_button_text']" position="attributes">
+        <attribute name="t-valuef">Shop all</attribute>
+    </xpath>
+    <xpath expr="//t[@t-call='website_sale.s_dynamic_snippet_products_grid_preview_data']" position="replace">
+        <t t-call="theme_rt_organic_food.rt_preview_cards"/>
+    </xpath>
+</template>
+
+<!-- Live product carousel -->
+<template id="s_rt_products_carousel" inherit_id="website_sale.s_dynamic_snippet_products_carousel" primary="True" name="Organic Products Carousel">
+    <xpath expr="//t[@t-call='website.s_dynamic_snippet_template']" position="attributes">
+        <attribute name="t-call">theme_rt_organic_food.s_rt_products_carousel_template</attribute>
+        <attribute name="snippet_classes">'oe_website_sale o_dynamic_carousel_snippet s_dynamic_snippet_products o_carousel_multi_items s_product_product_rt_organic s_rt_products rt_cards rt_cards_hover'</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_title']" position="attributes">
+        <attribute name="t-valuef">Most Popular Products</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_description']" position="attributes">
+        <attribute name="t-valuef">Loved by families who care what they eat.</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_button_text']" position="attributes">
+        <attribute name="t-valuef">Shop all</attribute>
+    </xpath>
+    <xpath expr="//t[@t-call='website_sale.s_dynamic_snippet_products_preview_data']" position="replace">
+        <t t-call="theme_rt_organic_food.rt_preview_cards"/>
+    </xpath>
+</template>
+
+</odoo>

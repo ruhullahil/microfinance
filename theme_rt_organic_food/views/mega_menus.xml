@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- These two are ir.ui.view records, not <template>s: in a theme module a
+     <template> becomes a theme view that exists only as website copies, and the
+     editor's mega menu Template option renders its layouts with no website. -->
+
+<!-- Mega menu: six columns, each a category with its picture, a badge, its
+     first products and a "View more" link. Picked from the mega menu
+     Template option ("Organic Columns"), or created by the theme for the
+     "Organic Products" menu. Links are resolved when the menu is rendered. -->
+<record id="mega_menu_layout_organic" model="ir.ui.view">
+    <field name="name">Menu - Organic Columns</field>
+    <field name="key">theme_rt_organic_food.s_mega_menu_rt_organic</field>
+    <field name="type">qweb</field>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+    <field name="arch" type="xml">
+<t t-name="theme_rt_organic_food.s_mega_menu_rt_organic">
+    <section class="s_mega_menu_rt_organic pt24 pb24 o_colored_level o_cc o_cc1">
+        <div class="container">
+            <div class="row g-4">
+                <t t-foreach="[('herbal', 'powder_moringa', 'New'), ('nuts', 'seeds_chia', 'Hot'), ('fish', 'fish_prawn', 'Fresh'), ('oil', 'oil_coconut', 'New'), ('honey', 'honey_sundarban', 'Best'), ('ghee', 'ghee_cow', '')]" t-as="col">
+                    <t t-set="categ" t-value="env.ref('theme_rt_organic_food.categ_%s' % col[0], raise_if_not_found=False)"/>
+                    <t t-set="categ_url" t-value="('/shop/category/%s' % env['ir.http']._slug(categ)) if categ else '/shop'"/>
+                    <div class="col-6 col-md-4 col-lg-2 rt_mega_col">
+                        <a t-att-href="categ_url"><img t-att-src="'/theme_rt_organic_food/static/src/img/products/%s.png' % col[1]" t-att-alt="categ.name if categ else ''"/></a>
+                        <h6><t t-out="('Organic %s' % categ.name) if categ else 'Organic'"/><span t-if="col[2]" t-attf-class="rt_badge {{'rt_badge_hot' if col[2] == 'Hot' else 'rt_badge_best' if col[2] == 'Best' else ''}}" t-out="col[2]"/></h6>
+                        <nav class="nav flex-column">
+                            <t t-foreach="categ.product_tmpl_ids[:4] if categ else []" t-as="prod">
+                                <a class="nav-link" t-att-href="prod.website_url" t-out="prod.name"/>
+                            </t>
+                            <a class="nav-link rt_more" t-att-href="categ_url">View more...</a>
+                        </nav>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</t>
+    </field>
+</record>
+
+<!-- Mega menu: a vertical list of categories, for the narrow
+     "Browse Categories" dropdown ("Organic Category List" template). -->
+<record id="mega_menu_layout_categories" model="ir.ui.view">
+    <field name="name">Menu - Organic Category List</field>
+    <field name="key">theme_rt_organic_food.s_mega_menu_rt_categories</field>
+    <field name="type">qweb</field>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+    <field name="arch" type="xml">
+<t t-name="theme_rt_organic_food.s_mega_menu_rt_categories">
+    <section class="s_mega_menu_rt_categories py-2 o_colored_level o_cc o_cc1">
+        <nav class="nav flex-column">
+            <t t-foreach="[('honey', 'honey_mustard', 'Best'), ('ghee', 'ghee_cow', ''), ('oil', 'oil_mustard', ''), ('rice', 'rice_red', 'New'), ('herbal', 'powder_turmeric', ''), ('nuts', 'nuts_almond', ''), ('fish', 'fish_rui', 'Fresh'), ('tea', 'tea_green', ''), ('gift', 'gift_honey', 'Hot')]" t-as="row">
+                <t t-set="categ" t-value="env.ref('theme_rt_organic_food.categ_%s' % row[0], raise_if_not_found=False)"/>
+                <a t-if="categ" class="nav-link" t-att-href="'/shop/category/%s' % env['ir.http']._slug(categ)">
+                    <img t-att-src="'/theme_rt_organic_food/static/src/img/products/%s.png' % row[1]" alt=""/>
+                    <span t-out="categ.name"/>
+                    <span t-if="row[2]" t-attf-class="rt_badge {{'rt_badge_hot' if row[2] == 'Hot' else 'rt_badge_best' if row[2] == 'Best' else ''}}" t-out="row[2]"/>
+                </a>
+            </t>
+            <a class="nav-link fw-bold" href="/shop">All products</a>
+        </nav>
+    </section>
+</t>
+    </field>
+</record>
+
+</odoo>

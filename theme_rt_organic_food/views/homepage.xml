@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- The homepage is assembled from the theme snippets. When the theme is
+     applied, these calls are rendered once into plain HTML (see
+     theme.utils._rt_organic_render_pages), so every block stays editable. -->
+<template id="homepage" inherit_id="website.homepage" name="Organic Food Homepage">
+    <xpath expr="//div[@id='wrap']" position="replace">
+        <div id="wrap" class="oe_structure">
+            <t t-snippet-call="theme_rt_organic_food.s_rt_hero"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_categories"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_product_tabs"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_features"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_products_carousel"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_promo_banners"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_blog_cards"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_tea_showcase"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_products_grid"/>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

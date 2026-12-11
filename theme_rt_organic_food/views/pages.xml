@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- About Us -->
+<template id="page_about" name="About Us">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_rt_page_banner oe_img_bg o_bg_img_center pt48 pb48" data-snippet="s_rt_page_banner" data-name="Organic Page Banner"
+                     style="background-image: url('/theme_rt_organic_food/static/src/img/hero_green.svg');">
+                <div class="container"><h1 class="display-5">About Us</h1></div>
+            </section>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_about"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_features"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_blog_cards"/>
+            <t t-snippet-call="theme_rt_organic_food.s_rt_cta"/>
+        </div>
+    </t>
+</template>
+
+</odoo>

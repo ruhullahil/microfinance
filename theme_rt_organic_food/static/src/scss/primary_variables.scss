@@ -1,0 +1,60 @@
+//------------------------------------------------------------------------------
+// Organic Food: fonts, colour palettes and website values
+//------------------------------------------------------------------------------
+
+$o-theme-font-configs: map-merge($o-theme-font-configs, (
+    'Poppins': (
+        'family': ('Poppins', sans-serif),
+        'url': 'Poppins:300,300i,400,400i,500,500i,600,600i,700,700i',
+    ),
+    'Lato': (
+        'family': ('Lato', sans-serif),
+        'url': 'Lato:300,300i,400,400i,700,700i',
+    ),
+));
+
+// o-color-1: fresh lime (buttons, prices), o-color-2: olive (accents),
+// o-color-3: light leaf, o-color-4: white, o-color-5: deep olive (footer).
+$o-color-palettes: map-merge($o-color-palettes, (
+    'organic-food-1': o-make-palette(#A5BD3C, #858735, (
+        'o-color-3': #F6F8EF,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #495C29,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+    'organic-food-2': o-make-palette(#6FA33A, #D98E04, (
+        'o-color-3': #F4F8EE,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #2F4A22,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+));
+$o-selected-color-palettes-names: join(('organic-food-1', 'organic-food-2'), $o-selected-color-palettes-names);
+
+$o-website-values-palettes: (
+    (
+        'color-palettes-name': 'organic-food-1',
+
+        'font': 'Lato',
+        'headings-font': 'Poppins',
+        'navbar-font': 'Poppins',
+        'buttons-font': 'Poppins',
+
+        'header-template': 'default',
+        'logo-height': 3rem,
+        'menu-shadow-class': 'shadow-sm',
+        'footer-template': 'default',
+        'footer-scrolltop': true,
+
+        'btn-padding-y': .5rem,
+        'btn-padding-x': 1.25rem,
+        'btn-border-radius': .375rem,
+        'btn-border-radius-sm': .375rem,
+        'btn-border-radius-lg': .5rem,
+        'input-border-radius': .375rem,
+    ),
+);

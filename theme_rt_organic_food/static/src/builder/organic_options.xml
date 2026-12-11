@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="theme_rt_organic_food.HeroOption">
+    <BuilderRow label.translate="Height">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="'rt_hero_sm'">Small</BuilderSelectItem>
+            <BuilderSelectItem classAction="''">Medium</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_hero_lg'">Large</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_organic_food.CardsOption">
+    <BuilderRow label.translate="Card Style">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Plain</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_cards_bordered'">Bordered</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_cards_shadow'">Shadow</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Hover Effect">
+        <BuilderCheckbox classAction="'rt_cards_hover'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Add to Cart Button">
+        <BuilderCheckbox classAction="'rt_hide_cart'" inverseAction="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Weight">
+        <BuilderCheckbox classAction="'rt_hide_unit'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_organic_food.CategoriesOption">
+    <BuilderRow label.translate="Shape">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Circle</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_cat_square'">Rounded Square</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Ring">
+        <BuilderCheckbox classAction="'rt_cat_no_ring'" inverseAction="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Product Count">
+        <BuilderCheckbox classAction="'rt_cat_no_count'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_organic_food.FeaturesOption">
+    <BuilderRow label.translate="Style">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Band</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_features_boxed'">Boxes</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_organic_food.BlogOption">
+    <BuilderRow label.translate="Overlay">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Dark</BuilderSelectItem>
+            <BuilderSelectItem classAction="'rt_posts_green'">Green</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_organic_food.ShowcaseOption">
+    <BuilderRow label.translate="Leaf Decoration">
+        <BuilderCheckbox classAction="'rt_no_decor'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <rt_hero_option template="theme_rt_organic_food.HeroOption" selector=".s_rt_hero"/>
+        <rt_cards_option template="theme_rt_organic_food.CardsOption" selector=".rt_cards"/>
+        <rt_categories_option template="theme_rt_organic_food.CategoriesOption" selector=".s_rt_categories"/>
+        <rt_features_option template="theme_rt_organic_food.FeaturesOption" selector=".s_rt_features"/>
+        <rt_blog_option template="theme_rt_organic_food.BlogOption" selector=".s_rt_blog_cards"/>
+        <rt_showcase_option template="theme_rt_organic_food.ShowcaseOption" selector=".s_rt_tea_showcase"/>
+    </xpath>
+</t>
+
+<!-- The two theme layouts in the mega menu Template option -->
+<t t-inherit="website.MegaMenuOption" t-inherit-mode="extension">
+    <xpath expr="//BuilderSelect[contains(@id, 'mega_menu_template_opt')]" position="inside">
+        <BuilderSelectItem
+            title.translate="Organic Columns"
+            actionParam="{
+                view: 'theme_rt_organic_food.s_mega_menu_rt_organic',
+                templateClass: 's_mega_menu_rt_organic',
+            }">
+            <Image class="'w-75 m-auto'" src="'/theme_rt_organic_food/static/src/img/snippets_thumbs/mega_organic.svg'"/>
+        </BuilderSelectItem>
+        <BuilderSelectItem
+            title.translate="Organic Category List"
+            actionParam="{
+                view: 'theme_rt_organic_food.s_mega_menu_rt_categories',
+                templateClass: 's_mega_menu_rt_categories',
+            }">
+            <Image class="'w-75 m-auto'" src="'/theme_rt_organic_food/static/src/img/snippets_thumbs/mega_categories.svg'"/>
+        </BuilderSelectItem>
+    </xpath>
+</t>
+
+</templates>

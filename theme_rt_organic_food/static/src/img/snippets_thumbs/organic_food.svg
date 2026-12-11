@@ -1,0 +1,4 @@
+<svg width="30" height="30" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5,25 C5,12 13,5 26,4 C26,17 19,25 5,25Z" fill="#A5BD3C"/>
+    <path d="M5,25 C11,19 16,15 22,10" stroke="#495C29" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

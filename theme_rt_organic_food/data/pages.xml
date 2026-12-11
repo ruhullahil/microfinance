@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="page_about_page" model="theme.website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="page_about"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Browse Categories (15), Organic Products (20) and Contact (60) are
+         created by the post copy hook: their content links to records that
+         only exist on the website being themed. -->
+    <record id="menu_about" model="theme.website.menu">
+        <field name="name">About Us</field>
+        <field name="url">/about-us</field>
+        <field name="page_id" ref="page_about_page"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+</odoo>

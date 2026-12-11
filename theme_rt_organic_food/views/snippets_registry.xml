@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- "Organic Food" category in the editor's block panel -->
+<template id="snippets" inherit_id="website.snippets" name="Organic Food Snippets">
+    <xpath expr="//snippets[@id='snippet_groups']/t[@snippet-group='intro']" position="before">
+        <t snippet-group="organic_food" t-snippet="website.s_snippet_group" string="Organic Food"
+            t-thumbnail="/theme_rt_organic_food/static/src/img/snippets_thumbs/organic_food.svg"/>
+    </xpath>
+    <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+        <t t-snippet="theme_rt_organic_food.s_rt_hero" string="Promo Slider" group="organic_food" label="Carousel">
+            <keywords>organic, food, hero, slider, carousel, offer, promotion, banner</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_categories" string="Round Categories" group="organic_food">
+            <keywords>organic, food, categories, icons, circles, shop</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_product_tabs" string="Product Tabs (live)" group="organic_food">
+            <keywords>organic, food, products, tabs, new, best selling, ecommerce, dynamic</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_products_carousel" string="Product Carousel (live)" group="organic_food">
+            <keywords>organic, food, products, carousel, popular, ecommerce, dynamic</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_products_grid" string="Product Grid (live)" group="organic_food">
+            <keywords>organic, food, products, grid, catalogue, ecommerce, dynamic</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_features" string="Features" group="organic_food">
+            <keywords>organic, food, features, delivery, cash on delivery, quality, icons</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_promo_banners" string="Promo Banners" group="organic_food">
+            <keywords>organic, food, promotion, banners, offers, sale</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_tea_showcase" string="Collection Showcase (live)" group="organic_food">
+            <keywords>organic, food, collection, tea, showcase, products, decorated</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_blog_cards" string="Blog Cards" group="organic_food">
+            <keywords>organic, food, blog, news, health tips, articles, cards</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_cta" string="Call to Action" group="organic_food">
+            <keywords>organic, food, call, phone, order, contact, cta</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_page_banner" string="Page Banner" group="organic_food">
+            <keywords>organic, food, banner, title, header, cover</keywords>
+        </t>
+        <t t-snippet="theme_rt_organic_food.s_rt_about" string="Story" group="organic_food">
+            <keywords>organic, food, about, story, image, text</keywords>
+        </t>
+    </xpath>
+</template>
+
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Footer: logo and contact, app and social, two link columns, payment methods -->
+<template id="footer" inherit_id="website.footer_custom" name="Organic Food Footer">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure oe_structure_solo" t-ignore="true" t-if="not no_footer">
+            <section class="rt_footer s_text_block pt56 pb32" data-snippet="s_text_block" data-name="Footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-3 pb24">
+                            <img src="/theme_rt_organic_food/static/src/img/logo_white.svg" alt="Organic Food" class="img-fluid mb-3" style="height: 3.5rem;"/>
+                            <ul class="list-unstyled">
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="location_on"/>House 12, Road 5, Dhanmondi, Dhaka</li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="phone"/><a href="tel:+8809600000000"><span class="o_force_ltr">+880 9600 000000</span></a></li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="mail"/><a href="mailto:hello@organicfood.example.com">hello@organicfood.example.com</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 pb24">
+                            <h5>Shop on the go</h5>
+                            <p>Order from your phone in a few taps, and track every delivery.</p>
+                            <h5 class="mt-4">Follow us</h5>
+                            <div class="s_social_media text-start o_not_editable" data-snippet="s_social_media" data-name="Social Media" contenteditable="false">
+                                <h5 class="s_social_media_title d-none" contenteditable="true">Follow us</h5>
+                                <a href="/website/social/facebook" class="s_social_media_facebook" target="_blank" aria-label="Facebook"><i class="oi rounded-circle o_editable_media" data-icon="oi_facebook"/></a>
+                                <a href="/website/social/youtube" class="s_social_media_youtube" target="_blank" aria-label="YouTube"><i class="oi rounded-circle o_editable_media" data-icon="oi_youtube"/></a>
+                                <a href="/website/social/instagram" class="s_social_media_instagram" target="_blank" aria-label="Instagram"><i class="oi rounded-circle o_editable_media" data-icon="oi_instagram"/></a>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3 pb24">
+                            <h5>For customers</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/shop">All products</a></li>
+                                <li><a href="/shop/cart">My cart</a></li>
+                                <li><a href="/my/orders">My orders</a></li>
+                                <li><a href="/contactus">Delivery and returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-3 pb24">
+                            <h5>About us</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/about-us">Our story</a></li>
+                                <li><a href="/contactus">Contact us</a></li>
+                                <li><a href="/terms">Terms and conditions</a></li>
+                                <li><a href="/privacy">Privacy policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rt_pay border-top pt-3 mt-2" style="border-color: rgba(255, 255, 255, .15) !important;">
+                        <span>Cash on delivery</span><span>Visa</span><span>Mastercard</span><span>Mobile banking</span><span>Bank transfer</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </xpath>
+</template>
+
+</odoo>
