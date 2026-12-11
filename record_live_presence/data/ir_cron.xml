@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_gc_stale_presence" model="ir.cron">
+        <field name="name">Live Presence: remove stale viewers</field>
+        <field name="model_id" ref="model_record_presence"/>
+        <field name="state">code</field>
+        <field name="code">model._gc_stale_presence()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

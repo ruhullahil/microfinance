@@ -1,0 +1,325 @@
+<!--
+    Odoo App Store / Apps page of record_live_presence.
+    Both sanitize this file: no <style>, no scripts, and only basic inline CSS
+    (colours, backgrounds, borders, spacing, sizes) survives. Layout, shadows,
+    gaps and responsive type therefore come from Bootstrap 5 classes.
+-->
+<section class="px-2 px-md-3 py-3" style="color:#212529;">
+
+    <!-- ================================================================ HERO -->
+    <div class="rounded-4 shadow-lg overflow-hidden mb-5"
+         style="background-color:#4a2e44; background-image:linear-gradient(135deg,#4a2e44 0%,#714B67 45%,#017E84 100%);">
+        <div class="row g-0 align-items-center">
+            <div class="col-12 col-lg-5 p-4 p-md-5 text-center text-lg-start">
+                <span class="badge rounded-pill mb-3 px-3 py-2 fw-semibold"
+                      style="background-color:rgba(255,255,255,.16); color:#ffffff; font-size:13px; letter-spacing:.5px;">
+                    ODOO 20 &nbsp;&middot;&nbsp; REAL TIME &nbsp;&middot;&nbsp; ANY MODEL
+                </span>
+                <h1 class="display-5 fw-bold mb-3" style="color:#ffffff; font-weight:700; line-height:1.1;">
+                    Live Record Presence
+                </h1>
+                <p class="fs-5 mb-4" style="color:#f1e9ef; line-height:1.55;">
+                    See who else has the same record open, live.
+                    Stop two people from working on the same ticket, order or task.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+                    <span class="rounded-pill px-3 py-2 fw-semibold" style="background-color:#ffffff; color:#4a2e44; font-size:14px;">&#128101; Who is viewing</span>
+                    <span class="rounded-pill px-3 py-2 fw-semibold" style="background-color:#ffffff; color:#4a2e44; font-size:14px;">&#9998; Who is editing</span>
+                    <span class="rounded-pill px-3 py-2 fw-semibold" style="background-color:#ffffff; color:#4a2e44; font-size:14px;">&#9889; Instant updates</span>
+                </div>
+            </div>
+            <div class="col-12 col-lg-7 px-3 pb-4 px-md-5 pb-md-5 pt-lg-5 ps-lg-0">
+                <div class="rounded-4 shadow p-2" style="background-color:#ffffff;">
+                    <img src="hero.png" class="img-fluid w-100 rounded-3"
+                         alt="Avatars of the colleagues viewing the record, with the tooltip 'Bob Smith (editing)'"/>
+                </div>
+                <p class="small text-center mt-3 mb-0" style="color:#e6dbe3;">
+                    Bob is already editing this ticket. Alice sees it the second she opens it.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================= PROBLEM -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">The problem</p>
+        <h2 class="fw-bold mb-3" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">Two people, one record, and nobody knows</h2>
+        <p class="fs-6 mx-auto mb-0" style="color:#5c636a; max-width:720px; line-height:1.7;">
+            A helpdesk team picks tickets from the same queue. Nothing tells Alice that Bob opened
+            <em>"Customer cannot reset their password"</em> a minute ago and is already answering it.
+            So they both work on it.
+        </p>
+    </div>
+    <div class="row g-3 mb-5">
+        <div class="col-12 col-md-4">
+            <div class="h-100 rounded-4 border p-4 text-center" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                     style="width:56px; height:56px; background-color:#fdecea; font-size:26px;">&#128257;</div>
+                <p class="fw-bold fs-5 mb-1">Duplicate work</p>
+                <p class="mb-0" style="color:#5c636a;">Two agents solve the same issue and send the customer two different answers.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="h-100 rounded-4 border p-4 text-center" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                     style="width:56px; height:56px; background-color:#fff4e5; font-size:26px;">&#128165;</div>
+                <p class="fw-bold fs-5 mb-1">Lost edits</p>
+                <p class="mb-0" style="color:#5c636a;">Both edit the record. The last one to save silently overwrites the other.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="h-100 rounded-4 border p-4 text-center" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                     style="width:56px; height:56px; background-color:#e8f0fe; font-size:26px;">&#9203;</div>
+                <p class="fw-bold fs-5 mb-1">A waiting queue</p>
+                <p class="mb-0" style="color:#5c636a;">Meanwhile, the next ticket waits for nobody. Same story for orders, tasks and leads.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= BEFORE / AFTER -->
+    <div class="row g-3 mb-5">
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#fff6f5; border:1px solid #f5c2bd; border-top:6px solid #d93025;">
+                <p class="fw-bold fs-5 mb-3" style="color:#a52714;">Without it</p>
+                <p class="mb-2"><span class="fw-bold me-2" style="color:#d93025;">&#10007;</span>You find out someone else was on the ticket after you replied</p>
+                <p class="mb-2"><span class="fw-bold me-2" style="color:#d93025;">&#10007;</span>"Last save wins": changes disappear without a warning</p>
+                <p class="mb-0"><span class="fw-bold me-2" style="color:#d93025;">&#10007;</span>Teams ask "who's on it?" in chat, again and again</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#f1faf4; border:1px solid #b7e1c4; border-top:6px solid #188038;">
+                <p class="fw-bold fs-5 mb-3" style="color:#137333;">With Live Record Presence</p>
+                <p class="mb-2"><span class="fw-bold me-2" style="color:#188038;">&#10003;</span>Colleagues' avatars appear the moment you open the record</p>
+                <p class="mb-2"><span class="fw-bold me-2" style="color:#188038;">&#10003;</span>A pencil badge warns you that someone is editing</p>
+                <p class="mb-0"><span class="fw-bold me-2" style="color:#188038;">&#10003;</span>Everyone picks a different ticket: no clash, no chat</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================== STORY -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">The solution</p>
+        <h2 class="fw-bold mb-3" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">You see your colleagues on the record</h2>
+        <p class="fs-6 mx-auto mb-0" style="color:#5c636a; max-width:720px; line-height:1.7;">
+            Two agents, two browsers, one ticket. Each sees the other, live: Bob is editing, so Alice moves on.
+        </p>
+    </div>
+    <div class="rounded-4 shadow-sm border p-2 p-md-3 mb-5" style="background-color:#f5f6f8;">
+        <img src="screenshot_3_two_agents.png" class="img-fluid w-100 rounded-3"
+             alt="Bob's and Alice's screens on the same ticket: each sees the other's avatar, Bob's carries a pencil because he is editing"/>
+    </div>
+
+    <!-- ============================================================ FEATURES -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">Features</p>
+        <h2 class="fw-bold mb-0" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">Small on screen, big on teamwork</h2>
+    </div>
+    <div class="row g-3 mb-5">
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#f3edf2; font-size:22px;">&#128101;</div>
+                <p class="fw-bold mb-1">Who is viewing</p>
+                <p class="mb-0 small" style="color:#5c636a;">An avatar stack next to the record title. Several tabs of one user count once, and you never see yourself.</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#fdecea; font-size:22px;">&#9998;</div>
+                <p class="fw-bold mb-1">Who is editing</p>
+                <p class="mb-0 small" style="color:#5c636a;">A pencil badge and a pulsing ring flag unsaved changes. The tooltip says "Name (editing)".</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#fff4e5; font-size:22px;">&#9889;</div>
+                <p class="fw-bold mb-1">Real time</p>
+                <p class="mb-0 small" style="color:#5c636a;">Pushed over the websocket Odoo already keeps open. No refresh, no polling.</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#e6f4f1; font-size:22px;">&#127919;</div>
+                <p class="fw-bold mb-1">You choose the models</p>
+                <p class="mb-0 small" style="color:#5c636a;">Tickets, tasks, orders, leads, contacts... Turn the editing badge on or off per model.</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#e8f0fe; font-size:22px;">&#128274;</div>
+                <p class="fw-bold mb-1">Respects access rights</p>
+                <p class="mb-0 small" style="color:#5c636a;">Presence only on records a user can read, internal users only. Only names and avatars are shared.</p>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="h-100 rounded-4 border p-4" style="background-color:#ffffff;">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                     style="width:48px; height:48px; background-color:#f1faf4; font-size:22px;">&#128260;</div>
+                <p class="fw-bold mb-1">Self-healing</p>
+                <p class="mb-0 small" style="color:#5c636a;">Closed tabs, crashed browsers and sleeping laptops are cleaned up. Avatars never get stuck.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= SCREENSHOTS -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">Screenshots</p>
+        <h2 class="fw-bold mb-0" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">See it in action</h2>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+            <div class="rounded-4 border shadow-sm overflow-hidden" style="background-color:#ffffff;">
+                <div class="px-3 px-md-4 pt-3 pt-md-4 pb-2">
+                    <p class="fw-bold fs-5 mb-1">A ticket opened by Alice</p>
+                    <p class="mb-0 small" style="color:#5c636a;">Bob, Chen and Diana are on it too. Bob has unsaved changes, so his avatar carries a pencil.</p>
+                </div>
+                <img src="screenshot_1_ticket_editing.png" class="img-fluid w-100" alt="Ticket form with three colleague avatars, Bob is editing"/>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="rounded-4 border shadow-sm overflow-hidden" style="background-color:#ffffff;">
+                <div class="px-3 px-md-4 pt-3 pt-md-4 pb-2">
+                    <p class="fw-bold fs-5 mb-1">A busy ticket</p>
+                    <p class="mb-0 small" style="color:#5c636a;">With many viewers, the extra avatars fold into a "+N" menu that lists everyone, and who is editing.</p>
+                </div>
+                <img src="screenshot_4_many_viewers.png" class="img-fluid w-100" alt="Menu listing six colleagues viewing the ticket, one of them editing"/>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="h-100 rounded-4 border shadow-sm overflow-hidden" style="background-color:#ffffff;">
+                <div class="px-3 px-md-4 pt-3 pt-md-4 pb-2">
+                    <p class="fw-bold fs-5 mb-1">Choose the models</p>
+                    <p class="mb-0 small" style="color:#5c636a;">Add a model, toggle the editing badge, archive to pause.</p>
+                </div>
+                <img src="screenshot_5_configuration.png" class="img-fluid w-100" alt="List of models with live presence enabled: Task, Contact, Project"/>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="h-100 rounded-4 border shadow-sm overflow-hidden" style="background-color:#ffffff;">
+                <div class="px-3 px-md-4 pt-3 pt-md-4 pb-2">
+                    <p class="fw-bold fs-5 mb-1">General settings</p>
+                    <p class="mb-0 small" style="color:#5c636a;">See how many models are enabled and tune the heartbeat.</p>
+                </div>
+                <img src="screenshot_6_settings.png" class="img-fluid w-100" alt="Live Record Presence block in the general settings"/>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================== SETUP -->
+    <div class="rounded-4 shadow p-4 p-md-5 mb-5"
+         style="background-color:#4a2e44; background-image:linear-gradient(135deg,#4a2e44 0%,#017E84 100%); color:#ffffff;">
+        <h2 class="fw-bold mb-4 text-center text-md-start" style="color:#ffffff; font-size:30px; font-weight:700; line-height:1.25;">Ready in 3 steps</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="d-flex align-items-start">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0 me-3"
+                          style="width:40px; height:40px; background-color:#ffffff; color:#4a2e44;">1</span>
+                    <p class="mb-0" style="color:#f1e9ef;">Install <strong style="color:#ffffff;">Live Record Presence</strong>.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="d-flex align-items-start">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0 me-3"
+                          style="width:40px; height:40px; background-color:#ffffff; color:#4a2e44;">2</span>
+                    <p class="mb-0" style="color:#f1e9ef;">In <strong style="color:#ffffff;">Settings &rsaquo; Live Record Presence</strong>, click <em>Configure Models</em> and add the models your team shares.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="d-flex align-items-start">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0 me-3"
+                          style="width:40px; height:40px; background-color:#ffffff; color:#4a2e44;">3</span>
+                    <p class="mb-0" style="color:#f1e9ef;">Users reload their browser. Avatars now appear on those forms.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= PERFORMANCE -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">Under the hood</p>
+        <h2 class="fw-bold mb-3" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">Light on your server</h2>
+        <p class="fs-6 mx-auto mb-0" style="color:#5c636a; max-width:720px; line-height:1.7;">
+            Everything is pushed over Odoo's existing websocket. Per browser tab, the module only sends:
+        </p>
+    </div>
+    <div class="row g-3 mb-5 text-center">
+        <div class="col-6 col-md-3">
+            <div class="h-100 rounded-4 border p-3 p-md-4" style="background-color:#ffffff;">
+                <p class="display-6 fw-bold mb-1" style="color:#714B67;">0</p>
+                <p class="mb-0 small" style="color:#5c636a;">requests on models you did not enable</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="h-100 rounded-4 border p-3 p-md-4" style="background-color:#ffffff;">
+                <p class="display-6 fw-bold mb-1" style="color:#714B67;">1</p>
+                <p class="mb-0 small" style="color:#5c636a;">request to open a record, 1 to close it</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="h-100 rounded-4 border p-3 p-md-4" style="background-color:#ffffff;">
+                <p class="display-6 fw-bold mb-1" style="color:#714B67;">1</p>
+                <p class="mb-0 small" style="color:#5c636a;">request when the record turns saved / unsaved</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="h-100 rounded-4 border p-3 p-md-4" style="background-color:#ffffff;">
+                <p class="display-6 fw-bold mb-1" style="color:#714B67;">60s</p>
+                <p class="mb-0 small" style="color:#5c636a;">one light heartbeat per tab (configurable)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= FAQ -->
+    <div class="text-center mb-4 px-2">
+        <p class="text-uppercase fw-bold mb-2" style="color:#017E84; letter-spacing:1.5px; font-size:13px;">FAQ</p>
+        <h2 class="fw-bold mb-0" style="color:#4a2e44; font-size:30px; font-weight:700; line-height:1.25;">Good to know</h2>
+    </div>
+    <div class="row g-3 mb-5">
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#f8f9fa; border-left:4px solid #714B67;">
+                <p class="fw-bold mb-1">Does it lock the record?</p>
+                <p class="mb-0 small" style="color:#5c636a;">No. It informs, it does not block. Everyone can still open and edit the record, but now they know who else is on it.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#f8f9fa; border-left:4px solid #714B67;">
+                <p class="fw-bold mb-1">Where do the avatars show?</p>
+                <p class="mb-0 small" style="color:#5c636a;">On form views of the models you enabled, for saved records. Not on new records and not inside pop-up dialogs.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#f8f9fa; border-left:4px solid #714B67;">
+                <p class="fw-bold mb-1">Can someone see presence on a record they cannot open?</p>
+                <p class="mb-0 small" style="color:#5c636a;">No. The server checks read access before sending anything, both for requests and for the websocket channel.</p>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="h-100 rounded-4 p-4" style="background-color:#f8f9fa; border-left:4px solid #714B67;">
+                <p class="fw-bold mb-1">Does it need extra infrastructure?</p>
+                <p class="mb-0 small" style="color:#5c636a;">No. It uses Odoo's standard bus. If live notifications work on your instance (Discuss, for example), presence works too.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== FOOTER -->
+    <div class="rounded-4 border p-4 p-md-5 text-center" style="background-color:#ffffff;">
+        <p class="fs-4 fw-bold mb-2" style="color:#4a2e44;">Stop working blind on shared records</p>
+        <p class="mb-4 mx-auto" style="color:#5c636a; max-width:640px;">
+            Built for Odoo 20. Depends only on <code>web</code>, <code>bus</code> and <code>base_setup</code>,
+            so it works alongside any app. Covered by unit tests and browser tests, including an
+            end-to-end test with two users on the same record at the same time.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="rounded-pill px-3 py-2 small fw-semibold" style="background-color:#f3edf2; color:#714B67;">Odoo 20</span>
+            <span class="rounded-pill px-3 py-2 small fw-semibold" style="background-color:#e6f4f1; color:#017E84;">LGPL-3</span>
+            <span class="rounded-pill px-3 py-2 small fw-semibold" style="background-color:#e8f0fe; color:#1a73e8;">No extra dependency</span>
+            <span class="rounded-pill px-3 py-2 small fw-semibold" style="background-color:#f1faf4; color:#188038;">Tested end to end</span>
+        </div>
+    </div>
+
+</section>

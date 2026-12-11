@@ -1,0 +1,102 @@
+.o_record_presence {
+    --o-presence-size: 28px;
+
+    .o_record_presence_avatar + .o_record_presence_avatar,
+    .o_record_presence_avatar + .o-dropdown,
+    .o_record_presence_avatar + .o_record_presence_more {
+        margin-left: -7px;
+    }
+}
+
+.o_record_presence_avatar {
+    --o-presence-color: #{$o-gray-600};
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: var(--o-presence-size, 28px);
+    height: var(--o-presence-size, 28px);
+    border-radius: 50%;
+    border: 2px solid var(--o-presence-color);
+    box-shadow: 0 0 0 2px var(--bs-body-bg, #fff);
+    background-color: var(--bs-body-bg, #fff);
+    animation: o_record_presence_in 0.25s ease-out;
+    transition: transform 0.15s ease-out;
+    cursor: default;
+
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        z-index: 2;
+    }
+
+    &.o_record_presence_editing {
+        z-index: 1; // keep the pencil badge above the next avatar
+        animation: o_record_presence_in 0.25s ease-out, o_record_presence_pulse 2s ease-in-out infinite;
+    }
+
+    &.o_record_presence_avatar_sm {
+        --o-presence-size: 22px;
+        animation: none;
+    }
+}
+
+.o_record_presence_badge {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    font-size: 8px;
+    color: #fff;
+    background-color: var(--o-presence-color);
+    box-shadow: 0 0 0 2px var(--bs-body-bg, #fff);
+}
+
+.o_record_presence_more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--o-presence-size, 28px);
+    height: var(--o-presence-size, 28px);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $o-gray-700;
+    background-color: $o-gray-200;
+    box-shadow: 0 0 0 2px var(--bs-body-bg, #fff);
+    position: relative;
+}
+
+.o_record_presence_menu {
+    min-width: 220px;
+}
+
+@keyframes o_record_presence_in {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes o_record_presence_pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 2px var(--bs-body-bg, #fff);
+    }
+    50% {
+        box-shadow: 0 0 0 2px var(--bs-body-bg, #fff), 0 0 0 5px var(--o-presence-color);
+    }
+}

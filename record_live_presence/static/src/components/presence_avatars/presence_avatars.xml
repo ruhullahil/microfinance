@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="record_live_presence.RecordPresenceAvatars">
+        <div t-if="this.viewers.length" class="o_record_presence d-flex align-items-center ms-2 flex-shrink-0"
+             role="status" t-att-aria-label="this.summary">
+            <t t-foreach="this.visibleViewers" t-as="viewer" t-key="viewer.user_id">
+                <span class="o_record_presence_avatar"
+                      t-att-class="{ 'o_record_presence_editing': this.showEditing and viewer.is_editing }"
+                      t-att-style="this.colorStyle(viewer)"
+                      t-att-data-tooltip="this.tooltip(viewer)">
+                    <img t-att-src="this.avatarUrl(viewer)" t-att-alt="viewer.name" loading="lazy"/>
+                    <i t-if="this.showEditing and viewer.is_editing" class="oi o_record_presence_badge" data-icon="edit" aria-hidden="true"/>
+                </span>
+            </t>
+            <Dropdown t-if="this.hiddenViewers.length" position="'bottom-end'" menuClass="'o_record_presence_menu'">
+                <button class="o_record_presence_more btn p-0" t-att-data-tooltip="this.summary">
+                    +<t t-out="this.hiddenViewers.length"/>
+                </button>
+                <t t-set-slot="content">
+                    <div class="px-3 py-1 text-muted small" t-out="this.summary"/>
+                    <t t-foreach="this.viewers" t-as="viewer" t-key="viewer.user_id">
+                        <div class="d-flex align-items-center gap-2 px-3 py-1">
+                            <span class="o_record_presence_avatar o_record_presence_avatar_sm" t-att-style="this.colorStyle(viewer)">
+                                <img t-att-src="this.avatarUrl(viewer)" t-att-alt="viewer.name" loading="lazy"/>
+                            </span>
+                            <span class="text-truncate" t-out="viewer.name"/>
+                            <span t-if="this.showEditing and viewer.is_editing" class="ms-auto small text-muted">
+                                <i class="oi me-1" data-icon="edit"/>editing
+                            </span>
+                        </div>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+</templates>

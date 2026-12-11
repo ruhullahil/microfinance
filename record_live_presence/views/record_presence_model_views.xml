@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="record_presence_model_view_list" model="ir.ui.view">
+        <field name="name">record.presence.model.list</field>
+        <field name="model">record.presence.model</field>
+        <field name="arch" type="xml">
+            <list string="Live Presence Models" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="model_id" options="{'no_create': True}"/>
+                <field name="model" optional="show"/>
+                <field name="show_editing"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="record_presence_model_view_search" model="ir.ui.view">
+        <field name="name">record.presence.model.search</field>
+        <field name="model">record.presence.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="model_id"/>
+                <field name="model"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_record_presence_model" model="ir.actions.act_window">
+        <field name="name">Live Presence Models</field>
+        <field name="res_model">record.presence.model</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Choose the models showing live presence</p>
+            <p>
+                On the form view of every model listed here, users see the avatars of the
+                colleagues who have the same record open, like in Google Docs / Sheets.
+                Users must reload their browser after a change.
+            </p>
+        </field>
+    </record>
+
+    <!-- Viewers currently connected (debug / support) -->
+    <record id="record_presence_view_list" model="ir.ui.view">
+        <field name="name">record.presence.list</field>
+        <field name="model">record.presence</field>
+        <field name="arch" type="xml">
+            <list string="Live Viewers" create="0" edit="0">
+                <field name="user_id"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="is_editing"/>
+                <field name="joined_at"/>
+                <field name="last_seen"/>
+                <field name="tab_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_record_presence" model="ir.actions.act_window">
+        <field name="name">Live Viewers</field>
+        <field name="res_model">record.presence</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_record_presence_root" name="Live Presence"
+              parent="base.menu_custom" sequence="90" groups="base.group_system"/>
+    <menuitem id="menu_record_presence_model" action="action_record_presence_model"
+              parent="menu_record_presence_root" sequence="10"/>
+    <menuitem id="menu_record_presence" action="action_record_presence"
+              parent="menu_record_presence_root" sequence="20" groups="base.group_no_one"/>
+</odoo>
