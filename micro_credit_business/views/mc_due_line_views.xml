@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mc_due_line_view_list" model="ir.ui.view">
+        <field name="name">mc.due.line.list</field>
+        <field name="model">mc.due.line</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="state == 'marge'" decoration-success="state == 'paid'">
+                <field name="due_date"/>
+                <field name="account_id"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="contract_id" optional="hide"/>
+                <field name="type" optional="hide"/>
+                <field name="territory_id"/>
+                <field name="collector_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="exp_installment" sum="Installment"/>
+                <field name="exp_savings" sum="Savings"/>
+                <field name="exp_dps" sum="DPS"/>
+                <field name="exp_total" sum="Total"/>
+                <field name="paid_total" sum="Paid"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mc_due_line_view_form" model="ir.ui.view">
+        <field name="name">mc.due.line.form</field>
+        <field name="model">mc.due.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="not_mature,mature,partial,paid"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="due_date"/>
+                            <field name="account_id"/>
+                            <field name="contract_id"/>
+                            <field name="type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="region_id"/>
+                            <field name="territory_id"/>
+                            <field name="collector_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Expected">
+                            <field name="exp_installment"/>
+                            <field name="exp_savings"/>
+                            <field name="exp_dps"/>
+                            <field name="exp_total"/>
+                        </group>
+                        <group string="Paid">
+                            <field name="paid_installment"/>
+                            <field name="paid_savings"/>
+                            <field name="paid_dps"/>
+                            <field name="paid_total"/>
+                        </group>
+                    </group>
+                    <field name="receipt_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="total"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mc_due_line_view_search" model="ir.ui.view">
+        <field name="name">mc.due.line.search</field>
+        <field name="model">mc.due.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id"/>
+                <field name="partner_id"/>
+                <field name="contract_id"/>
+                <field name="collector_id"/>
+                <field name="territory_id"/>
+                <field name="region_id"/>
+                <filter name="due_today" string="Due Today"
+                        domain="[('due_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="upcoming" string="Upcoming" domain="[('state', '=', 'not_mature')]"/>
+                <filter name="overdue" string="Overdue / Missed" domain="[('state', '=', 'marge')]"/>
+                <filter name="unpaid" string="Unpaid" domain="[('state', 'in', ('not_mature', 'mature', 'partial', 'marge'))]"/>
+                <separator/>
+                <filter name="loans" string="Loans" domain="[('type', 'in', ('loan', 'dps_and_loan'))]"/>
+                <filter name="dps" string="DPS" domain="[('type', 'in', ('dps', 'dps_and_loan'))]"/>
+                <group>
+                    <filter name="group_collector" string="Collector" context="{'group_by': 'collector_id'}"/>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_region" string="Region" context="{'group_by': 'region_id'}"/>
+                    <filter name="group_date" string="Due Date" context="{'group_by': 'due_date:day'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_due_line" model="ir.actions.act_window">
+        <field name="name">Need to Collect</field>
+        <field name="res_model">mc.due.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_due_today': 1}</field>
+    </record>
+
+    <menuitem id="menu_mc_due_lines" name="Need to Collect" parent="menu_mc_operations"
+              action="action_mc_due_line" sequence="20"/>
+</odoo>

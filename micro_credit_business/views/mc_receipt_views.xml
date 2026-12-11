@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mc_receipt_view_list" model="ir.ui.view">
+        <field name="name">mc.receipt.list</field>
+        <field name="model">mc.receipt</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="account_id"/>
+                <field name="contract_id" optional="hide"/>
+                <field name="collector_id" optional="show"/>
+                <field name="territory_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="installment" sum="Installment"/>
+                <field name="savings" sum="Savings"/>
+                <field name="dps" sum="DPS"/>
+                <field name="penalty" optional="hide" sum="Penalty"/>
+                <field name="total" sum="Total"/>
+                <field name="origin" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mc_receipt_view_form" model="ir.ui.view">
+        <field name="name">mc.receipt.form</field>
+        <field name="model">mc.receipt</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel (Reverse)"
+                            invisible="state == 'cancel'"
+                            confirm="Reverse the journal entry of this receipt?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="account_id" readonly="state != 'draft'"/>
+                            <field name="contract_id" readonly="state != 'draft'"
+                                   domain="[('account_id', '=', account_id), ('state', '=', 'running')]"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="origin" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="installment" readonly="state != 'draft'"/>
+                            <field name="savings" readonly="state != 'draft'"/>
+                            <field name="dps" readonly="state != 'draft'"/>
+                            <field name="penalty" readonly="state != 'draft'"/>
+                            <field name="total"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'posted'">
+                        <group string="Posting result">
+                            <field name="applied_installment"/>
+                            <field name="excess_to_savings"/>
+                            <field name="interest_recognised"/>
+                            <field name="move_id" groups="account.group_account_user"/>
+                        </group>
+                        <group string="Responsibility">
+                            <field name="collector_id"/>
+                            <field name="territory_id"/>
+                            <field name="region_id"/>
+                            <field name="sheet_id"/>
+                        </group>
+                    </group>
+                    <field name="remarks" placeholder="Remarks"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mc_receipt_view_search" model="ir.ui.view">
+        <field name="name">mc.receipt.search</field>
+        <field name="model">mc.receipt</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="account_id"/>
+                <field name="partner_id"/>
+                <field name="contract_id"/>
+                <field name="collector_id"/>
+                <field name="territory_id"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_collector" string="Collector" context="{'group_by': 'collector_id'}"/>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_origin" string="Origin" context="{'group_by': 'origin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_receipt" model="ir.actions.act_window">
+        <field name="name">Receipts</field>
+        <field name="res_model">mc.receipt</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_receipts" name="Receipts" parent="menu_mc_operations"
+              action="action_mc_receipt" sequence="30"/>
+</odoo>

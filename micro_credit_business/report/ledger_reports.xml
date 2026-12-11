@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Actions (model mc.report.wizard, printed from the wizard) ============ -->
+
+    <record id="action_report_mc_cash_book" model="ir.actions.report">
+        <field name="name">Daily Cash Book</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_cash_book_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_income_expense" model="ir.actions.report">
+        <field name="name">Income vs Expense</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_income_expense_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_datewise_income_expense" model="ir.actions.report">
+        <field name="name">Date wise Income and Expense</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_datewise_income_expense_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_collection_distribution" model="ir.actions.report">
+        <field name="name">Date wise Collection and Distribution</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_collection_distribution_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_loan_distribution" model="ir.actions.report">
+        <field name="name">Loan Distribution List</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_loan_distribution_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_saving_return" model="ir.actions.report">
+        <field name="name">Saving Return List</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_saving_return_report</field>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <!-- ============ Daily Cash Book ============ -->
+    <template id="mc_cash_book_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h3><t t-out="company_name"/></h3></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h4><t t-out="report_name"/></h4></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <th style="border: 1px solid black; vertical-align:middle;">SL</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Date</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Particular</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Amount</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Balance</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;">1</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="date_from"/></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;">Opening</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;">0.00</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % opening"/></td>
+                                </tr>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row_index + 2"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['particular']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['amount']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['balance']"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Income vs Expense ============ -->
+    <template id="mc_income_expense_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h3><t t-out="company_name"/></h3></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h4><t t-out="report_name"/></h4></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <th style="border: 1px solid black; vertical-align:middle;">SL</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Date</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Income</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Expense</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Balance</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;">1</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;">Opening</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;">0.00</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;">0.00</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % opening"/></td>
+                                </tr>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row_index + 2"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['income']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['expense']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['balance']"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Date wise Income and Expense ============ -->
+    <template id="mc_datewise_income_expense_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h5><t t-out="company_name"/></h5></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><p><t t-out="report_name"/></p></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid black; vertical-align:middle;" rowspan="2" width="7%">Date</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" colspan="3" width="40%">Income</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" colspan="4" width="50%">Expense</th>
+                                </tr>
+                                <tr>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Service Charge</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Others</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Total</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Fuel</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Salary</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Others</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="13%">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total_service" t-value="0"/>
+                                <t t-set="total_others_income" t-value="0"/>
+                                <t t-set="total_income" t-value="0"/>
+                                <t t-set="total_fuel" t-value="0"/>
+                                <t t-set="total_salary" t-value="0"/>
+                                <t t-set="total_others_expense" t-value="0"/>
+                                <t t-set="total_expense" t-value="0"/>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['service']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['others_income']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['income_total']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['fuel']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['salary']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['others_expense']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['expense_total']"/></td>
+                                        <t t-set="total_service" t-value="total_service + row['service']"/>
+                                        <t t-set="total_others_income" t-value="total_others_income + row['others_income']"/>
+                                        <t t-set="total_income" t-value="total_income + row['income_total']"/>
+                                        <t t-set="total_fuel" t-value="total_fuel + row['fuel']"/>
+                                        <t t-set="total_salary" t-value="total_salary + row['salary']"/>
+                                        <t t-set="total_others_expense" t-value="total_others_expense + row['others_expense']"/>
+                                        <t t-set="total_expense" t-value="total_expense + row['expense_total']"/>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong>Total</strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_service"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_others_income"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_income"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_fuel"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_salary"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_others_expense"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % total_expense"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Date wise Collection and Distribution ============ -->
+    <template id="mc_collection_distribution_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h5><t t-out="company_name"/></h5></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><p><t t-out="report_name"/></p></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 6px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <tr>
+                                    <th style="border: 1px solid black; vertical-align:middle;" rowspan="2" width="7%">Date</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" colspan="3" width="30%">Deposit</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" colspan="3" width="30%">Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" colspan="3" width="30%">Dps</th>
+                                </tr>
+                                <tr>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Deposit</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">WithDraw</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Stiti</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Collection</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Distribution</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Stiti</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Collection</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Withdraw</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;" width="10%">Stiti</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="t_dep" t-value="0"/>
+                                <t t-set="t_wd" t-value="0"/>
+                                <t t-set="t_dep_net" t-value="0"/>
+                                <t t-set="t_loan_col" t-value="0"/>
+                                <t t-set="t_loan_dist" t-value="0"/>
+                                <t t-set="t_loan_net" t-value="0"/>
+                                <t t-set="t_dps_col" t-value="0"/>
+                                <t t-set="t_dps_wd" t-value="0"/>
+                                <t t-set="t_dps_net" t-value="0"/>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['deposit']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['deposit_withdraw']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['deposit_net']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['loan_collection']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['loan_distribution']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['loan_net']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['dps_collection']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['dps_withdraw']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['dps_net']"/></td>
+                                        <t t-set="t_dep" t-value="t_dep + row['deposit']"/>
+                                        <t t-set="t_wd" t-value="t_wd + row['deposit_withdraw']"/>
+                                        <t t-set="t_dep_net" t-value="t_dep_net + row['deposit_net']"/>
+                                        <t t-set="t_loan_col" t-value="t_loan_col + row['loan_collection']"/>
+                                        <t t-set="t_loan_dist" t-value="t_loan_dist + row['loan_distribution']"/>
+                                        <t t-set="t_loan_net" t-value="t_loan_net + row['loan_net']"/>
+                                        <t t-set="t_dps_col" t-value="t_dps_col + row['dps_collection']"/>
+                                        <t t-set="t_dps_wd" t-value="t_dps_wd + row['dps_withdraw']"/>
+                                        <t t-set="t_dps_net" t-value="t_dps_net + row['dps_net']"/>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong>Total</strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_dep"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_wd"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_dep_net"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_loan_col"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_loan_dist"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_loan_net"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_dps_col"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_dps_wd"/></strong></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><strong><t t-out="'%.2f' % t_dps_net"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Loan Distribution List (mc.contract) ============ -->
+    <template id="mc_loan_distribution_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h3><t t-out="company_name"/></h3></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h4><t t-out="report_name"/></h4></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <th style="border: 1px solid black; vertical-align:middle;">Date</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Name</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Mobile</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Father Name</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Address</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Member No.</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Loan</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Installment</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Loan Amount</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Collectable Amount</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Remain Amount</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['name']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['mobile']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['father']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['address']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['member_no']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['loan_type']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['installments']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['loan_amount']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['collectable']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['remain']"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;" colspan="8">Total</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % total_loan"/></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % total_collectable"/></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % total_remain"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Saving Return List (mc.withdrawal) ============ -->
+    <template id="mc_saving_return_report">
+        <t t-call="web.html_container">
+            <div class="article mt0 o_report_layout_standard">
+                <div class="page">
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h3><t t-out="company_name"/></h3></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-2"></div>
+                        <div class="col-8 text-center"><h4><t t-out="report_name"/></h4></div>
+                        <div class="col-2"></div>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                            <thead>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="date_from"/> - <t t-out="date_to"/>
+                                </th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                <th style="border: 1px solid withe; vertical-align:middle;">
+                                    <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </th>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="row mt-1">
+                        <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                            <thead>
+                                <th style="border: 1px solid black; vertical-align:middle;">Date</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Name</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Mobile</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Father Name</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Address</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Member No.</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Current Saving</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Withdrew</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Current Loan Amount</th>
+                                <th style="border: 1px solid black; vertical-align:middle;">Manager Name</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="datas" t-as="row">
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['date']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['name']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['mobile']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['father']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['address']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['member_no']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['savings']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['withdrawn']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % row['loan']"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="row['manager']"/></td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;" colspan="7">Total</td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % total_withdrawn"/></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"></td>
+                                    <td style="border: 1px solid black; vertical-align:middle;"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mc_root" name="Micro Credit" sequence="45"
+              web_icon="account,static/description/icon.png"
+              groups="micro_credit_business.group_mc_collector"/>
+    <menuitem id="menu_mc_operations" name="Operations" parent="menu_mc_root" sequence="10"/>
+    <menuitem id="menu_mc_members" name="Members" parent="menu_mc_root" sequence="20"/>
+    <menuitem id="menu_mc_reports" name="Reports" parent="menu_mc_root" sequence="30"/>
+    <menuitem id="menu_mc_config" name="Configuration" parent="menu_mc_root" sequence="90"
+              groups="micro_credit_business.group_mc_manager"/>
+</odoo>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Region -->
+    <record id="view_mc_region_list" model="ir.ui.view">
+        <field name="name">mc.region.list</field>
+        <field name="model">mc.region</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_region_form" model="ir.ui.view">
+        <field name="name">mc.region.form</field>
+        <field name="model">mc.region</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Territories" name="territories">
+                            <field name="territory_ids" readonly="1">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="manager_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_region_search" model="ir.ui.view">
+        <field name="name">mc.region.search</field>
+        <field name="model">mc.region</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]" string="Region"/>
+                <field name="manager_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_region" model="ir.actions.act_window">
+        <field name="name">Regions</field>
+        <field name="res_model">mc.region</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Territory -->
+    <record id="view_mc_territory_list" model="ir.ui.view">
+        <field name="name">mc.territory.list</field>
+        <field name="model">mc.territory</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="region_id"/>
+                <field name="manager_id"/>
+                <field name="area_size" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_territory_form" model="ir.ui.view">
+        <field name="name">mc.territory.form</field>
+        <field name="model">mc.territory</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_change_manager" type="object" string="Change Manager"
+                            class="btn-primary" invisible="not id"
+                            groups="micro_credit_business.group_mc_office"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="region_id"/>
+                            <field name="area_size"/>
+                        </group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="cash_journal_id"/>
+                            <field name="analytic_account_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Manager History" name="assignments">
+                            <field name="assignment_ids">
+                                <list editable="top">
+                                    <field name="user_id"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Extra Collectors" name="collectors">
+                            <field name="collector_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_territory_search" model="ir.ui.view">
+        <field name="name">mc.territory.search</field>
+        <field name="model">mc.territory</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]" string="Territory"/>
+                <field name="region_id"/>
+                <field name="manager_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_region" string="Region" context="{'group_by': 'region_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_territory" model="ir.actions.act_window">
+        <field name="name">Territories</field>
+        <field name="res_model">mc.territory</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_region" name="Regions" parent="menu_mc_config" action="action_mc_region" sequence="10"/>
+    <menuitem id="menu_mc_territory" name="Territories" parent="menu_mc_config" action="action_mc_territory" sequence="20"/>
+</odoo>

@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Actions (all on mc.collection.sheet) ============ -->
+
+    <record id="action_report_mc_collection_sheet_default" model="ir.actions.report">
+        <field name="name">Collection Sheet</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_collection_sheet_default_report</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="model_mc_collection_sheet"/>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_collection_sheet_karim_daily" model="ir.actions.report">
+        <field name="name">Karim Format Daily Collection List</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_collection_sheet_karim_daily_report</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="model_mc_collection_sheet"/>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <record id="action_report_mc_collection_sheet_karim_weekly" model="ir.actions.report">
+        <field name="name">Karim Format Weekly Collection List</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_collection_sheet_karim_weekly_report</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="model_mc_collection_sheet"/>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_landscape"/>
+    </record>
+
+    <record id="action_report_mc_daily_entry" model="ir.actions.report">
+        <field name="name">Daily Entry Report</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">micro_credit_business.mc_daily_entry_report</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="model_mc_collection_sheet"/>
+        <field name="paperformat_id" ref="micro_credit_business.paperformat_mc_a4_portrait"/>
+    </record>
+
+    <!-- ============ Default: COLLECTION SHEET ============ -->
+
+    <template id="mc_collection_sheet_default_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article mt0 o_report_layout_standard">
+                    <div class="page">
+                        <div class="row mt-1">
+                            <div class="col-2"></div>
+                            <div class="col-8 text-center">
+                                <h3><t t-out="o.company_id.name"/></h3>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-2"></div>
+                            <div class="col-8 text-center">
+                                <h4>COLLECTION SHEET</h4>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                                <thead>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Manager :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;"><t t-out="o.collector_id.name"/></th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Territory :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;"><t t-out="o.territory_id.name"/></th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">
+                                        <t t-out="o.date"/> - <t t-out="o.date.strftime('%A')"/>
+                                    </th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">
+                                        <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                    </th>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                                <thead>
+                                    <th style="border: 1px solid black; vertical-align:middle;">SL</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Member No</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Member Name</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Phone No</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Total Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Remain Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collectable Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collectable Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collected Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collected Loan</th>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o._mc_ordered_lines()" t-as="line">
+                                        <tr>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.sl"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_no"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_name"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_mobile"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.savings_balance"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.remaining_amount"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.exp_savings"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.exp_installment"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.savings"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.installment"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============ Karim Daily ============ -->
+
+    <template id="mc_collection_sheet_karim_daily_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article mt0 o_report_layout_standard">
+                    <div class="page">
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size: 7px; width:100%; table-layout: fixed;">
+                                <tr>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="9">
+                                        <strong><t t-out="o.collector_id.name"/></strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong>
+                                            তারিখ : <t t-out="o.date"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong><t t-out="o.territory_id.name"/></strong>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong><t t-out="o.date.strftime('%A')"/></strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="5%">SL</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="5%">Member No</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="15%">Member Name</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">Collectable Savings</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">Collectable Loan</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="10%">Phone No</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="5%">Loan Date</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">Total Savings</th>
+                                    <th class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">Remain Loan</th>
+                                </tr>
+                                <tbody>
+                                    <t t-set="sum_amount_to_deposit" t-value="0"/>
+                                    <t t-set="sum_amount_to_installment" t-value="0"/>
+                                    <t t-set="sum_amount_deposit" t-value="0"/>
+                                    <t t-set="sum_installment_paid" t-value="0"/>
+                                    <t t-foreach="o._mc_ordered_lines()" t-as="line">
+                                        <t t-set="collectable_loan" t-value="line.exp_installment if line.remaining_amount &gt; 0.01 else 0.00"/>
+                                        <tr>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.sl"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_no"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_name"/></td>
+                                            <td class="m-0 text-left" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.exp_savings"/></td>
+                                            <td class="m-0 text-left" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % collectable_loan"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_mobile"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.loan_date"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.savings_balance"/></td>
+                                            <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.remaining_amount"/></td>
+                                            <t t-set="sum_amount_to_deposit" t-value="sum_amount_to_deposit + line.exp_savings"/>
+                                            <t t-set="sum_amount_to_installment" t-value="sum_amount_to_installment + collectable_loan"/>
+                                            <t t-set="sum_amount_deposit" t-value="sum_amount_deposit + line.savings_balance"/>
+                                            <t t-set="sum_installment_paid" t-value="sum_installment_paid + line.remaining_amount"/>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;" colspan="3">Total</td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % sum_amount_to_deposit"/></td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % sum_amount_to_installment"/></td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"></td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"></td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % sum_amount_deposit"/></td>
+                                        <td class="m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % sum_installment_paid"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============ Karim Weekly (landscape) ============ -->
+
+    <template id="mc_collection_sheet_karim_weekly_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article mt0 o_report_layout_standard">
+                    <div class="page">
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size: 7px; width:100%; table-layout: fixed;">
+                                <tr>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="9">
+                                        <strong><t t-out="o.company_id.name"/></strong>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="2">
+                                        <strong><t t-out="o.territory_id.name"/></strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong>
+                                            তারিখ : <t t-out="o.date"/>
+                                        </strong>
+                                    </td>
+                                    <td style="border: 1px solid black; vertical-align:middle;" colspan="2">
+                                        <strong>
+                                            সাপ্তাহিক
+                                        </strong>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong><t t-out="o.collector_id.name"/></strong>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; vertical-align:middle;" colspan="3">
+                                        <strong>
+                                           বার : <t t-out="o.date.strftime('%A')"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="15%">ক্রমিক </th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="15%">সদস্য নাম </th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="15%">পিতা / স্বামীর নাম</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="5%">মোবাইল</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">তারিখ</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">আদায় যোগ্য সঞ্চয় </th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="5%">আদায় যোগ্য DPS</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="10%">আদায় যোগ্য ঋণ </th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">সসঞ্চয় স্থিতি</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">DPS স্থিতি</th>
+                                    <th class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%">ঋণ স্থিতি</th>
+                                </tr>
+                                <tbody>
+                                    <t t-set="sum_amount_to_deposit" t-value="0"/>
+                                    <t t-set="sum_amount_to_dps" t-value="0"/>
+                                    <t t-set="sum_amount_to_installment" t-value="0"/>
+                                    <t t-set="sum_amount_deposit" t-value="0"/>
+                                    <t t-set="sum_installment_dps" t-value="0"/>
+                                    <t t-set="sum_installment_paid" t-value="0"/>
+                                    <t t-foreach="o._mc_ordered_lines()" t-as="line">
+                                        <t t-set="collectable_loan" t-value="line.exp_installment if line.remaining_amount &gt; 0.01 else 0.00"/>
+                                        <tr>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.sl"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_name"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_father"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_mobile"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="line.loan_date"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-left" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.exp_savings"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-left" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.exp_dps"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-left" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % collectable_loan"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.savings_balance"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.dps_balance"/></td>
+                                            <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;"><t t-out="'%.2f' % line.remaining_amount"/></td>
+                                        </tr>
+                                        <t t-set="sum_amount_to_deposit" t-value="sum_amount_to_deposit + line.exp_savings"/>
+                                        <t t-set="sum_amount_to_dps" t-value="sum_amount_to_dps + line.exp_dps"/>
+                                        <t t-set="sum_amount_to_installment" t-value="sum_amount_to_installment + collectable_loan"/>
+                                        <t t-set="sum_amount_deposit" t-value="sum_amount_deposit + line.savings_balance"/>
+                                        <t t-set="sum_installment_dps" t-value="sum_installment_dps + line.dps_balance"/>
+                                        <t t-set="sum_installment_paid" t-value="sum_installment_paid + line.remaining_amount"/>
+                                    </t>
+                                    <tr>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%" colspan="5">মোট</td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_amount_to_deposit"/></td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_amount_to_dps"/></td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_amount_to_installment"/></td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_amount_deposit"/></td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_installment_dps"/></td>
+                                        <td class="p-0 pt-1 pb-1 m-0 text-center" style="border: 1px solid black; vertical-align:middle;" width="7%"><t t-out="'%.2f' % sum_installment_paid"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============ Daily Entry Report ============ -->
+
+    <template id="mc_daily_entry_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article mt0 o_report_layout_standard">
+                    <div class="page">
+                        <div class="row mt-1">
+                            <div class="col-2"></div>
+                            <div class="col-8 text-center">
+                                <h3><t t-out="o.company_id.name"/></h3>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row mt-1">
+                            <div class="col-2"></div>
+                            <div class="col-8 text-center">
+                                <h4>Daily Collection Entry Report</h4>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size:10px !important; font-family:arial;">
+                                <thead>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Manager :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;"><t t-out="o.collector_id.name"/></th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Date :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">
+                                        <t t-out="o.date"/> - <t t-out="o.date.strftime('%A')"/>
+                                    </th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">Print Date :</th>
+                                    <th style="border: 1px solid withe; vertical-align:middle;">
+                                        <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                    </th>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="row mt-1">
+                            <table class="table table-bordered" style="font-size: 9px; width:100%; table-layout: fixed;">
+                                <thead>
+                                    <th style="border: 1px solid black; vertical-align:middle;">SL</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Member No</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Member Name</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Phone No</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Total Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Remain Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collectable Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collectable Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collectable DPS</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collected Savings</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collected Loan</th>
+                                    <th style="border: 1px solid black; vertical-align:middle;">Collected DPS</th>
+                                </thead>
+                                <tbody>
+                                    <t t-set="sum_exp_savings" t-value="0"/>
+                                    <t t-set="sum_exp_installment" t-value="0"/>
+                                    <t t-set="sum_exp_dps" t-value="0"/>
+                                    <t t-set="sum_savings" t-value="0"/>
+                                    <t t-set="sum_installment" t-value="0"/>
+                                    <t t-set="sum_dps" t-value="0"/>
+                                    <t t-foreach="o._mc_ordered_lines()" t-as="line">
+                                        <tr>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.sl"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_no"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_name"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.member_mobile"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.savings_balance"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.remaining_amount"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.exp_savings"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.exp_installment"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.exp_dps"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.savings"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.installment"/></td>
+                                            <td style="border: 1px solid black; vertical-align:middle;"><t t-out="line.dps"/></td>
+                                            <t t-set="sum_exp_savings" t-value="sum_exp_savings + line.exp_savings"/>
+                                            <t t-set="sum_exp_installment" t-value="sum_exp_installment + line.exp_installment"/>
+                                            <t t-set="sum_exp_dps" t-value="sum_exp_dps + line.exp_dps"/>
+                                            <t t-set="sum_savings" t-value="sum_savings + line.savings"/>
+                                            <t t-set="sum_installment" t-value="sum_installment + line.installment"/>
+                                            <t t-set="sum_dps" t-value="sum_dps + line.dps"/>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td style="border: 1px solid black; vertical-align:middle;" colspan="6">Total</td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_exp_savings"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_exp_installment"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_exp_dps"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_savings"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_installment"/></td>
+                                        <td style="border: 1px solid black; vertical-align:middle;"><t t-out="sum_dps"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mc_collection_sheet_view_list" model="ir.ui.view">
+        <field name="name">mc.collection.sheet.list</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="type"/>
+                <field name="collector_id"/>
+                <field name="territory_id"/>
+                <field name="region_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total_expected" sum="Expected"/>
+                <field name="total_collected" sum="Collected"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mc_collection_sheet_view_form" model="ir.ui.view">
+        <field name="name">mc.collection.sheet.form</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_fill_expected" type="object" string="Fill all with collectable"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset" type="object" string="Reset Sheet"
+                            invisible="state != 'posted'"
+                            groups="micro_credit_business.group_mc_manager"
+                            confirm="Reverse all entries of this sheet and return it to draft?"/>
+                    <button name="action_print_default" type="object" string="Print Sheet"/>
+                    <button name="action_print_karim_daily" type="object" string="Print Karim Daily"/>
+                    <button name="action_print_karim_weekly" type="object" string="Print Karim Weekly"/>
+                    <button name="action_print_daily_entry" type="object" string="Print Daily Entry"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="printed_at" invisible="1"/>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not changed_after_print">
+                        Changed after print - re-print this sheet.
+                        <field name="changed_after_print" invisible="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="type" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="collector_id" readonly="state != 'draft'"/>
+                            <field name="territory_id" readonly="state != 'draft'"/>
+                            <field name="region_id" readonly="1"/>
+                            <field name="total_expected"/>
+                            <field name="total_collected"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'" context="{'default_sheet_id': id}">
+                        <list editable="bottom" create="0" delete="0" js_class="mc_entry_list">
+                            <field name="sl" readonly="1"/>
+                            <field name="sequence" column_invisible="1"/>
+                            <field name="member_no" readonly="1"/>
+                            <field name="member_name" readonly="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="exp_savings" readonly="1" force_save="1" sum="Expected"/>
+                            <field name="exp_installment" readonly="1" force_save="1" sum="Expected"/>
+                            <field name="exp_dps" readonly="1" force_save="1" sum="Expected"/>
+                            <field name="exp_total" readonly="1" sum="Expected"/>
+                            <field name="savings" sum="Collected"/>
+                            <field name="installment" sum="Collected"/>
+                            <field name="dps" sum="Collected"/>
+                            <field name="total" readonly="1" sum="Collected"/>
+                            <field name="note" readonly="1"/>
+                            <field name="warning" readonly="1" decoration-warning="warning"/>
+                            <field name="account_id" column_invisible="1"/>
+                            <field name="contract_id" column_invisible="1"/>
+                            <field name="due_line_id" column_invisible="1"/>
+                            <field name="receipt_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mc_collection_sheet_view_search" model="ir.ui.view">
+        <field name="name">mc.collection.sheet.search</field>
+        <field name="model">mc.collection.sheet</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="collector_id"/>
+                <field name="territory_id"/>
+                <field name="region_id"/>
+                <filter name="today" string="Today"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <group>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                    <filter name="group_collector" string="Collector" context="{'group_by': 'collector_id'}"/>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_collection_sheet" model="ir.actions.act_window">
+        <field name="name">Collection Sheets</field>
+        <field name="res_model">mc.collection.sheet</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_draft': 1}</field>
+    </record>
+
+    <menuitem id="menu_mc_collection_sheets" name="Collection Sheets" parent="menu_mc_operations"
+              action="action_mc_collection_sheet" sequence="10"/>
+</odoo>

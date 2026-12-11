@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_contract_close_form" model="ir.ui.view">
+        <field name="name">mc.contract.close.form</field>
+        <field name="model">mc.contract.close</field>
+        <field name="arch" type="xml">
+            <form string="Close Contract">
+                <group>
+                    <group>
+                        <field name="contract_id"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="remaining_amount"/>
+                        <field name="principal_remaining"/>
+                        <field name="interest_unearned"/>
+                        <field name="savings_balance"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="option" widget="radio"/>
+                        <field name="reason" required="option != 'paid'"
+                               placeholder="Mandatory unless the contract is fully paid"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="Close Contract" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_contract_close" model="ir.actions.act_window">
+        <field name="name">Close Contract</field>
+        <field name="res_model">mc.contract.close</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b5d56"/><stop offset="1" stop-color="#1f9d73"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#f0a92b"/></linearGradient></defs>
+<rect width="1280" height="400" fill="url(#bg)"/>
+<circle cx="1180" cy="40" r="220" fill="#fff" opacity=".05"/><circle cx="1050" cy="420" r="180" fill="#fff" opacity=".05"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#fff">
+<text x="80" y="150" font-size="68" font-weight="700">Micro Credit Business</text>
+<text x="80" y="206" font-size="30" opacity=".92">Loans, savings and DPS, collected in the field</text>
+<text x="80" y="246" font-size="30" opacity=".92">and posted to Odoo Accounting.</text>
+<g font-size="22" font-weight="600">
+<rect x="80" y="288" width="190" height="44" rx="22" fill="#fff" opacity=".18"/><text x="175" y="318" text-anchor="middle">Loan schedules</text>
+<rect x="286" y="288" width="210" height="44" rx="22" fill="#fff" opacity=".18"/><text x="391" y="318" text-anchor="middle">Collection sheets</text>
+<rect x="512" y="288" width="170" height="44" rx="22" fill="#fff" opacity=".18"/><text x="597" y="318" text-anchor="middle">Savings, DPS</text>
+<rect x="698" y="288" width="190" height="44" rx="22" fill="#fff" opacity=".18"/><text x="793" y="318" text-anchor="middle">Double entry</text></g></g>
+<g transform="translate(940 70) scale(1.1)">
+<g fill="url(#gold)" stroke="#b97a10" stroke-width="4">
+<ellipse cx="108" cy="190" rx="62" ry="17"/><rect x="46" y="170" width="124" height="20" stroke="none"/><ellipse cx="108" cy="170" rx="62" ry="17"/>
+<rect x="46" y="146" width="124" height="24" stroke="none"/><ellipse cx="108" cy="146" rx="62" ry="17"/>
+<rect x="46" y="122" width="124" height="24" stroke="none"/><ellipse cx="108" cy="122" rx="62" ry="17"/></g>
+<path d="M46 122v68M170 122v68" stroke="#b97a10" stroke-width="4" fill="none"/>
+<path d="M150 108 L196 62" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+<path d="M164 56 H204 V96" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+</svg>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_entry_type_list" model="ir.ui.view">
+        <field name="name">mc.entry.type.list</field>
+        <field name="model">mc.entry.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="account_id"/>
+                <field name="is_fuel_cost"/>
+                <field name="is_salary_cost"/>
+                <field name="is_other_cost"/>
+                <field name="is_other_income"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_entry_type_form" model="ir.ui.view">
+        <field name="name">mc.entry.type.form</field>
+        <field name="model">mc.entry.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="account_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Report flags">
+                            <field name="is_fuel_cost"/>
+                            <field name="is_salary_cost"/>
+                            <field name="is_other_cost"/>
+                            <field name="is_other_income"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_entry_type" model="ir.actions.act_window">
+        <field name="name">Entry Types</field>
+        <field name="res_model">mc.entry.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_entry_type" name="Entry Types" parent="menu_mc_config"
+              action="action_mc_entry_type" sequence="60"/>
+
+    <record id="view_mc_entry_list" model="ir.ui.view">
+        <field name="name">mc.entry.list</field>
+        <field name="model">mc.entry</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="entry_type_id"/>
+                <field name="type"/>
+                <field name="territory_id"/>
+                <field name="collector_id" optional="show"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_entry_form" model="ir.ui.view">
+        <field name="name">mc.entry.form</field>
+        <field name="model">mc.entry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel (Reverse)"
+                            invisible="state != 'posted'" confirm="Reverse the accounting entry?"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="entry_type_id" readonly="state != 'draft'"/>
+                            <field name="type"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="territory_id" readonly="state != 'draft'"/>
+                            <field name="collector_id"/>
+                            <field name="region_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <field name="remarks" placeholder="Remarks..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_entry_search" model="ir.ui.view">
+        <field name="name">mc.entry.search</field>
+        <field name="model">mc.entry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="entry_type_id"/>
+                <field name="territory_id"/>
+                <field name="collector_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <filter name="income" string="Income" domain="[('type', '=', 'income')]"/>
+                <filter name="expense" string="Expense" domain="[('type', '=', 'expense')]"/>
+                <group>
+                    <filter name="group_type" string="Entry Type" context="{'group_by': 'entry_type_id'}"/>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_entry" model="ir.actions.act_window">
+        <field name="name">Entries</field>
+        <field name="res_model">mc.entry</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_entry" name="Entries" parent="menu_mc_operations"
+              action="action_mc_entry" sequence="50"/>
+</odoo>

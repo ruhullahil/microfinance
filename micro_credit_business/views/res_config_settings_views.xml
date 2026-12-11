@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_mc" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.micro.credit</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="45"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Micro Credit" string="Micro Credit" name="micro_credit_business"
+                     groups="micro_credit_business.group_mc_manager">
+                    <block title="Accounts" name="mc_accounts_block">
+                        <setting string="Accounting Accounts" help="Accounts used by every Micro Credit journal entry.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                <label for="mc_receivable_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_receivable_account_id" class="col-lg-8"/>
+                                <label for="mc_unearned_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_unearned_account_id" class="col-lg-8"/>
+                                <label for="mc_savings_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_savings_account_id" class="col-lg-8"/>
+                                <label for="mc_dps_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_dps_account_id" class="col-lg-8"/>
+                                <label for="mc_interest_income_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_interest_income_account_id" class="col-lg-8"/>
+                                <label for="mc_penalty_income_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_penalty_income_account_id" class="col-lg-8"/>
+                                <label for="mc_recovery_income_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_recovery_income_account_id" class="col-lg-8"/>
+                                <label for="mc_savings_interest_expense_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_savings_interest_expense_account_id" class="col-lg-8"/>
+                                <label for="mc_loan_loss_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_loan_loss_account_id" class="col-lg-8"/>
+                                <label for="mc_cash_difference_account_id" class="col-lg-4 o_light_label"/>
+                                <field name="mc_cash_difference_account_id" class="col-lg-8"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Journals" name="mc_journals_block">
+                        <setting string="Journals" help="Cash and operations journals of the module.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="mc_cash_journal_id" class="col-lg-4 o_light_label"/>
+                                    <field name="mc_cash_journal_id" class="col-lg-8"/>
+                                    <label for="mc_operations_journal_id" class="col-lg-4 o_light_label"/>
+                                    <field name="mc_operations_journal_id" class="col-lg-8"/>
+                                    <label for="mc_cash_journal_mode" class="col-lg-4 o_light_label"/>
+                                    <field name="mc_cash_journal_mode" class="col-lg-8"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Options" name="mc_options_block">
+                        <setting string="Planning Look-ahead" help="Days ahead for which collection sheets are prepared.">
+                            <field name="mc_lookahead_days"/>
+                        </setting>
+                        <setting string="Block Withdrawal With Open Loan" help="Refuse savings withdrawals while the member has a running loan.">
+                            <field name="mc_block_withdraw_open_loan"/>
+                        </setting>
+                        <setting string="Nominee Required" help="Every member needs at least one nominee (total 100%).">
+                            <field name="mc_nominee_required"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mc_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'micro_credit_business'}</field>
+    </record>
+
+    <menuitem id="menu_mc_settings" name="Settings" parent="menu_mc_config"
+              action="action_mc_config_settings" sequence="99"/>
+</odoo>

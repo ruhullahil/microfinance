@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Micro Credit page on the standard partner form -->
+    <record id="view_partner_form_mc" model="ir.ui.view">
+        <field name="name">res.partner.form.micro.credit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook//page[@name='internal_notes']" position="after">
+                <page string="Micro Credit" name="micro_credit">
+                    <group>
+                        <group>
+                            <field name="is_mc_member"/>
+                            <field name="mc_code" invisible="not is_mc_member" required="is_mc_member"/>
+                            <field name="nid_no" invisible="not is_mc_member" required="is_mc_member"/>
+                            <field name="mobile" invisible="not is_mc_member" required="is_mc_member"/>
+                        </group>
+                        <group invisible="not is_mc_member">
+                            <field name="father_name" required="is_mc_member"/>
+                            <field name="mother_name" required="is_mc_member"/>
+                            <field name="mc_territory_id" required="is_mc_member"/>
+                        </group>
+                    </group>
+                    <field name="mc_nominee_ids" invisible="not is_mc_member">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="relation"/>
+                            <field name="percent"/>
+                            <field name="nid"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dedicated member views -->
+    <record id="view_mc_member_list" model="ir.ui.view">
+        <field name="name">res.partner.mc.member.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="mc_code"/>
+                <field name="name"/>
+                <field name="mobile"/>
+                <field name="nid_no"/>
+                <field name="mc_territory_id"/>
+                <field name="street"/>
+                <field name="city"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_member_form" model="ir.ui.view">
+        <field name="name">res.partner.mc.member.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Member">
+                <header>
+                    <button name="action_mc_change_territory" type="object" string="Change Territory"
+                            invisible="not id" groups="micro_credit_business.group_mc_office"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_mc_member" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Member name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="mc_code" required="1"/>
+                            <field name="nid_no" required="1"/>
+                            <field name="father_name" required="1"/>
+                            <field name="mother_name" required="1"/>
+                            <field name="mobile" required="1"/>
+                        </group>
+                        <group string="Address">
+                            <field name="mc_territory_id" required="1" readonly="id"/>
+                            <field name="street" placeholder="Street / Village" required="1"/>
+                            <field name="street2" placeholder="Union, Police Station"/>
+                            <field name="city" placeholder="District" required="1"/>
+                            <field name="zip"/>
+                            <field name="state_id" options="{'no_open': True, 'no_quick_create': True}"/>
+                            <field name="country_id" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Nominees" name="nominees">
+                            <field name="mc_nominee_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="relation"/>
+                                    <field name="percent"/>
+                                    <field name="nid"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Accounts" name="accounts">
+                            <field name="mc_account_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="account_type_id"/>
+                                    <field name="book_no"/>
+                                    <field name="savings_balance"/>
+                                    <field name="dps_balance"/>
+                                    <field name="current_loan_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_member_search" model="ir.ui.view">
+        <field name="name">res.partner.mc.member.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('mc_code', 'ilike', self), ('nid_no', 'ilike', self), ('mobile', 'ilike', self)]" string="Member"/>
+                <field name="mc_code"/>
+                <field name="nid_no"/>
+                <field name="mobile"/>
+                <field name="mc_territory_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'mc_territory_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_member" model="ir.actions.act_window">
+        <field name="name">Members</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_mc_member', '=', True)]</field>
+        <field name="context" eval="{'default_is_mc_member': True, 'default_company_type': 'person', 'default_country_id': ref('base.bd')}"/>
+        <field name="search_view_id" ref="view_mc_member_search"/>
+    </record>
+    <record id="action_mc_member_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_mc_member_list"/>
+        <field name="act_window_id" ref="action_mc_member"/>
+    </record>
+    <record id="action_mc_member_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_mc_member_form"/>
+        <field name="act_window_id" ref="action_mc_member"/>
+    </record>
+
+    <menuitem id="menu_mc_member" name="Members" parent="menu_mc_members" action="action_mc_member" sequence="10"/>
+</odoo>

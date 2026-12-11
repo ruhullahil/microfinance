@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Collection sheet print wizard ============ -->
+
+    <record id="view_mc_sheet_print_wizard_form" model="ir.ui.view">
+        <field name="name">mc.sheet.print.wizard.form</field>
+        <field name="model">mc.sheet.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Collection Sheet">
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="territory_id"/>
+                        <field name="collector_id"/>
+                    </group>
+                    <group>
+                        <field name="type"/>
+                        <field name="format" widget="radio"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print" string="Print" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_sheet_print_wizard" model="ir.actions.act_window">
+        <field name="name">Print Collection Sheet</field>
+        <field name="res_model">mc.sheet.print.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ============ Ledger report filter wizard ============ -->
+
+    <record id="view_mc_report_wizard_form" model="ir.ui.view">
+        <field name="name">mc.report.wizard.form</field>
+        <field name="model">mc.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Micro Credit Report">
+                <group>
+                    <group>
+                        <field name="report_type"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="region_ids" widget="many2many_tags"/>
+                    <field name="territory_ids" widget="many2many_tags"/>
+                    <field name="collector_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_print" string="Print" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_report_wizard" model="ir.actions.act_window">
+        <field name="name">Micro Credit Report</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+    </record>
+
+    <record id="action_mc_report_cash_book" model="ir.actions.act_window">
+        <field name="name">Daily Cash Book</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'cash_book'}</field>
+    </record>
+
+    <record id="action_mc_report_income_expense" model="ir.actions.act_window">
+        <field name="name">Income vs Expense</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'income_expense'}</field>
+    </record>
+
+    <record id="action_mc_report_datewise_income_expense" model="ir.actions.act_window">
+        <field name="name">Date-wise Income &amp; Expense</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'datewise_income_expense'}</field>
+    </record>
+
+    <record id="action_mc_report_collection_distribution" model="ir.actions.act_window">
+        <field name="name">Date-wise Collection &amp; Distribution</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'collection_distribution'}</field>
+    </record>
+
+    <record id="action_mc_report_loan_distribution" model="ir.actions.act_window">
+        <field name="name">Loan Distribution List</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'loan_distribution'}</field>
+    </record>
+
+    <record id="action_mc_report_saving_return" model="ir.actions.act_window">
+        <field name="name">Saving Return List</field>
+        <field name="res_model">mc.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_mc_report_wizard_form"/>
+        <field name="context">{'default_report_type': 'saving_return'}</field>
+    </record>
+
+    <!-- ============ Menus (under Reports, menu_mc_reports) ============ -->
+
+    <menuitem id="menu_mc_report_sheet_print"
+        name="Print Collection Sheet"
+        parent="menu_mc_reports"
+        action="action_mc_sheet_print_wizard"
+        sequence="10"
+        groups="group_mc_collector"/>
+
+    <menuitem id="menu_mc_report_cash_book"
+        name="Daily Cash Book"
+        parent="menu_mc_reports"
+        action="action_mc_report_cash_book"
+        sequence="20"
+        groups="group_mc_office"/>
+
+    <menuitem id="menu_mc_report_income_expense"
+        name="Income vs Expense"
+        parent="menu_mc_reports"
+        action="action_mc_report_income_expense"
+        sequence="30"
+        groups="group_mc_office"/>
+
+    <menuitem id="menu_mc_report_datewise_income_expense"
+        name="Date-wise Income &amp; Expense"
+        parent="menu_mc_reports"
+        action="action_mc_report_datewise_income_expense"
+        sequence="40"
+        groups="group_mc_office"/>
+
+    <menuitem id="menu_mc_report_collection_distribution"
+        name="Date-wise Collection &amp; Distribution"
+        parent="menu_mc_reports"
+        action="action_mc_report_collection_distribution"
+        sequence="50"
+        groups="group_mc_office"/>
+
+    <menuitem id="menu_mc_report_loan_distribution"
+        name="Loan Distribution List"
+        parent="menu_mc_reports"
+        action="action_mc_report_loan_distribution"
+        sequence="60"
+        groups="group_mc_office"/>
+
+    <menuitem id="menu_mc_report_saving_return"
+        name="Saving Return List"
+        parent="menu_mc_reports"
+        action="action_mc_report_saving_return"
+        sequence="70"
+        groups="group_mc_office"/>
+
+</odoo>

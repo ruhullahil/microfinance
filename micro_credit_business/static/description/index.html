@@ -1,0 +1,230 @@
+<section style="font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#2b3a42; line-height:1.6;">
+
+  <!-- HERO -->
+  <div style="background:linear-gradient(135deg,#0b5d56,#1f9d73); color:#fff; padding:56px 24px; text-align:center; border-radius:8px;">
+    <h1 style="font-size:42px; margin:0 0 12px; color:#fff;">Micro Credit Business</h1>
+    <p style="font-size:20px; margin:0 auto 20px; max-width:760px; opacity:.95;">
+      Run a micro-finance business on Odoo: loans, savings and DPS, collected door to door and posted automatically to Odoo Accounting.
+    </p>
+    <p style="margin:0;">
+      <span style="display:inline-block; background:rgba(255,255,255,.18); border-radius:20px; padding:6px 16px; margin:4px;">Odoo 20.0</span>
+      <span style="display:inline-block; background:rgba(255,255,255,.18); border-radius:20px; padding:6px 16px; margin:4px;">Double-entry accounting</span>
+      <span style="display:inline-block; background:rgba(255,255,255,.18); border-radius:20px; padding:6px 16px; margin:4px;">Field collection</span>
+      <span style="display:inline-block; background:rgba(255,255,255,.18); border-radius:20px; padding:6px 16px; margin:4px;">LGPL-3</span>
+    </p>
+  </div>
+
+  <!-- WHY -->
+  <div style="max-width:960px; margin:48px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Why we built it</h2>
+    <p>
+      Micro-finance organisations lend small amounts to many members and collect small instalments every day or every week.
+      A collector walks from house to house with a paper sheet, takes cash, writes it down, and hands the cash to the office in the evening.
+      Most of these businesses still run on notebooks and spreadsheets, and the same problems keep coming back:
+    </p>
+    <ul>
+      <li><b>Errors and leakage.</b> Hand-written sheets are re-typed at the office. Mistakes and missing money are found days later, if at all.</li>
+      <li><b>Slow, manual instalment planning.</b> Someone has to work out who owes what today, skipping holidays and weekends.</li>
+      <li><b>Savings and DPS tracked on the side.</b> Member savings and deposit pension schemes live in separate files, so nobody knows the true balance.</li>
+      <li><b>The books never match the field.</b> The accountant re-enters totals into the ledger once a month, so the balance sheet is always late.</li>
+      <li><b>No clear responsibility.</b> When a collector or manager changes, the history gets mixed up and reports cannot show who was in charge at the time.</li>
+    </ul>
+    <p>
+      <b>Micro Credit Business</b> replaces all of that with one workflow inside Odoo. The collector's sheet <i>is</i> the accounting document:
+      once it is posted, the loan, the member's savings and the journal entry are all updated, with nothing re-typed.
+    </p>
+  </div>
+
+  <!-- WHO NEEDS IT -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Who needs it</h2>
+    <table style="width:100%; border-collapse:collapse;">
+      <tr>
+        <td style="width:33%; vertical-align:top; padding:12px; border:1px solid #dde4e8; border-radius:6px;">
+          <h4 style="margin-top:0;">Micro-finance institutions and NGOs</h4>
+          Small lenders with several branches and many field collectors.
+        </td>
+        <td style="width:33%; vertical-align:top; padding:12px; border:1px solid #dde4e8;">
+          <h4 style="margin-top:0;">Savings and credit cooperatives</h4>
+          Societies that run member loans, savings and monthly or weekly deposit schemes.
+        </td>
+        <td style="width:33%; vertical-align:top; padding:12px; border:1px solid #dde4e8;">
+          <h4 style="margin-top:0;">Accountants and auditors</h4>
+          Anyone who needs real ledger balances instead of numbers kept in side files.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- FEATURES -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Features</h2>
+
+    <h3>1. Loans, DPS and savings in one place</h3>
+    <p>
+      One contract can be a <b>Loan</b>, a <b>DPS</b> (deposit pension scheme) or <b>Loan and DPS</b>. Every member has a savings account.
+      A pricing matrix sets interest, penalty, number of instalments, savings per visit and savings interest rate for each duration and collection type (daily, weekly, ...).
+      Pick the pricing and the contract fills itself in.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/contracts.png" alt="Loans and DPS list" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <p style="text-align:center;"><img src="screenshots/contract_form.png" alt="Loan contract form" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li>Total payable, instalment, savings per visit and DPS per visit are calculated for you.</li>
+      <li>The remaining loan balance comes from the ledger, not from a counter that can drift.</li>
+      <li>Interest is recognised principal first. If a member pays more than the loan still needs, the extra goes to their savings automatically.</li>
+      <li>Close a contract with a wizard that posts the final entry.</li>
+    </ul>
+
+    <h3>2. Automatic collection planning</h3>
+    <p>
+      When a contract starts, the module creates its full instalment schedule. A nightly planner then looks ahead
+      (the number of days is configurable), skips <b>holidays and weekends</b> you define, and builds the collection sheets.
+      Collectors start the day with a ready list, and nobody has to work out who owes what.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/planning.png" alt="Planning log" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <p>The planning log shows every run: lines created, holidays skipped, missed instalments and errors.</p>
+
+    <h3>3. Collection sheets, built for the field</h3>
+    <p>
+      Each collector has a sheet per day and territory, with one line per member: expected instalment, savings and DPS.
+      Print the sheet, collect, and then enter the amounts. The <b>fast keyboard entry list</b> lets the office type a whole sheet without touching the mouse.
+      Members appear in the order the collector actually visits them.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/sheets.png" alt="Collection sheets" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <p style="text-align:center;"><img src="screenshots/sheet_form.png" alt="Collection sheet form" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li><b>Fill all with collectable</b> fills every line with the expected amount in one click.</li>
+      <li>Print the sheet, a daily collection list and a weekly collection list as PDF.</li>
+      <li>Post the sheet and one receipt is created for each line.</li>
+    </ul>
+
+    <h3>4. Receipts that post themselves</h3>
+    <p>
+      Every receipt splits the money into <b>instalment</b>, <b>savings</b>, <b>DPS</b> and <b>penalty</b>, and shows how it was applied.
+      Wrong entry? <b>Cancel (Reverse)</b> creates the reversing entry, so the audit trail stays complete.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/receipt_form.png" alt="Receipt form" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <p style="text-align:center;"><img src="screenshots/receipts.png" alt="Receipts list" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+
+    <h3>5. Real accounting, not a side ledger</h3>
+    <p>
+      Receipts, withdrawals, entries, cash handovers, savings-interest runs and contract closing each build a real journal entry in
+      <b>Odoo Accounting</b>. The module creates its own accounts and journals (<i>MC Cash</i> and <i>MC Operations</i>) when it is installed.
+      Your balance sheet and profit and loss always match what happened in the field.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/settings.png" alt="Accounting settings" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li>Loan receivable, unearned interest, member savings, DPS, loan interest income, penalty income, bad debt recovery, loan loss and cash difference accounts.</li>
+      <li>Map each account in <b>Settings</b>. No account codes are hard-coded.</li>
+      <li>Collectors do not need accounting rights. The module posts for them under a controlled service call.</li>
+    </ul>
+
+    <h3>6. Members, accounts and savings</h3>
+    <p>
+      Members are Odoo contacts with a member code, mobile, national ID and territory. Each has an account with a live <b>savings balance</b> and
+      <b>DPS balance</b> taken from the ledger.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/accounts.png" alt="Member accounts with savings and DPS balances" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <p style="text-align:center;"><img src="screenshots/members.png" alt="Members" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li><b>Withdrawals</b> from savings or DPS, with a posted entry.</li>
+      <li><b>Savings interest runs</b> pay interest to all accounts in one step.</li>
+      <li>Other income and expense <b>entries</b> using your own entry types.</li>
+    </ul>
+
+    <h3>7. Regions, territories and clear responsibility</h3>
+    <p>
+      Organise your business into <b>regions</b> and <b>territories</b>, each with a responsible manager or collector.
+      Every document is stamped <b>once, when it is created</b>, with the collector, territory and region who were responsible on that date.
+      When a manager changes, old documents keep the old name, so history stays correct. A wizard changes the manager from a chosen date.
+    </p>
+    <p style="text-align:center;"><img src="screenshots/territories.png" alt="Territories" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li>Journal lines are tagged with region and territory <b>analytic accounts</b>, so profit by area is a standard Odoo report.</li>
+      <li>Territories and regions can be archived but never deleted, so nothing is lost.</li>
+    </ul>
+
+    <h3>8. Cash control</h3>
+    <p>
+      At the end of the day the collector hands cash to the office through a <b>Cash Handover</b> document: expected amount, counted amount
+      and the difference, with the difference posted to its own account. You see shortages straight away.
+    </p>
+
+    <h3>9. Flexible configuration</h3>
+    <p style="text-align:center;"><img src="screenshots/pricing.png" alt="Pricing matrix" style="max-width:100%; border:1px solid #dde4e8; border-radius:6px;"/></p>
+    <ul>
+      <li>Duration types, collection types, account types and entry types are all configurable.</li>
+      <li>Pricing matrix for interest, penalty and savings interest rates.</li>
+      <li>Holidays and weekends calendar for the planner.</li>
+      <li>Multi-company: every document belongs to a company.</li>
+    </ul>
+
+    <h3>10. Printable reports</h3>
+    <ul>
+      <li>Collection Sheet, Daily Collection List and Weekly Collection List for the field.</li>
+      <li>Daily Entry Report and Daily Cash Book for the office.</li>
+      <li>Income vs Expense, Date-wise Income and Expense, and Date-wise Collection and Distribution for management.</li>
+    </ul>
+
+    <h3>11. Member portal</h3>
+    <p>Members can sign in to the Odoo portal and see their own loans, savings and receipts.</p>
+  </div>
+
+  <!-- ROLES -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Three simple access levels</h2>
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:#f1f6f5;">
+        <th style="text-align:left; padding:10px; border:1px solid #dde4e8;">Group</th>
+        <th style="text-align:left; padding:10px; border:1px solid #dde4e8;">What they do</th>
+      </tr>
+      <tr><td style="padding:10px; border:1px solid #dde4e8;"><b>Collector</b></td><td style="padding:10px; border:1px solid #dde4e8;">Works with collection sheets and receipts in the field.</td></tr>
+      <tr><td style="padding:10px; border:1px solid #dde4e8;"><b>Office</b></td><td style="padding:10px; border:1px solid #dde4e8;">Everything a collector does, plus contracts, withdrawals, entries and cash handovers.</td></tr>
+      <tr><td style="padding:10px; border:1px solid #dde4e8;"><b>Manager</b></td><td style="padding:10px; border:1px solid #dde4e8;">Everything above, plus configuration, accounting setup, regions and territories.</td></tr>
+    </table>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">How it works</h2>
+    <ol>
+      <li><b>Set up</b>: install the module, choose your regions, territories, pricing and holidays.</li>
+      <li><b>Open a member and a contract</b>: the schedule of instalments is created for you.</li>
+      <li><b>Plan</b>: the nightly planner builds the next days' collection sheets.</li>
+      <li><b>Collect</b>: the collector walks the route with the printed sheet.</li>
+      <li><b>Enter and post</b>: the office keys in the amounts and posts the sheet.</li>
+      <li><b>Done</b>: receipts, loan balances, savings and the journal entries are all updated.</li>
+    </ol>
+  </div>
+
+  <!-- DEMO -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Try it with demo data</h2>
+    <p>
+      Install with demo data to get three territories, twelve members, eleven running contracts and weeks of posted collections,
+      so you can click through every screen straight away.
+    </p>
+  </div>
+
+  <!-- TECH -->
+  <div style="max-width:960px; margin:40px auto 0; padding:0 16px;">
+    <h2 style="color:#0b5d56;">Technical information</h2>
+    <ul>
+      <li><b>Odoo version:</b> 20.0</li>
+      <li><b>Depends on:</b> base, mail, account, analytic, portal. No external Python library is needed.</li>
+      <li><b>Accounting:</b> installs on companies with a chart of accounts. It sets up its own accounts, journals and analytic plans.</li>
+      <li><b>Amounts</b> are stored in the company currency.</li>
+      <li><b>Tested:</b> unit tests for the calculation engine, integration tests for the ORM flow and browser tours.</li>
+      <li><b>License:</b> LGPL-3</li>
+    </ul>
+  </div>
+
+  <!-- SUPPORT -->
+  <div style="margin:48px 0 0; background:#f1f6f5; padding:32px 16px; text-align:center; border-radius:8px;">
+    <h2 style="color:#0b5d56; margin-top:0;">Support and contact</h2>
+    <p style="margin-bottom:4px;">Created and maintained by <b>Ruhullahil kabir toru</b></p>
+    <p style="margin:0;">Website: <a href="https://ruhullahil.github.io/">https://ruhullahil.github.io/</a></p>
+    <p style="margin-top:12px;">Questions, bugs and feature requests are welcome.</p>
+  </div>
+
+</section>

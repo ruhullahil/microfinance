@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_withdrawal_list" model="ir.ui.view">
+        <field name="name">mc.withdrawal.list</field>
+        <field name="model">mc.withdrawal</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="account_id"/>
+                <field name="partner_id"/>
+                <field name="type"/>
+                <field name="territory_id" optional="show"/>
+                <field name="collector_id" optional="hide"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_withdrawal_form" model="ir.ui.view">
+        <field name="name">mc.withdrawal.form</field>
+        <field name="model">mc.withdrawal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel (Reverse)"
+                            invisible="state != 'posted'" confirm="Reverse the accounting entry?"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="account_id" readonly="state != 'draft'"/>
+                            <field name="partner_id"/>
+                            <field name="type" readonly="state != 'draft'"/>
+                            <field name="contract_id" invisible="type != 'dps'" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="available"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="remaining"/>
+                            <field name="territory_id"/>
+                            <field name="collector_id"/>
+                            <field name="region_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Note..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_withdrawal_search" model="ir.ui.view">
+        <field name="name">mc.withdrawal.search</field>
+        <field name="model">mc.withdrawal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="account_id"/>
+                <field name="partner_id"/>
+                <field name="territory_id"/>
+                <field name="collector_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <filter name="savings" string="Savings" domain="[('type', '=', 'savings')]"/>
+                <filter name="dps" string="DPS" domain="[('type', '=', 'dps')]"/>
+                <group>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'type'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_withdrawal" model="ir.actions.act_window">
+        <field name="name">Withdrawals</field>
+        <field name="res_model">mc.withdrawal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_withdrawal" name="Withdrawals" parent="menu_mc_operations"
+              action="action_mc_withdrawal" sequence="40"/>
+</odoo>

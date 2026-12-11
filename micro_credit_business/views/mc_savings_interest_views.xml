@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_savings_interest_run_list" model="ir.ui.view">
+        <field name="name">mc.savings.interest.run.list</field>
+        <field name="model">mc.savings.interest.run</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="territory_id"/>
+                <field name="total_interest" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_savings_interest_run_form" model="ir.ui.view">
+        <field name="name">mc.savings.interest.run.form</field>
+        <field name="model">mc.savings.interest.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Compute" class="btn-primary"
+                            invisible="state not in ('draft', 'computed')"/>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'computed'"/>
+                    <button name="action_reverse" type="object" string="Reverse" groups="micro_credit_business.group_mc_manager"
+                            invisible="state != 'posted'" confirm="Reverse the posted savings interest?"/>
+                    <button name="action_draft" type="object" string="Set to Draft" invisible="state != 'computed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,computed,posted"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state not in ('draft', 'computed')"/>
+                            <field name="territory_id" readonly="state not in ('draft', 'computed')"/>
+                            <field name="method"/>
+                        </group>
+                        <group>
+                            <field name="date_from" readonly="state not in ('draft', 'computed')"/>
+                            <field name="date_to" readonly="state not in ('draft', 'computed')"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_interest"/>
+                            <field name="move_id" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="account_id"/>
+                            <field name="partner_id"/>
+                            <field name="balance"/>
+                            <field name="rate"/>
+                            <field name="days"/>
+                            <field name="interest" sum="Total"/>
+                            <field name="currency_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_savings_interest_run" model="ir.actions.act_window">
+        <field name="name">Savings Interest Runs</field>
+        <field name="res_model">mc.savings.interest.run</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mc_savings_interest_run" name="Savings Interest" parent="menu_mc_operations"
+              action="action_mc_savings_interest_run" sequence="70"
+              groups="micro_credit_business.group_mc_office"/>
+</odoo>

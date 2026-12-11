@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Home tile: placeholder_count is read through /my/counters (controllers/portal.py) -->
+    <record id="portal_entry_micro_credit" model="portal.entry">
+        <field name="name">Micro Credit</field>
+        <field name="description">Your savings, DPS, loan balance and recent receipts</field>
+        <field name="url">/my/microcredit</field>
+        <field name="placeholder_count">mc_account_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="60"/>
+    </record>
+
+    <!-- /my/microcredit : list of the member's accounts -->
+    <template id="portal_my_microcredit" name="My Micro Credit Accounts">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Micro Credit Accounts"/>
+            <div t-if="not accounts" class="alert alert-info" role="alert">
+                There are currently no micro credit accounts for your profile.
+            </div>
+            <t t-if="accounts" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Member No</th>
+                        <th class="text-end">Savings</th>
+                        <th class="text-end">DPS</th>
+                        <th class="text-end">Loan Remaining</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="accounts" t-as="acc">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/microcredit/#{acc.id}"><t t-out="acc.name"/></a>
+                            </td>
+                            <td class="text-end"><t t-out="'%.2f' % acc.savings_balance"/></td>
+                            <td class="text-end"><t t-out="'%.2f' % acc.dps_balance"/></td>
+                            <td class="text-end">
+                                <t t-out="'%.2f' % acc.current_loan_id.remaining_amount if acc.current_loan_id else '0.00'"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- /my/microcredit/<account_id> : one account, read-only, mobile friendly -->
+    <template id="portal_my_microcredit_account" name="My Micro Credit Account">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Micro Credit Account"/>
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header"><strong>Balances</strong></div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Member No</span><span><t t-out="account.name"/></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Savings balance</span><span><t t-out="'%.2f' % account.savings_balance"/></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>DPS balance</span><span><t t-out="'%.2f' % account.dps_balance"/></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header"><strong>Current loan</strong></div>
+                        <div t-if="not contract" class="card-body">
+                            <span class="text-muted">No open loan.</span>
+                        </div>
+                        <ul t-else="" class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Loan given</span><span><t t-out="'%.2f' % contract.principal"/></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Paid</span><span><t t-out="'%.2f' % contract.applied_total"/></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Remaining</span><span><t t-out="'%.2f' % contract.remaining_amount"/></span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Next due date</span><span><t t-out="contract.next_collection_date or '-'"/></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header"><strong>Last receipts</strong></div>
+                        <div t-if="not receipts" class="card-body">
+                            <span class="text-muted">No receipts yet.</span>
+                        </div>
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Receipt</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Loan</th>
+                                        <th class="text-end">Savings</th>
+                                        <th class="text-end">DPS</th>
+                                        <th class="text-end">Penalty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="receipts" t-as="rcpt">
+                                        <tr>
+                                            <td><t t-out="rcpt.name"/></td>
+                                            <td><t t-out="rcpt.date"/></td>
+                                            <td class="text-end"><t t-out="'%.2f' % rcpt.installment"/></td>
+                                            <td class="text-end"><t t-out="'%.2f' % rcpt.savings"/></td>
+                                            <td class="text-end"><t t-out="'%.2f' % rcpt.dps"/></td>
+                                            <td class="text-end"><t t-out="'%.2f' % rcpt.penalty"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

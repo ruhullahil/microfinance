@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_account_list" model="ir.ui.view">
+        <field name="name">mc.account.list</field>
+        <field name="model">mc.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="account_type_id"/>
+                <field name="territory_id"/>
+                <field name="manager_id" optional="show"/>
+                <field name="book_no" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="savings_balance" sum="Total"/>
+                <field name="dps_balance" sum="Total"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_account_sequence_list" model="ir.ui.view">
+        <field name="name">mc.account.sequence.list</field>
+        <field name="model">mc.account</field>
+        <field name="arch" type="xml">
+            <list default_order="territory_id, collection_sequence, name">
+                <field name="collection_sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="territory_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mc_account_form" model="ir.ui.view">
+        <field name="name">mc.account.form</field>
+        <field name="model">mc.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_ledger" type="object" string="Ledger" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="account_type_id"/>
+                            <field name="book_no"/>
+                            <field name="territory_id"/>
+                            <field name="manager_id"/>
+                        </group>
+                        <group>
+                            <field name="savings_balance"/>
+                            <field name="dps_balance"/>
+                            <field name="current_loan_id"/>
+                            <field name="current_dps_id"/>
+                            <field name="loan_given_total"/>
+                            <field name="installments_received_total"/>
+                            <field name="last_collection_date"/>
+                            <field name="last_collection_user_id"/>
+                            <field name="risk_factor"/>
+                            <field name="collection_sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Loans / DPS" name="contracts">
+                            <field name="contract_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="state"/>
+                                    <field name="date"/>
+                                    <field name="principal"/>
+                                    <field name="remaining_amount"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <group>
+                                <field name="remarks"/>
+                                <field name="description"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mc_account_search" model="ir.ui.view">
+        <field name="name">mc.account.search</field>
+        <field name="model">mc.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Account / Member"
+                       filter_domain="['|', '|', '|', ('name', 'ilike', self), ('partner_id.name', 'ilike', self), ('partner_id.mc_code', 'ilike', self), ('partner_id.mobile', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="territory_id"/>
+                <field name="account_type_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_territory" string="Territory" context="{'group_by': 'territory_id'}"/>
+                    <filter name="group_type" string="Account Type" context="{'group_by': 'account_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mc_account" model="ir.actions.act_window">
+        <field name="name">Accounts</field>
+        <field name="res_model">mc.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_mc_account_sequence" model="ir.actions.act_window">
+        <field name="name">Order on Sheet</field>
+        <field name="res_model">mc.account</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_territory': 1}</field>
+    </record>
+    <record id="action_mc_account_sequence_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_mc_account_sequence_list"/>
+        <field name="act_window_id" ref="action_mc_account_sequence"/>
+    </record>
+
+    <menuitem id="menu_mc_account" name="Accounts" parent="menu_mc_members" action="action_mc_account" sequence="20"/>
+    <menuitem id="menu_mc_account_sequence" name="Order on Sheet" parent="menu_mc_members"
+              action="action_mc_account_sequence" sequence="30" groups="micro_credit_business.group_mc_office"/>
+</odoo>

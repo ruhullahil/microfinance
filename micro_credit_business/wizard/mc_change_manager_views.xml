@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mc_change_manager_form" model="ir.ui.view">
+        <field name="name">mc.change.manager.form</field>
+        <field name="model">mc.change.manager</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning" role="alert" invisible="not warning">
+                    <field name="warning"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="territory_id" readonly="context.get('default_territory_id')"/>
+                        <field name="current_manager_id"/>
+                        <field name="user_id"/>
+                        <field name="date"/>
+                        <field name="reason"/>
+                    </group>
+                    <group string="Will be moved to the new manager">
+                        <field name="due_line_count"/>
+                        <field name="sheet_line_count"/>
+                    </group>
+                </group>
+                <p class="text-muted">Posted sheets, receipts, withdrawals, entries and journal items are never changed.</p>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mc_change_manager" model="ir.actions.act_window">
+        <field name="name">Change Manager</field>
+        <field name="res_model">mc.change.manager</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_mc_change_member_territory_form" model="ir.ui.view">
+        <field name="name">mc.change.member.territory.form</field>
+        <field name="model">mc.change.member.territory</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-warning" role="alert" invisible="not warning">
+                    <field name="warning"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="partner_id" readonly="context.get('default_partner_id')"/>
+                        <field name="old_territory_id"/>
+                        <field name="territory_id"/>
+                        <field name="date"/>
+                        <field name="reason"/>
+                    </group>
+                    <group string="Will be moved to the new territory">
+                        <field name="due_line_count"/>
+                        <field name="sheet_line_count"/>
+                    </group>
+                </group>
+                <p class="text-muted">Posted documents keep their territory and collector.</p>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

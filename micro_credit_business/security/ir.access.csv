@@ -1,0 +1,86 @@
+id,name,model_id,group_id/id,operation,domain
+access_mc_region_collector,mc_region.collector,mc.region,group_mc_collector,r,
+access_mc_region_office,mc_region.office,mc.region,group_mc_office,r,
+access_mc_region_manager,mc_region.manager,mc.region,group_mc_manager,crud,
+access_mc_territory_collector,mc_territory.collector,mc.territory,group_mc_collector,r,
+access_mc_territory_office,mc_territory.office,mc.territory,group_mc_office,r,
+access_mc_territory_manager,mc_territory.manager,mc.territory,group_mc_manager,crud,
+access_mc_territory_assignment_collector,mc_territory_assignment.collector,mc.territory.assignment,group_mc_collector,r,
+access_mc_territory_assignment_office,mc_territory_assignment.office,mc.territory.assignment,group_mc_office,r,
+access_mc_territory_assignment_manager,mc_territory_assignment.manager,mc.territory.assignment,group_mc_manager,crud,
+access_mc_partner_nominee_collector,mc_partner_nominee.collector,mc.partner.nominee,group_mc_collector,r,
+access_mc_partner_nominee_office,mc_partner_nominee.office,mc.partner.nominee,group_mc_office,cru,
+access_mc_partner_nominee_manager,mc_partner_nominee.manager,mc.partner.nominee,group_mc_manager,crud,
+access_mc_duration_type_collector,mc_duration_type.collector,mc.duration.type,group_mc_collector,r,
+access_mc_duration_type_office,mc_duration_type.office,mc.duration.type,group_mc_office,r,
+access_mc_duration_type_manager,mc_duration_type.manager,mc.duration.type,group_mc_manager,crud,
+access_mc_collection_type_collector,mc_collection_type.collector,mc.collection.type,group_mc_collector,r,
+access_mc_collection_type_office,mc_collection_type.office,mc.collection.type,group_mc_office,r,
+access_mc_collection_type_manager,mc_collection_type.manager,mc.collection.type,group_mc_manager,crud,
+access_mc_account_type_collector,mc_account_type.collector,mc.account.type,group_mc_collector,r,
+access_mc_account_type_office,mc_account_type.office,mc.account.type,group_mc_office,r,
+access_mc_account_type_manager,mc_account_type.manager,mc.account.type,group_mc_manager,crud,
+access_mc_pricing_collector,mc_pricing.collector,mc.pricing,group_mc_collector,r,
+access_mc_pricing_office,mc_pricing.office,mc.pricing,group_mc_office,r,
+access_mc_pricing_manager,mc_pricing.manager,mc.pricing,group_mc_manager,crud,
+access_mc_holiday_collector,mc_holiday.collector,mc.holiday,group_mc_collector,r,
+access_mc_holiday_office,mc_holiday.office,mc.holiday,group_mc_office,r,
+access_mc_holiday_manager,mc_holiday.manager,mc.holiday,group_mc_manager,crud,
+access_mc_account_collector,mc_account.collector,mc.account,group_mc_collector,r,"['|', '|', ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id])]"
+access_mc_account_office,mc_account.office,mc.account,group_mc_office,cru,"['|', '|', '|', ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_account_manager,mc_account.manager,mc.account,group_mc_manager,crud,
+access_mc_contract_collector,mc_contract.collector,mc.contract,group_mc_collector,r,"['|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id])]"
+access_mc_contract_office,mc_contract.office,mc.contract,group_mc_office,cru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_contract_manager,mc_contract.manager,mc.contract,group_mc_manager,crud,
+access_mc_due_line_collector,mc_due_line.collector,mc.due.line,group_mc_collector,ru,"['|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id])]"
+access_mc_due_line_office,mc_due_line.office,mc.due.line,group_mc_office,ru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_due_line_manager,mc_due_line.manager,mc.due.line,group_mc_manager,crud,
+access_mc_planning_log_collector,mc_planning_log.collector,mc.planning.log,group_mc_collector,r,
+access_mc_planning_log_office,mc_planning_log.office,mc.planning.log,group_mc_office,r,
+access_mc_planning_log_manager,mc_planning_log.manager,mc.planning.log,group_mc_manager,crud,
+access_mc_collection_sheet_collector,mc_collection_sheet.collector,mc.collection.sheet,group_mc_collector,cru,"['|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id])]"
+access_mc_collection_sheet_office,mc_collection_sheet.office,mc.collection.sheet,group_mc_office,cru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_collection_sheet_manager,mc_collection_sheet.manager,mc.collection.sheet,group_mc_manager,crud,
+access_mc_collection_line_collector,mc_collection_line.collector,mc.collection.line,group_mc_collector,cru,
+access_mc_collection_line_office,mc_collection_line.office,mc.collection.line,group_mc_office,cru,
+access_mc_collection_line_manager,mc_collection_line.manager,mc.collection.line,group_mc_manager,crud,
+access_mc_receipt_collector,mc_receipt.collector,mc.receipt,group_mc_collector,cru,"['|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id])]"
+access_mc_receipt_office,mc_receipt.office,mc.receipt,group_mc_office,cru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_receipt_manager,mc_receipt.manager,mc.receipt,group_mc_manager,crud,
+access_mc_withdrawal_office,mc_withdrawal.office,mc.withdrawal,group_mc_office,cru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_withdrawal_manager,mc_withdrawal.manager,mc.withdrawal,group_mc_manager,crud,
+access_mc_entry_type_collector,mc_entry_type.collector,mc.entry.type,group_mc_collector,r,
+access_mc_entry_type_office,mc_entry_type.office,mc.entry.type,group_mc_office,r,
+access_mc_entry_type_manager,mc_entry_type.manager,mc.entry.type,group_mc_manager,crud,
+access_mc_entry_office,mc_entry.office,mc.entry,group_mc_office,cru,"['|', '|', '|', '|', ('collector_id', '=', user.id), ('create_uid', '=', user.id), ('territory_id.manager_id', '=', user.id), ('territory_id.collector_ids', 'in', [user.id]), ('territory_id.region_id.manager_id', '=', user.id)]"
+access_mc_entry_manager,mc_entry.manager,mc.entry,group_mc_manager,crud,
+access_mc_savings_interest_run_office,mc_savings_interest_run.office,mc.savings.interest.run,group_mc_office,r,
+access_mc_savings_interest_run_manager,mc_savings_interest_run.manager,mc.savings.interest.run,group_mc_manager,crud,
+access_mc_savings_interest_line_office,mc_savings_interest_line.office,mc.savings.interest.line,group_mc_office,r,
+access_mc_savings_interest_line_manager,mc_savings_interest_line.manager,mc.savings.interest.line,group_mc_manager,crud,
+access_mc_cash_handover_collector,mc_cash_handover.collector,mc.cash.handover,group_mc_collector,cru,
+access_mc_cash_handover_office,mc_cash_handover.office,mc.cash.handover,group_mc_office,cru,
+access_mc_cash_handover_manager,mc_cash_handover.manager,mc.cash.handover,group_mc_manager,crud,
+access_mc_change_manager_manager,mc_change_manager.manager,mc.change.manager,group_mc_manager,crud,
+access_mc_change_member_territory_manager,mc_change_member_territory.manager,mc.change.member.territory,group_mc_manager,crud,
+access_mc_contract_close_manager,mc_contract_close.manager,mc.contract.close,group_mc_manager,crud,
+access_mc_report_wizard_collector,mc_report_wizard.collector,mc.report.wizard,group_mc_collector,crud,
+access_mc_report_wizard_office,mc_report_wizard.office,mc.report.wizard,group_mc_office,crud,
+access_mc_report_wizard_manager,mc_report_wizard.manager,mc.report.wizard,group_mc_manager,crud,
+access_mc_sheet_print_wizard_collector,mc_sheet_print_wizard.collector,mc.sheet.print.wizard,group_mc_collector,crud,
+access_mc_sheet_print_wizard_office,mc_sheet_print_wizard.office,mc.sheet.print.wizard,group_mc_office,crud,
+access_mc_sheet_print_wizard_manager,mc_sheet_print_wizard.manager,mc.sheet.print.wizard,group_mc_manager,crud,
+rule_mc_region_company,Micro Credit region: multi-company,mc.region,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_territory_company,Micro Credit territory: multi-company,mc.territory,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_territory_assignment_company,Micro Credit territory assignment: multi-company,mc.territory.assignment,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_account_company,Micro Credit account: multi-company,mc.account,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_pricing_company,Micro Credit pricing: multi-company,mc.pricing,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_holiday_company,Micro Credit holiday: multi-company,mc.holiday,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_contract_company,Micro Credit contract: multi-company,mc.contract,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_due_line_company,Micro Credit due line: multi-company,mc.due.line,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_collection_sheet_company,Micro Credit collection sheet: multi-company,mc.collection.sheet,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_receipt_company,Micro Credit receipt: multi-company,mc.receipt,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_withdrawal_company,Micro Credit withdrawal: multi-company,mc.withdrawal,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_entry_company,Micro Credit entry: multi-company,mc.entry,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_cash_handover_company,Micro Credit cash handover: multi-company,mc.cash.handover,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_mc_savings_interest_run_company,Micro Credit savings interest run: multi-company,mc.savings.interest.run,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
