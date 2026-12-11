@@ -29,7 +29,7 @@ changes), updated in real time through Odoo's websocket bus.
     ],
     "assets": {
         "web.assets_backend": [
-            "record_live_presence/static/src/**/*",
+            "rt_record_live_presence/static/src/**/*",
         ],
     },
     "images": ["static/description/banner.png"],

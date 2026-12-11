@@ -13,7 +13,7 @@ const PALETTE = [
  * Google-Sheets-like stack of avatars of the other users viewing the record.
  */
 export class RecordPresenceAvatars extends Component {
-    static template = "record_live_presence.RecordPresenceAvatars";
+    static template = "rt_record_live_presence.RecordPresenceAvatars";
     static components = { Dropdown };
     props = useProps({ record: t.object() });
     presence = usePlugin(RecordPresencePlugin);

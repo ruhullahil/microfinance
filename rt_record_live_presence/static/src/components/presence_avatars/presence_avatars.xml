@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <t t-name="record_live_presence.RecordPresenceAvatars">
+    <t t-name="rt_record_live_presence.RecordPresenceAvatars">
         <div t-if="this.viewers.length" class="o_record_presence d-flex align-items-center ms-2 flex-shrink-0"
              role="status" t-att-aria-label="this.summary">
             <t t-foreach="this.visibleViewers" t-as="viewer" t-key="viewer.user_id">

@@ -86,7 +86,7 @@ form can be edited, so the avatars are never rendered twice).
 - **Multi-company**: access is checked against all companies of the user.
 
 ## 5. Tests
-`odoo-bin -d <db> -i record_live_presence --test-tags /record_live_presence` (browser tests need Chrome)
+`odoo-bin -d <db> -i rt_record_live_presence --test-tags /rt_record_live_presence` (browser tests need Chrome)
 - `test_record_presence.py`: config cache, join/leave, tab merging, editing flag, access, websocket channel filtering, heartbeat and GC.
 - `test_ui.py` (headless Chrome): another user's avatar renders, the editing flag reaches the server when the form gets dirty, and it clears after save. `test_avatars_on_copied_form_template` checks a form whose template is a primary copy (project task); it is skipped when `project` is not installed.
 - `test_e2e_multi_user.py`: **end-to-end, two users at the same time.** Alice works in headless Chrome; Bob is a second, independent HTTP client with his own session, running in a thread. Bob opens the ticket → Alice's browser shows his avatar; Alice types → Bob's client sees `is_editing`; Bob edits → Alice gets the pencil badge; Alice discards, Bob leaves → his avatar disappears. The heartbeat is set to 10 minutes, so every step can only pass through a real-time websocket push.

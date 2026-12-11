@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, patch
 from odoo import fields
 from odoo.tests import TransactionCase, new_test_user, tagged
 
-from odoo.addons.record_live_presence.models.record_presence import BUS_NOTIFICATION
+from odoo.addons.rt_record_live_presence.models.record_presence import BUS_NOTIFICATION
 
 
 @tagged("post_install", "-at_install")
