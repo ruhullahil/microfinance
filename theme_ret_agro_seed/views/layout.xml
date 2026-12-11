@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Footer: logo, contact, two link columns on a leafy green background -->
+<template id="footer" inherit_id="website.footer_custom" name="Agro Seed Footer">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure oe_structure_solo" t-ignore="true" t-if="not no_footer">
+            <section class="as_footer s_text_block oe_img_bg o_bg_img_center pt64 pb48" data-snippet="s_text_block" data-name="Footer"
+                     style="background-image: url('/theme_ret_agro_seed/static/src/img/footer_bg.svg');">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-5 pb24">
+                            <img src="/theme_ret_agro_seed/static/src/img/logo_white.svg" alt="Agro Seed" class="img-fluid mb-3" style="height: 3.5rem;"/>
+                            <p>We grow better harvests by putting research-proven, high quality seed in the hands of every farmer, season after season.</p>
+                            <div class="s_social_media text-start o_not_editable" data-snippet="s_social_media" data-name="Social Media" contenteditable="false">
+                                <h5 class="s_social_media_title d-none" contenteditable="true">Follow us</h5>
+                                <a href="/website/social/facebook" class="s_social_media_facebook" target="_blank" aria-label="Facebook">
+                                    <i class="oi rounded-circle o_editable_media" data-icon="oi_facebook"/>
+                                </a>
+                                <a href="/website/social/youtube" class="s_social_media_youtube" target="_blank" aria-label="YouTube">
+                                    <i class="oi rounded-circle o_editable_media" data-icon="oi_youtube"/>
+                                </a>
+                                <a href="/website/social/linkedin" class="s_social_media_linkedin" target="_blank" aria-label="LinkedIn">
+                                    <i class="oi rounded-circle o_editable_media" data-icon="oi_linkedin"/>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-2 pb24">
+                            <h5>Company</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about-us">About Us</a></li>
+                                <li><a href="/research">R&amp;D</a></li>
+                                <li><a href="/seeds">Products</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-2 pb24">
+                            <h5>Connect</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/seeds#featured">Featured Seeds</a></li>
+                                <li><a href="/about-us#impact">Our Impact</a></li>
+                                <li><a href="/contactus">Contact Us</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 pb24">
+                            <h5>Reach us</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="mail"/><a href="mailto:info@agroseed.example.com">info@agroseed.example.com</a></li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="phone"/><a href="tel:+8801700000000"><span class="o_force_ltr">+880 1700 000000</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

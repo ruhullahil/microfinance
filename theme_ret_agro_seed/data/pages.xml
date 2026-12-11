@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="page_about_page" model="theme.website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="page_about"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="page_research_page" model="theme.website.page">
+        <field name="url">/research</field>
+        <field name="view_id" ref="page_research"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="page_seeds_page" model="theme.website.page">
+        <field name="url">/seeds</field>
+        <field name="view_id" ref="page_seeds"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- Home (10) comes from the website module, Contact (60) from the post copy hook -->
+    <record id="menu_about" model="theme.website.menu">
+        <field name="name">About Us</field>
+        <field name="url">/about-us</field>
+        <field name="page_id" ref="page_about_page"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+    <record id="menu_research" model="theme.website.menu">
+        <field name="name">R&amp;D</field>
+        <field name="url">/research</field>
+        <field name="page_id" ref="page_research_page"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+    <record id="menu_seeds" model="theme.website.menu">
+        <field name="name">Products</field>
+        <field name="url">/seeds</field>
+        <field name="page_id" ref="page_seeds_page"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+</odoo>

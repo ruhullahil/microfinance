@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- "Agro Seed" category in the editor's block panel -->
+<template id="snippets" inherit_id="website.snippets" name="Agro Seed Snippets">
+    <xpath expr="//snippets[@id='snippet_groups']/t[@snippet-group='intro']" position="before">
+        <t snippet-group="agro_seed" t-snippet="website.s_snippet_group" string="Agro Seed"
+            t-thumbnail="/theme_ret_agro_seed/static/src/img/snippets_thumbs/agro_seed.svg"/>
+    </xpath>
+    <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+        <t t-snippet="theme_ret_agro_seed.s_agro_hero" string="Hero Slider" group="agro_seed" label="Carousel">
+            <keywords>agro, seed, hero, slider, carousel, banner, farm, intro</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_intro" string="Intro Card" group="agro_seed">
+            <keywords>agro, seed, intro, about, mission, card</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_purpose" string="Purpose Cards" group="agro_seed">
+            <keywords>agro, seed, purpose, features, icons, cards, values</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_stats" string="Key Figures" group="agro_seed">
+            <keywords>agro, seed, numbers, statistics, figures, counters, kpi</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_impact" string="Impact Stories" group="agro_seed">
+            <keywords>agro, seed, impact, stories, news, articles</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_seed_cards" string="Seed Cards" group="agro_seed">
+            <keywords>agro, seed, products, cards, varieties, catalogue</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_products" string="Seed Products (live)" group="agro_seed">
+            <keywords>agro, seed, products, shop, ecommerce, dynamic, catalogue</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_partners" string="Partner Logos" group="agro_seed">
+            <keywords>agro, seed, partners, collaborators, logos, clients, references</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_page_banner" string="Page Banner" group="agro_seed">
+            <keywords>agro, seed, banner, title, header, cover</keywords>
+        </t>
+        <t t-snippet="theme_ret_agro_seed.s_agro_image_text" string="Image and Text" group="agro_seed">
+            <keywords>agro, seed, image, text, story, about</keywords>
+        </t>
+    </xpath>
+</template>
+
+</odoo>

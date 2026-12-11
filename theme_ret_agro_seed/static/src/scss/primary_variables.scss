@@ -1,0 +1,63 @@
+//------------------------------------------------------------------------------
+// Agro Seed: fonts, colour palette and website values
+//------------------------------------------------------------------------------
+
+$o-theme-font-configs: map-merge($o-theme-font-configs, (
+    'Ubuntu': (
+        'family': ('Ubuntu', sans-serif),
+        'url': 'Ubuntu:300,300i,400,400i,500,500i,700,700i',
+    ),
+    'DM Sans': (
+        'family': ('DM Sans', sans-serif),
+        'url': 'DM+Sans:300,300i,400,400i,500,500i,700,700i',
+    ),
+));
+
+// o-color-1: forest green (brand), o-color-2: harvest orange (call to action),
+// o-color-3: light leaf, o-color-4: white, o-color-5: deep soil green.
+$o-color-palettes: map-merge($o-color-palettes, (
+    'agro-seed-1': o-make-palette(#0B6B3A, #EA5C2B, (
+        'o-color-3': #F2F7EC,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #0E2A1B,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+    'agro-seed-2': o-make-palette(#43A047, #F2A825, (
+        'o-color-3': #F4F8EE,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #1B3A20,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+));
+$o-selected-color-palettes-names: join(('agro-seed-1', 'agro-seed-2'), $o-selected-color-palettes-names);
+
+$o-website-values-palettes: (
+    (
+        'color-palettes-name': 'agro-seed-1',
+
+        'font': 'DM Sans',
+        'headings-font': 'Ubuntu',
+        'navbar-font': 'Ubuntu',
+        'buttons-font': 'Ubuntu',
+
+        'header-template': 'default',
+        'header-links-style': 'default',
+        'logo-height': 3rem,
+        'menu-shadow-class': 'shadow-sm',
+        'footer-template': 'default',
+        'footer-scrolltop': true,
+
+        'btn-padding-y': .55rem,
+        'btn-padding-x': 1.6rem,
+        'btn-padding-y-lg': .8rem,
+        'btn-padding-x-lg': 2.4rem,
+        'btn-border-radius': 2rem,
+        'btn-border-radius-sm': 2rem,
+        'btn-border-radius-lg': 2rem,
+        'input-border-radius': .5rem,
+    ),
+);

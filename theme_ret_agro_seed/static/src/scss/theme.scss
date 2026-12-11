@@ -1,0 +1,341 @@
+//------------------------------------------------------------------------------
+// Agro Seed theme styles. Colours come from the website palette, so the
+// Theme tab of the editor recolours every block.
+//------------------------------------------------------------------------------
+
+$as-green: o-color('o-color-1');
+$as-orange: o-color('o-color-2');
+$as-bright: #43A047;
+
+// Doubled class so it wins over the colour combination (o_cc) heading colours.
+.as_section_title.as_section_title {
+    color: $as-green;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+// Header -----------------------------------------------------------------------
+header#top .navbar {
+    .nav-link {
+        font-weight: 500;
+        transition: color .2s;
+        &:hover, &.active {
+            color: $as-green !important;
+        }
+    }
+}
+
+// Hero slider ------------------------------------------------------------------
+.as_hero {
+    .carousel-item {
+        min-height: 78vh;
+        align-items: center;
+        // Bootstrap hides inactive slides with display, only flex visible ones.
+        &.active, &.carousel-item-next, &.carousel-item-prev {
+            display: flex;
+        }
+        > .container {
+            width: 100%;
+        }
+    }
+    &.as_hero_h_sm .carousel-item {
+        min-height: 55vh;
+    }
+    &.as_hero_h_full .carousel-item {
+        min-height: 100vh;
+    }
+    .as_hero_title {
+        font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+        font-weight: 300;
+        line-height: 1.15;
+        b {
+            font-weight: 700;
+        }
+    }
+    &:not(.as_hero_no_shadow) .carousel-content {
+        text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+    }
+    .carousel-indicators {
+        margin-bottom: 4.5rem;
+        button {
+            width: .75rem;
+            height: .75rem;
+            border-radius: 50%;
+        }
+    }
+}
+
+// Intro card ---------------------------------------------------------------------
+.as_intro {
+    position: relative;
+    z-index: 2;
+    &.as_intro_overlap {
+        margin-top: -3.5rem;
+    }
+    .as_intro_card {
+        border-radius: 0 0 3rem 3rem;
+        padding: 3rem clamp(1.5rem, 6vw, 5rem);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, .12);
+    }
+    &.as_intro_round_all .as_intro_card {
+        border-radius: 3rem;
+    }
+    &.as_intro_square .as_intro_card {
+        border-radius: 0;
+    }
+}
+
+// Cards (purpose, seeds, live products) ------------------------------------------
+.as_card {
+    height: 100%;
+    background: #FFFFFF;
+    color: #212529;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(14, 42, 27, .08);
+    transition: transform .25s, box-shadow .25s;
+}
+.as_cards {
+    &.as_cards_bordered .as_card {
+        box-shadow: none;
+        border: 1px solid rgba(14, 42, 27, .15);
+    }
+    &.as_cards_flat .as_card {
+        box-shadow: none;
+        background: transparent;
+        color: inherit;
+    }
+    &.as_cards_hover .as_card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 1rem 2rem rgba(14, 42, 27, .14);
+    }
+    &.as_cards_start .as_card {
+        text-align: start;
+    }
+    &.as_cards_center .as_card {
+        text-align: center;
+    }
+}
+
+.as_purpose_card {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    img {
+        width: 4rem;
+        height: 4rem;
+        margin-bottom: 1rem;
+    }
+    h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+    p {
+        font-size: .92rem;
+        opacity: .8;
+        margin-bottom: 0;
+    }
+}
+
+.as_product_card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background: #F7F9F4;
+        border-radius: .75rem;
+    }
+    .as_product_cat {
+        color: $as-orange;
+        text-transform: uppercase;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        margin-top: 1rem;
+    }
+    h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        padding-bottom: .6rem;
+        border-bottom: 1px solid #DDD;
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+    .as_specs {
+        list-style: none;
+        padding: 0;
+        font-size: .82rem;
+        flex-grow: 1;
+        li {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: .35rem;
+            opacity: .85;
+            b {
+                flex: 0 0 7.5rem;
+                font-weight: 500;
+            }
+        }
+    }
+    .as_product_desc {
+        font-size: .88rem;
+        flex-grow: 1;
+    }
+    .as_product_price {
+        font-weight: 700;
+        color: $as-green;
+        margin-bottom: .75rem;
+        &:empty {
+            display: none;
+        }
+    }
+    .btn {
+        align-self: center;
+        min-width: 60%;
+    }
+}
+.as_hide_specs .as_specs,
+.as_hide_cat .as_product_cat {
+    display: none;
+}
+
+// Live products snippet: let the cards fill the grid cells.
+.s_agro_products .dynamic_snippet_template {
+    > .row, .o_carousel_product_card_wrap, .s_dynamic_snippet_grid_item {
+        height: 100%;
+    }
+}
+
+// Key figures band -------------------------------------------------------------------
+.as_stats {
+    background-color: $as-bright;
+    color: #FFFFFF;
+    @include media-breakpoint-up(lg) {
+        .as_stats_one_line > .col {
+            flex: 1 0 0;
+        }
+    }
+    .as_stat {
+        text-align: center;
+        img {
+            width: 3.25rem;
+            height: 3.25rem;
+            margin-bottom: .75rem;
+        }
+        .as_stat_value {
+            display: block;
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .as_stat_label {
+            font-size: .9rem;
+        }
+    }
+    &.as_stats_icons_none .as_stat img {
+        display: none;
+    }
+    &.as_stats_icons_sm .as_stat img {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+    &.as_stats_icons_lg .as_stat img {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+}
+
+// Impact stories ----------------------------------------------------------------------
+.as_story {
+    h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+    p {
+        font-size: .92rem;
+        text-align: justify;
+        opacity: .85;
+    }
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 1.5rem;
+    }
+    .as_more {
+        color: $as-orange;
+        font-weight: 500;
+        font-size: .9rem;
+    }
+}
+
+// Partner logos -------------------------------------------------------------------------
+.as_partners {
+    .as_partner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 1rem;
+        background: #FFFFFF;
+        border-radius: 1rem;
+        box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .06);
+        img {
+            max-width: 100%;
+            max-height: 5rem;
+            transition: filter .25s, opacity .25s;
+        }
+    }
+    &.as_partners_gray .as_partner {
+        img {
+            filter: grayscale(1);
+            opacity: .75;
+        }
+        &:hover img {
+            filter: none;
+            opacity: 1;
+        }
+    }
+}
+
+// Page banner ----------------------------------------------------------------------------
+.as_page_banner {
+    min-height: 16rem;
+    display: flex;
+    align-items: center;
+    > .container {
+        width: 100%;
+    }
+    h1 {
+        color: #FFFFFF;
+        font-weight: 700;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    }
+}
+
+// Footer ------------------------------------------------------------------------------
+#footer .as_footer {
+    background-color: $as-green;
+    background-size: cover;
+    background-position: center;
+    color: rgba(255, 255, 255, .85);
+    a {
+        color: #FFFFFF;
+        text-decoration: none;
+        &:hover {
+            color: #D4E86A;
+        }
+    }
+    h5 {
+        color: #FFFFFF;
+    }
+    ul li {
+        margin-bottom: .5rem;
+    }
+}

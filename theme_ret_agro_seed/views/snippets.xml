@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Hero slider: a standard carousel, so the carousel options (slides,
+     speed, indicators...) of the editor apply. -->
+<template id="s_agro_hero" name="Agro Hero Slider">
+    <section class="s_carousel_wrapper as_hero p-0" data-snippet="s_agro_hero" data-name="Agro Hero Slider" data-vxml="001" data-vcss="001">
+        <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+        <div t-attf-id="asHero{{uniq}}" class="s_carousel s_carousel_default o_carousel_pause_btn_hidden carousel slide carousel-fade d-flex flex-column-reverse" data-bs-ride="carousel" data-bs-interval="6000" role="region" aria-roledescription="carousel">
+            <button class="o_carousel_pause o_snippet_not_selectable o_not_editable o_btn_reset z-2" t-attf-aria-controls="asHero{{uniq}}" title="Pause slides">
+                <span class="o_carousel_pause_icon oi oi-filled" data-icon="pause" aria-hidden="true"/>
+                <span class="visually-hidden">Pause slides</span>
+            </button>
+            <button class="carousel-control-prev o_not_editable" contenteditable="false" t-attf-data-bs-target="#asHero{{uniq}}" t-attf-aria-controls="asHero{{uniq}}_inner" data-bs-slide="prev" aria-label="Previous slide" title="Previous slide">
+                <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Previous slide</span>
+            </button>
+            <button class="carousel-control-next o_not_editable" contenteditable="false" t-attf-data-bs-target="#asHero{{uniq}}" t-attf-aria-controls="asHero{{uniq}}_inner" data-bs-slide="next" aria-label="Next slide" title="Next slide">
+                <span class="carousel-control-next-icon" aria-hidden="true"/>
+                <span class="visually-hidden">Next slide</span>
+            </button>
+            <div class="carousel-indicators o_not_editable" role="tablist">
+                <button type="button" t-attf-data-bs-target="#asHero{{uniq}}" data-bs-slide-to="0" class="active" aria-label="Slide 1 of 3" role="tab" t-attf-aria-controls="asHero{{uniq}}_1" aria-selected="true"/>
+                <button type="button" t-attf-data-bs-target="#asHero{{uniq}}" data-bs-slide-to="1" aria-label="Slide 2 of 3" role="tab" t-attf-aria-controls="asHero{{uniq}}_2" aria-selected="false"/>
+                <button type="button" t-attf-data-bs-target="#asHero{{uniq}}" data-bs-slide-to="2" aria-label="Slide 3 of 3" role="tab" t-attf-aria-controls="asHero{{uniq}}_3" aria-selected="false"/>
+            </div>
+            <div class="carousel-inner" t-attf-id="asHero{{uniq}}_inner" aria-live="off">
+                <div class="carousel-item active oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_maize.svg');" data-name="Slide" t-attf-id="asHero{{uniq}}_1" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row">
+                            <div class="carousel-content col-lg-6 text-white">
+                                <h1 class="as_hero_title">Turning <b>Every Seed</b><br/>into a <b>Harvest Festival</b></h1>
+                                <p class="lead mt-3 mb-4">Hybrid maize, rice and vegetable seed bred for our soils and seasons.</p>
+                                <p><a href="/seeds" class="btn btn-secondary btn-lg">Explore Our Seeds</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_rice.svg');" data-name="Slide" t-attf-id="asHero{{uniq}}_2" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row">
+                            <div class="carousel-content col-lg-6 text-white">
+                                <h1 class="as_hero_title">Research in the Lab,<br/><b>Results in the Field</b></h1>
+                                <p class="lead mt-3 mb-4">Stress-tolerant rice varieties that keep yields high through flood and drought.</p>
+                                <p><a href="/research" class="btn btn-secondary btn-lg">Our Research</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_vegetable.svg');" data-name="Slide" t-attf-id="asHero{{uniq}}_3" role="tabpanel" aria-roledescription="slide">
+                    <div class="container oe_unremovable">
+                        <div class="row">
+                            <div class="carousel-content col-lg-6 text-white">
+                                <h1 class="as_hero_title">Fresh Vegetables,<br/><b>Healthy Families</b></h1>
+                                <p class="lead mt-3 mb-4">High-germination vegetable seed for every kitchen garden and commercial farm.</p>
+                                <p><a href="/contactus" class="btn btn-secondary btn-lg">Find a Dealer</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Intro card, overlapping the block above it by default -->
+<template id="s_agro_intro" name="Agro Intro Card">
+    <section class="s_agro_intro as_intro as_intro_overlap pb48" data-snippet="s_agro_intro" data-name="Agro Intro Card">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 as_intro_card o_cc o_cc4 text-center">
+                    <h2 class="h3 mb-3">Agro Seed and Agri Enterprise</h2>
+                    <p class="mb-0">At Agro Seed, we believe innovation in agriculture shapes a brighter tomorrow. We help every household enjoy the harvest by raising yields and lowering risk for farmers, building sustainable agriculture for generations to come.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Icon cards -->
+<template id="s_agro_purpose" name="Agro Purpose Cards">
+    <section class="s_agro_purpose as_cards as_cards_hover pt48 pb64" data-snippet="s_agro_purpose" data-name="Agro Purpose Cards">
+        <div class="container">
+            <h2 class="as_section_title">Our Purpose</h2>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="as_card as_purpose_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/icon_livelihood.svg" alt=""/>
+                        <h3>Empowering Livelihoods</h3>
+                        <p>Equipping farmers with the tools, training and quality inputs they need to prosper.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="as_card as_purpose_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/icon_food_safety.svg" alt=""/>
+                        <h3>Ensuring Food Safety</h3>
+                        <p>Certified, traceable seed that grows safe and nutritious food for every family.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="as_card as_purpose_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/icon_sustainability.svg" alt=""/>
+                        <h3>Building Sustainability</h3>
+                        <p>Protecting soil, water and biodiversity while productivity keeps growing.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="as_card as_purpose_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/icon_farming.svg" alt=""/>
+                        <h3>Smarter Farming</h3>
+                        <p>Bringing modern practices and mechanisation to fields of every size.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Key figures band -->
+<template id="s_agro_stats" name="Agro Key Figures">
+    <section class="s_agro_stats as_stats pt56 pb56" data-snippet="s_agro_stats" data-name="Agro Key Figures">
+        <div class="container">
+            <div class="row as_stats_row as_stats_one_line row-cols-2 row-cols-md-4 g-4 justify-content-center">
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_research.svg" alt=""/>
+                    <span class="as_stat_value">9</span><span class="as_stat_label">R&amp;D Centres</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_production.svg" alt=""/>
+                    <span class="as_stat_value">21</span><span class="as_stat_label">Production Farms</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_farmers.svg" alt=""/>
+                    <span class="as_stat_value">11,500</span><span class="as_stat_label">Contract Farmers</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_volume.svg" alt=""/>
+                    <span class="as_stat_value">42,000 MT</span><span class="as_stat_label">Seed per Year</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_plant.svg" alt=""/>
+                    <span class="as_stat_value">4</span><span class="as_stat_label">Processing Plants</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_dealers.svg" alt=""/>
+                    <span class="as_stat_value">900</span><span class="as_stat_label">Dealers</span>
+                </div>
+                <div class="col as_stat">
+                    <img src="/theme_ret_agro_seed/static/src/img/stat_retailers.svg" alt=""/>
+                    <span class="as_stat_value">8,000</span><span class="as_stat_label">Retailers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Stories: text and picture side by side, picture side set per story -->
+<template id="s_agro_impact" name="Agro Impact Stories">
+    <section class="s_agro_impact as_impact pt64 pb48" data-snippet="s_agro_impact" data-name="Agro Impact Stories">
+        <div class="container">
+            <h2 class="as_section_title">Our Impact</h2>
+            <div class="row gx-4 gy-5">
+                <div class="col-lg-6">
+                    <div class="row as_story align-items-center">
+                        <div class="col-sm-7">
+                            <h3>Redefining Rice Production</h3>
+                            <p>Our breeders develop hybrid and inbred rice adapted to each agro-ecological zone, lifting both yield and grain quality for thousands of growers.</p>
+                            <a href="/research" class="as_more">See more →</a>
+                        </div>
+                        <div class="col-sm-5 mt-3 mt-sm-0"><img src="/theme_ret_agro_seed/static/src/img/story_rice.svg" alt="Rice harvest"/></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row as_story align-items-center">
+                        <div class="col-sm-7">
+                            <h3>Lifting Maize to New Heights</h3>
+                            <p>Introducing hybrid maize turned a minor crop into a pillar of farm income, feeding the poultry and dairy sectors across the country.</p>
+                            <a href="/research" class="as_more">See more →</a>
+                        </div>
+                        <div class="col-sm-5 mt-3 mt-sm-0"><img src="/theme_ret_agro_seed/static/src/img/story_maize.svg" alt="Maize cobs"/></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row as_story align-items-center flex-sm-row-reverse">
+                        <div class="col-sm-7">
+                            <h3>Better Varieties, Bigger Baskets</h3>
+                            <p>High-yielding vegetable hybrids help smallholders grow more on less land and sell to better markets.</p>
+                            <a href="/seeds" class="as_more">See more →</a>
+                        </div>
+                        <div class="col-sm-5 mt-3 mt-sm-0"><img src="/theme_ret_agro_seed/static/src/img/story_vegetable.svg" alt="Vegetable basket"/></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row as_story align-items-center flex-sm-row-reverse">
+                        <div class="col-sm-7">
+                            <h3>Pollination and Honey</h3>
+                            <p>Beekeeping alongside seed fields improves pollination and gives farm families a second source of income.</p>
+                            <a href="/about-us" class="as_more">See more →</a>
+                        </div>
+                        <div class="col-sm-5 mt-3 mt-sm-0"><img src="/theme_ret_agro_seed/static/src/img/story_bees.svg" alt="Bees pollinating flowers"/></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Hand-edited seed cards (see s_agro_products for cards built from products) -->
+<template id="s_agro_seed_cards" name="Agro Seed Cards">
+    <section class="s_agro_seed_cards as_cards as_cards_hover o_cc o_cc2 pt64 pb64" data-snippet="s_agro_seed_cards" data-name="Agro Seed Cards">
+        <div class="container">
+            <h2 class="as_section_title">Featured Seeds</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="as_card as_product_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/product_rice.svg" alt="Golden Dhan 7"/>
+                        <div class="as_product_cat">Rice Seed</div>
+                        <h3>Golden Dhan 7</h3>
+                        <ul class="as_specs">
+                            <li><b>Sowing time</b> November – December</li>
+                            <li><b>Seed rate</b> 10 kg / acre</li>
+                            <li><b>Seedling age</b> 30 – 35 days</li>
+                            <li><b>Grain type</b> Medium slender</li>
+                        </ul>
+                        <a href="/seeds" class="btn btn-secondary">See More</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="as_card as_product_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/product_pumpkin.svg" alt="Pumpkin F1 Shobuj"/>
+                        <div class="as_product_cat">Vegetable Seed</div>
+                        <h3>Pumpkin F1 Shobuj</h3>
+                        <ul class="as_specs">
+                            <li><b>Sowing time</b> September – February</li>
+                            <li><b>Seed rate</b> 250 – 300 g / acre</li>
+                            <li><b>Harvest</b> 75 – 80 days after sowing</li>
+                            <li><b>Fruit weight</b> 5 – 6 kg</li>
+                        </ul>
+                        <a href="/seeds" class="btn btn-secondary">See More</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="as_card as_product_card">
+                        <img src="/theme_ret_agro_seed/static/src/img/product_maize.svg" alt="Sunrise Hybrid 21"/>
+                        <div class="as_product_cat">Maize Seed</div>
+                        <h3>Sunrise Hybrid 21</h3>
+                        <ul class="as_specs">
+                            <li><b>Sowing time</b> October – December</li>
+                            <li><b>Seed rate</b> 8 kg / acre</li>
+                            <li><b>Maturity</b> 140 – 145 days</li>
+                            <li><b>Yield</b> 11 – 12 t / ha</li>
+                        </ul>
+                        <a href="/seeds" class="btn btn-secondary">See More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Partner logos -->
+<template id="s_agro_partners" name="Agro Partner Logos">
+    <section class="s_agro_partners as_partners as_partners_gray pt64 pb64" data-snippet="s_agro_partners" data-name="Agro Partner Logos">
+        <div class="container">
+            <h2 class="as_section_title">Our Collaborators</h2>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_1.svg" alt="AgriNova"/></div></div>
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_2.svg" alt="GreenRoot"/></div></div>
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_3.svg" alt="Delta Farm"/></div></div>
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_4.svg" alt="SoilWorks"/></div></div>
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_5.svg" alt="Harvest+"/></div></div>
+                <div class="col"><div class="as_partner"><img src="/theme_ret_agro_seed/static/src/img/partner_6.svg" alt="AquaCrop"/></div></div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Title banner for inner pages -->
+<template id="s_agro_page_banner" name="Agro Page Banner">
+    <section class="s_agro_page_banner as_page_banner oe_img_bg o_bg_img_center pt64 pb64" data-snippet="s_agro_page_banner" data-name="Agro Page Banner"
+             style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_rice.svg');">
+        <div class="container">
+            <h1 class="display-5">Page Title</h1>
+        </div>
+    </section>
+</template>
+
+<!-- Picture and story -->
+<template id="s_agro_image_text" name="Agro Image and Text">
+    <section class="s_agro_image_text pt80 pb80" data-snippet="s_agro_image_text" data-name="Agro Image and Text">
+        <div class="container">
+            <div class="row align-items-center gx-4 gy-5">
+                <div class="col-lg-6">
+                    <img src="/theme_ret_agro_seed/static/src/img/about_field.svg" class="img-fluid rounded-4 shadow" alt="Agro Seed farm"/>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="text-primary">Growing with farmers since 1996</h2>
+                    <p class="lead">Agro Seed started as a small seed multiplication farm with a simple idea: farmers deserve seed they can trust.</p>
+                    <p>Today we breed, produce, process and market rice, maize, potato and vegetable seed through a network of dealers and retailers that reaches every district. Profits are reinvested into research and farmer training.</p>
+                    <p><a href="/seeds" class="btn btn-secondary">Our Seeds</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+</odoo>

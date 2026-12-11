@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Card design for the dynamic Products snippet. Selectable in the
+     "Template" option of any Products snippet. Specifications are the product
+     attributes that do not create variants (Sowing time, Seed rate...). -->
+<template id="dynamic_filter_template_product_product_agro_seed" name="Agro Seed Cards"
+          data-number-of-elements="3" data-number-of-elements-sm="1" data-number-of-elements-fetch="6">
+    <t t-foreach="records" t-as="data">
+        <t t-set="product" t-value="data['_record']"/>
+        <t t-set="product_template" t-value="product if not product.is_product_variant else product.product_tmpl_id"/>
+        <t t-set="specs" t-value="product_template.attribute_line_ids.filtered(lambda l: l.attribute_id.create_variant == 'no_variant')[:4]"/>
+        <div class="as_card as_product_card" role="article" t-att-aria-label="product.display_name"
+             t-att-data-publish="product.website_published and 'on' or 'off'">
+            <a t-att-href="product.website_url" class="as_product_img">
+                <img t-if="data.get('is_sample')" t-att-src="data.get('image_512')" t-att-alt="product_template.name" loading="lazy"/>
+                <img t-else="" t-att-src="'/web/image/product.template/%s/image_512' % product_template.id" t-att-alt="product_template.name" loading="lazy"/>
+            </a>
+            <div class="as_product_cat" t-out="product_template.public_categ_ids[:1].name or 'Seed'"/>
+            <h3><a t-att-href="product.website_url" t-out="product_template.name"/></h3>
+            <ul t-if="specs" class="as_specs">
+                <li t-foreach="specs" t-as="line">
+                    <b t-out="line.attribute_id.name"/> <t t-out="', '.join(line.value_ids.mapped('name'))"/>
+                </li>
+            </ul>
+            <p t-elif="product_template.description_sale" class="as_product_desc" t-out="product_template.description_sale"/>
+            <div class="as_product_price">
+                <t t-call="website_sale.price_dynamic_filter_template_product_product"/>
+            </div>
+            <a t-att-href="product.website_url" class="btn btn-secondary">See More</a>
+        </div>
+    </t>
+</template>
+
+<!-- Section of the grid preconfigured so it renders without the editor:
+     products of the Seeds category (created with the demo products, all
+     products if it was deleted), the Agro Seed card, 3 columns. -->
+<template id="s_agro_products_template" inherit_id="website_sale.s_dynamic_snippet_product_grid_template" primary="True">
+    <section id="main_section" position="attributes">
+        <attribute name="t-att-data-grid-columns">'3'</attribute>
+        <attribute name="t-att-data-mobile-columns">'1'</attribute>
+        <attribute name="t-att-data-number-of-records">'6'</attribute>
+        <attribute name="t-att-data-filter-id">env.ref('website_sale.dynamic_filter_all_products').id</attribute>
+        <attribute name="data-template-key">theme_ret_agro_seed.dynamic_filter_template_product_product_agro_seed</attribute>
+        <attribute name="t-att-data-product-category-id">env.ref('theme_ret_agro_seed.public_category_seeds', raise_if_not_found=False).id or 'all'</attribute>
+    </section>
+</template>
+
+<!-- Products grid with the card above: the snippet class
+     s_product_product_agro_seed makes the editor keep that template. -->
+<template id="s_agro_products" inherit_id="website_sale.s_dynamic_snippet_products_grid" primary="True" name="Agro Seed Products">
+    <xpath expr="//t[@t-call='website_sale.s_dynamic_snippet_product_grid_template']" position="attributes">
+        <attribute name="t-call">theme_ret_agro_seed.s_agro_products_template</attribute>
+        <attribute name="snippet_classes">'oe_website_sale o_dynamic_carousel_snippet s_dynamic_snippet_products o_carousel_multi_items s_product_product_agro_seed s_agro_products as_cards as_cards_hover'</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_title']" position="attributes">
+        <attribute name="t-valuef">Featured Seeds</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_description']" position="attributes">
+        <attribute name="t-valuef">Field-tested varieties for every season.</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='snippet_button_text']" position="attributes">
+        <attribute name="t-valuef">All Seeds</attribute>
+    </xpath>
+    <!-- Preview shown in the block dialog, removed when the block is dropped -->
+    <xpath expr="//t[@t-call='website_sale.s_dynamic_snippet_products_grid_preview_data']" position="replace">
+        <div class="s_dialog_preview row g-4 py-3">
+            <div class="col-4">
+                <div class="as_card as_product_card">
+                    <img src="/theme_ret_agro_seed/static/src/img/products/rice.png" alt=""/>
+                    <div class="as_product_cat">Rice Seed</div>
+                    <h3>Golden Dhan 7</h3>
+                    <span class="btn btn-secondary">See More</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="as_card as_product_card">
+                    <img src="/theme_ret_agro_seed/static/src/img/products/maize.png" alt=""/>
+                    <div class="as_product_cat">Maize Seed</div>
+                    <h3>Sunrise Hybrid 21</h3>
+                    <span class="btn btn-secondary">See More</span>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="as_card as_product_card">
+                    <img src="/theme_ret_agro_seed/static/src/img/products/pumpkin.png" alt=""/>
+                    <div class="as_product_cat">Vegetable Seed</div>
+                    <h3>Pumpkin F1 Shobuj</h3>
+                    <span class="btn btn-secondary">See More</span>
+                </div>
+            </div>
+        </div>
+    </xpath>
+</template>
+
+<!-- Same block for pages built by the theme: without the dialog preview
+     cards, which stop the live products from loading. -->
+<template id="s_agro_products_page" inherit_id="theme_ret_agro_seed.s_agro_products" primary="True" name="Agro Seed Products (page)">
+    <xpath expr="//div[hasclass('s_dialog_preview')]" position="replace"/>
+</template>
+
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="theme_ret_agro_seed.HeroOption">
+    <BuilderRow label.translate="Height">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="'as_hero_h_sm'">Small</BuilderSelectItem>
+            <BuilderSelectItem classAction="''">Medium</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_hero_h_full'">Full Screen</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Text Shadow">
+        <BuilderCheckbox classAction="'as_hero_no_shadow'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.IntroOption">
+    <BuilderRow label.translate="Overlap Block Above">
+        <BuilderCheckbox classAction="'as_intro_overlap'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Card Corners">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Rounded Bottom</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_intro_round_all'">Rounded</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_intro_square'">Square</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.CardsOption">
+    <BuilderRow label.translate="Card Style">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Shadow</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_cards_bordered'">Bordered</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_cards_flat'">Flat</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Lift on Hover">
+        <BuilderCheckbox classAction="'as_cards_hover'"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Text Align">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Default</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_cards_start'">Left</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_cards_center'">Center</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.SeedCardsOption">
+    <BuilderRow label.translate="Specifications">
+        <BuilderCheckbox classAction="'as_hide_specs'" inverseAction="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Category Label">
+        <BuilderCheckbox classAction="'as_hide_cat'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.StatsOption">
+    <BuilderRow label.translate="Icons">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="'as_stats_icons_none'">Hidden</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_stats_icons_sm'">Small</BuilderSelectItem>
+            <BuilderSelectItem classAction="''">Medium</BuilderSelectItem>
+            <BuilderSelectItem classAction="'as_stats_icons_lg'">Large</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="All on One Line">
+        <BuilderCheckbox applyTo="'.as_stats_row'" classAction="'as_stats_one_line'"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.StoryOption">
+    <BuilderRow label.translate="Picture Side">
+        <BuilderButtonGroup>
+            <BuilderButton classAction="'flex-sm-row-reverse'" title.translate="Left">Left</BuilderButton>
+            <BuilderButton classAction="''" title.translate="Right">Right</BuilderButton>
+        </BuilderButtonGroup>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_ret_agro_seed.PartnersOption">
+    <BuilderRow label.translate="Greyscale Logos">
+        <BuilderCheckbox classAction="'as_partners_gray'"/>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <agro_hero_option template="theme_ret_agro_seed.HeroOption" selector=".as_hero"/>
+        <agro_intro_option template="theme_ret_agro_seed.IntroOption" selector=".as_intro"/>
+        <agro_cards_option template="theme_ret_agro_seed.CardsOption" selector=".as_cards"/>
+        <agro_seed_cards_option template="theme_ret_agro_seed.SeedCardsOption" selector=".s_agro_seed_cards, .s_agro_products"/>
+        <agro_stats_option template="theme_ret_agro_seed.StatsOption" selector=".as_stats"/>
+        <agro_story_option template="theme_ret_agro_seed.StoryOption" selector=".as_story" title="Story"/>
+        <agro_partners_option template="theme_ret_agro_seed.PartnersOption" selector=".as_partners"/>
+    </xpath>
+</t>
+
+</templates>

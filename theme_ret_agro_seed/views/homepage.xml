@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- The homepage is assembled from the theme snippets, so each block is
+     editable and can be dropped again from the "Agro Seed" category. -->
+<template id="homepage" inherit_id="website.homepage" name="Agro Seed Homepage">
+    <xpath expr="//div[@id='wrap']" position="replace">
+        <div id="wrap" class="oe_structure">
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_hero"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_intro"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_purpose"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_stats"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_impact"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_seed_cards"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_partners"/>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

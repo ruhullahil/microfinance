@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- About Us -->
+<template id="page_about" name="About Us">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_agro_page_banner as_page_banner oe_img_bg o_bg_img_center pt64 pb64" data-snippet="s_agro_page_banner" data-name="Agro Page Banner"
+                     style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_rice.svg');">
+                <div class="container"><h1 class="display-5">About Us</h1></div>
+            </section>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_image_text"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_stats"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_impact"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_partners"/>
+        </div>
+    </t>
+</template>
+
+<!-- Products: live product cards from the eCommerce catalogue -->
+<template id="page_seeds" name="Our Seeds">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_agro_page_banner as_page_banner oe_img_bg o_bg_img_center pt64 pb64" data-snippet="s_agro_page_banner" data-name="Agro Page Banner"
+                     style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_vegetable.svg');">
+                <div class="container"><h1 class="display-5">Our Seeds</h1></div>
+            </section>
+            <t t-call="theme_ret_agro_seed.s_agro_products_page"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_purpose"/>
+        </div>
+    </t>
+</template>
+
+<!-- R&D -->
+<template id="page_research" name="Research and Development">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_agro_page_banner as_page_banner oe_img_bg o_bg_img_center pt64 pb64" data-snippet="s_agro_page_banner" data-name="Agro Page Banner"
+                     style="background-image: url('/theme_ret_agro_seed/static/src/img/hero_maize.svg');">
+                <div class="container"><h1 class="display-5">Research &amp; Development</h1></div>
+            </section>
+            <section class="s_text_block pt64 pb48" data-snippet="s_text_block" data-name="Text">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-9 text-center">
+                            <h2 class="text-primary mb-3">From breeding plot to farmer's field</h2>
+                            <p class="lead">Our nine research centres develop varieties that tolerate flood, drought, salinity and heat, the challenges our farmers face every season.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_stats"/>
+            <t t-snippet-call="theme_ret_agro_seed.s_agro_impact"/>
+        </div>
+    </t>
+</template>
+
+</odoo>
