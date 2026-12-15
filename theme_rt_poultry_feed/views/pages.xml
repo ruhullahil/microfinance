@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Inner pages. Each starts with its own page banner; the other blocks are
+     theme snippets rendered to plain HTML on theme application. pf_anchor
+     gives a block the id a submenu links to. -->
+
+<template id="page_about" name="About Us">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+                     style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_mill.svg');">
+                <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+                <div class="container">
+                    <p class="pf_eyebrow">About us</p>
+                    <h1 class="display-5">A purpose beyond the feed bag</h1>
+                    <p class="lead mb-0">Twenty five years of helping farmers raise healthier animals and earn a better living.</p>
+                </div>
+            </section>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_story"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_timeline" pf_anchor="'journey'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_values" pf_anchor="'values'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_team" pf_anchor="'leadership'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_badges" pf_anchor="'certifications'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_dealer_cta"/>
+        </div>
+    </t>
+</template>
+
+<template id="page_feeds" name="Our Feeds">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+                     style="background-image: url('/theme_rt_poultry_feed/static/src/img/hero_farm.svg');">
+                <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+                <div class="container">
+                    <p class="pf_eyebrow">Our feeds</p>
+                    <h1 class="display-5">Poultry, fish and cattle feed</h1>
+                    <p class="lead mb-0">Formulas for every species and every stage, made and tested in our own mills.</p>
+                </div>
+            </section>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_divisions" pf_anchor="'divisions'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_feed_range" pf_anchor="'range'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_feeding_guide" pf_anchor="'guide'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_process" pf_anchor="'process'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_dealer_cta"/>
+        </div>
+    </t>
+</template>
+
+<template id="page_sustainability" name="Sustainability">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+                     style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_field.svg');">
+                <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+                <div class="container">
+                    <p class="pf_eyebrow">Sustainability</p>
+                    <h1 class="display-5">Feeding people, caring for the planet</h1>
+                    <p class="lead mb-0">Less waste, cleaner water and fair growth for the communities around our mills.</p>
+                </div>
+            </section>
+            <section id="circular" data-anchor="true" class="s_pf_story pt80 pb80" data-snippet="s_pf_story" data-name="Feed Story">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6 pb24">
+                            <div class="pf_story_img">
+                                <img src="/theme_rt_poultry_feed/static/src/img/circular.svg" class="img-fluid" alt="Circular feed mill"/>
+                                <div class="pf_story_badge o_cc o_cc3"><strong>92%</strong><span>of mill waste reused</span></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 ps-lg-5">
+                            <p class="pf_eyebrow">Circular feed mill</p>
+                            <h2>Nothing is wasted</h2>
+                            <p class="lead">Dust, spilled grain and broken pellets go back into the line. Poultry litter from partner farms becomes compost and biogas.</p>
+                            <ul class="pf_checklist list-unstyled my-4">
+                                <li>Solar panels on every mill roof</li>
+                                <li>Rain water harvesting for steam boilers</li>
+                                <li>Floating feed that keeps pond water clean</li>
+                                <li>Raw materials bought from local growers first</li>
+                            </ul>
+                            <p><a href="/contactus" class="btn btn-primary">Read Our Report</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_counters" pf_anchor="'impact'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_values"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_badges"/>
+        </div>
+    </t>
+</template>
+
+<template id="page_farmers" name="Farmers First">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+                     style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_field.svg');">
+                <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+                <div class="container">
+                    <p class="pf_eyebrow">Farmers first</p>
+                    <h1 class="display-5">Partners from the first chick to the last sale</h1>
+                    <p class="lead mb-0">Advice, training and a dealer close to every farm.</p>
+                </div>
+            </section>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_farmers"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_feeding_guide" pf_anchor="'guide'"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_counters"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_dealer_cta" pf_anchor="'dealer'"/>
+        </div>
+    </t>
+</template>
+
+<!-- Contact Us: the theme banner and the office card beside the form -->
+<template id="contactus" inherit_id="website.contactus" name="Poultry Feed Contact Us">
+    <xpath expr="//div[@id='wrap']" position="replace">
+        <div id="wrap" class="oe_structure">
+            <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+                     style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_mill.svg');">
+                <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+                <div class="container">
+                    <p class="pf_eyebrow">Contact</p>
+                    <h1 class="display-5">Get in touch</h1>
+                    <p class="lead mb-0">Talk to our sales team, our vets or our dealer desk.</p>
+                </div>
+            </section>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_contact"/>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

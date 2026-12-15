@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="theme_rt_poultry_feed.HeroOption">
+    <BuilderRow label.translate="Numbers">
+        <BuilderCheckbox applyTo="'.pf_hero_stats'" classAction="'d-none'" inverseAction="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Numbers Style">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Glass</BuilderSelectItem>
+            <BuilderSelectItem classAction="'pf_stats_plain'">Plain</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_poultry_feed.CardsOption">
+    <BuilderRow label.translate="Card Style">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Shadow</BuilderSelectItem>
+            <BuilderSelectItem classAction="'pf_cards_bordered'">Bordered</BuilderSelectItem>
+            <BuilderSelectItem classAction="'pf_cards_flat'">Flat</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+    <BuilderRow label.translate="Hover Effect">
+        <BuilderCheckbox classAction="'pf_no_hover'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_poultry_feed.ProcessOption">
+    <BuilderRow label.translate="Connecting Line">
+        <BuilderCheckbox classAction="'pf_no_line'" inverseAction="true"/>
+    </BuilderRow>
+    <BuilderRow label.translate="Step Numbers">
+        <BuilderCheckbox classAction="'pf_no_numbers'" inverseAction="true"/>
+    </BuilderRow>
+</t>
+
+<t t-name="theme_rt_poultry_feed.TimelineOption">
+    <BuilderRow label.translate="Layout">
+        <BuilderSelect>
+            <BuilderSelectItem classAction="''">Alternating</BuilderSelectItem>
+            <BuilderSelectItem classAction="'pf_timeline_left'">One Side</BuilderSelectItem>
+        </BuilderSelect>
+    </BuilderRow>
+</t>
+
+<t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+    <xpath expr="//t[@id='snippet_specific_options']" position="after">
+        <pf_hero_option template="theme_rt_poultry_feed.HeroOption" selector=".s_pf_hero"/>
+        <pf_cards_option template="theme_rt_poultry_feed.CardsOption" selector=".s_pf_values, .s_pf_divisions, .s_pf_feed_range, .s_pf_team"/>
+        <pf_process_option template="theme_rt_poultry_feed.ProcessOption" selector=".s_pf_process"/>
+        <pf_timeline_option template="theme_rt_poultry_feed.TimelineOption" selector=".s_pf_timeline"/>
+    </xpath>
+</t>
+
+<!-- The theme layout in the mega menu Template option -->
+<t t-inherit="website.MegaMenuOption" t-inherit-mode="extension">
+    <xpath expr="//BuilderSelect[contains(@id, 'mega_menu_template_opt')]" position="inside">
+        <BuilderSelectItem
+            title.translate="Feed Divisions"
+            actionParam="{
+                view: 'theme_rt_poultry_feed.s_mega_menu_pf_feeds',
+                templateClass: 's_mega_menu_pf_feeds',
+            }">
+            <Image class="'w-75 m-auto'" src="'/theme_rt_poultry_feed/static/src/img/snippets_thumbs/mega_feeds.svg'"/>
+        </BuilderSelectItem>
+    </xpath>
+</t>
+
+</templates>

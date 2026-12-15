@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- "Poultry & Fish Feed" category in the editor's block panel -->
+<template id="snippets" inherit_id="website.snippets" name="Poultry &amp; Fish Feed Snippets">
+    <xpath expr="//snippets[@id='snippet_groups']/t[@snippet-group='intro']" position="before">
+        <t snippet-group="poultry_feed" t-snippet="website.s_snippet_group" string="Poultry &amp; Fish Feed"
+            t-thumbnail="/theme_rt_poultry_feed/static/src/img/snippets_thumbs/poultry_feed.svg"/>
+    </xpath>
+    <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+        <t t-snippet="theme_rt_poultry_feed.s_pf_hero" string="Feed Hero" group="poultry_feed" label="Cover">
+            <keywords>feed, poultry, fish, hero, cover, banner, numbers, counter, video</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_counters" string="Impact Numbers" group="poultry_feed">
+            <keywords>feed, numbers, counter, animated, statistics, impact</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_story" string="Story" group="poultry_feed">
+            <keywords>feed, about, story, image, text, mill</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_values" string="Mission &amp; Values" group="poultry_feed">
+            <keywords>feed, values, mission, people, place, planet, principles</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_divisions" string="Division Cards" group="poultry_feed">
+            <keywords>feed, divisions, businesses, broiler, layer, fish, shrimp, cattle, cards</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_feed_range" string="Feed Range Tabs" group="poultry_feed">
+            <keywords>feed, products, range, tabs, stage, starter, grower, finisher, protein</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_process" string="Mill Process" group="poultry_feed">
+            <keywords>feed, process, steps, mill, manufacturing, quality</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_feeding_guide" string="Feeding Guide" group="poultry_feed">
+            <keywords>feed, guide, table, intake, broiler, schedule</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_farmers" string="Farmers First" group="poultry_feed">
+            <keywords>feed, farmers, support, training, vet, advisory</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_timeline" string="Timeline" group="poultry_feed">
+            <keywords>feed, timeline, history, journey, milestones</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_team" string="Leadership" group="poultry_feed">
+            <keywords>feed, team, leadership, management, people</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_badges" string="Quality Badges" group="poultry_feed">
+            <keywords>feed, certifications, quality, badges, awards</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_dealer_cta" string="Dealer Call to Action" group="poultry_feed">
+            <keywords>feed, dealer, distributor, call to action, cta, apply</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_page_banner" string="Page Banner" group="poultry_feed">
+            <keywords>feed, banner, title, header, cover</keywords>
+        </t>
+        <t t-snippet="theme_rt_poultry_feed.s_pf_contact" string="Contact &amp; Form" group="poultry_feed">
+            <keywords>feed, contact, form, office, address, map</keywords>
+        </t>
+    </xpath>
+</template>
+
+</odoo>

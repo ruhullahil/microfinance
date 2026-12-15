@@ -1,0 +1,606 @@
+//------------------------------------------------------------------------------
+// Poultry & Fish Feed theme styles. Colours come from the website palette, so
+// the Theme tab of the editor recolours every block.
+//------------------------------------------------------------------------------
+
+$pf-green: o-color('o-color-1');
+$pf-gold: o-color('o-color-2');
+$pf-cream: o-color('o-color-3');
+$pf-deep: o-color('o-color-5');
+$pf-shadow: 0 .75rem 2rem rgba(18, 48, 31, .10);
+$pf-shadow-hover: 0 1.25rem 2.5rem rgba(18, 48, 31, .18);
+
+.pf_eyebrow.pf_eyebrow {
+    display: inline-block;
+    font-family: $headings-font-family;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: $pf-gold;
+    margin-bottom: .6rem;
+}
+
+.pf_icon_round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    background-color: rgba($pf-gold, .15);
+    color: $pf-gold;
+    margin-bottom: 1rem;
+}
+
+.pf_checklist li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: .6rem;
+    &::before {
+        content: "check";
+        font-family: 'Material Symbols Outlined';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1.4rem;
+        height: 1.4rem;
+        line-height: 1.4rem;
+        text-align: center;
+        border-radius: 50%;
+        font-size: 1rem;
+        background-color: $pf-green;
+        color: #FFFFFF;
+    }
+}
+
+// Header ----------------------------------------------------------------------
+header#top {
+    .navbar-nav .nav-link {
+        font-weight: 600;
+        font-size: .92rem;
+    }
+    .btn_cta {
+        padding: .55rem 1.4rem;
+    }
+}
+
+// Mega menu -------------------------------------------------------------------
+.s_mega_menu_pf_feeds {
+    .pf_mega_col {
+        img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: $border-radius;
+            margin-bottom: .75rem;
+        }
+        h6 {
+            font-weight: 700;
+            color: $pf-green;
+        }
+        .nav-link {
+            padding: .2rem 0;
+            font-size: .9rem;
+            &:hover {
+                color: $pf-gold;
+            }
+        }
+    }
+    .pf_mega_promo {
+        padding: 1.5rem;
+        border-radius: $border-radius;
+        .nav-link {
+            padding: .2rem 0;
+            text-decoration: underline;
+        }
+    }
+}
+
+// Hero ------------------------------------------------------------------------
+.s_pf_hero {
+    .pf_hero_title {
+        font-size: clamp(2.2rem, 5vw, 3.75rem);
+        font-weight: 800;
+        line-height: 1.1;
+    }
+    .pf_hero_stats {
+        .pf_stat {
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, .10);
+            backdrop-filter: blur(6px);
+            border-left: 3px solid $pf-gold;
+            & + .pf_stat {
+                border-left-color: rgba(255, 255, 255, .25);
+            }
+        }
+    }
+    &.pf_stats_plain .pf_hero_stats .pf_stat {
+        background: none;
+        backdrop-filter: none;
+    }
+}
+.pf_stat_value {
+    font-family: $headings-font-family;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: $pf-gold;
+}
+
+// Story -----------------------------------------------------------------------
+.s_pf_story {
+    .pf_story_img {
+        position: relative;
+        img {
+            border-radius: $border-radius-lg;
+            box-shadow: $pf-shadow;
+        }
+    }
+    .pf_story_badge {
+        position: absolute;
+        right: -1rem;
+        bottom: -1.5rem;
+        padding: 1.1rem 1.4rem;
+        border-radius: $border-radius;
+        box-shadow: $pf-shadow;
+        text-align: center;
+        strong {
+            display: block;
+            font-size: 2rem;
+            line-height: 1;
+            font-family: $headings-font-family;
+        }
+        span {
+            font-size: .8rem;
+        }
+    }
+}
+@include media-breakpoint-down(lg) {
+    .s_pf_story {
+        .pf_story_img {
+            margin-bottom: 2rem;
+        }
+        .pf_story_badge {
+            right: 1rem;
+        }
+    }
+}
+
+// Cards shared by values, divisions, feeds and team -----------------------------
+%pf-card {
+    background-color: #FFFFFF;
+    color: $pf-deep;
+    border-radius: $border-radius-lg;
+    box-shadow: $pf-shadow;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.pf_value_card, .pf_feed_card, .pf_team_card, .pf_division_card {
+    @extend %pf-card;
+}
+.s_pf_values, .s_pf_divisions, .s_pf_feed_range, .s_pf_team {
+    &:not(.pf_no_hover) :is(.pf_value_card, .pf_feed_card, .pf_team_card, .pf_division_card):hover {
+        transform: translateY(-6px);
+        box-shadow: $pf-shadow-hover;
+    }
+    &.pf_cards_bordered :is(.pf_value_card, .pf_feed_card, .pf_team_card, .pf_division_card) {
+        box-shadow: none;
+        border: 1px solid rgba($pf-deep, .12);
+    }
+    &.pf_cards_flat :is(.pf_value_card, .pf_feed_card, .pf_team_card, .pf_division_card) {
+        box-shadow: none;
+        background-color: rgba($pf-cream, .6);
+    }
+}
+
+// Values ----------------------------------------------------------------------
+.pf_value_card {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    h5 {
+        font-weight: 700;
+    }
+}
+.pf_three_p .pf_p_circle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    border: 3px dashed $pf-gold;
+    background-color: $pf-green;
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 .5rem rgba(255, 255, 255, .08);
+    .oi {
+        font-size: 2rem;
+        margin-bottom: .25rem;
+    }
+    strong {
+        font-family: $headings-font-family;
+        font-size: 1.25rem;
+    }
+}
+
+// Divisions -------------------------------------------------------------------
+.pf_division_card {
+    overflow: hidden;
+    text-decoration: none !important;
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+    &:hover img {
+        transform: scale(1.06);
+    }
+    .pf_division_body {
+        padding: 1.4rem 1.5rem 1.5rem;
+        h4 {
+            font-weight: 700;
+            color: $pf-green;
+        }
+        p {
+            color: rgba($pf-deep, .75);
+        }
+    }
+    .pf_more {
+        font-weight: 600;
+        color: $pf-gold;
+        .oi {
+            transition: transform .25s ease;
+        }
+    }
+    &:hover .pf_more .oi {
+        transform: translateX(4px);
+    }
+}
+
+// Feed range ------------------------------------------------------------------
+.s_pf_feed_range {
+    .nav-pills {
+        gap: .5rem;
+        .nav-link {
+            border-radius: 2rem;
+            padding: .6rem 1.5rem;
+            font-weight: 600;
+            background-color: #FFFFFF;
+            color: $pf-deep;
+            box-shadow: $pf-shadow;
+            &.active {
+                background-color: $pf-green;
+                color: #FFFFFF;
+            }
+        }
+    }
+    .s_text_block {
+        background: none;
+    }
+}
+.pf_feed_card {
+    position: relative;
+    padding: 1.5rem;
+    text-align: center;
+    img {
+        height: 10rem;
+        margin: .5rem auto 1rem;
+    }
+    h5 {
+        font-weight: 700;
+        color: $pf-green;
+    }
+    .pf_feed_stage {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        padding: .15rem .7rem;
+        border-radius: 1rem;
+        font-size: .72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background-color: $pf-gold;
+        color: #FFFFFF;
+    }
+    .pf_feed_specs {
+        margin: 1rem 0 1.25rem;
+        text-align: left;
+        li {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .35rem 0;
+            font-size: .88rem;
+            border-bottom: 1px dashed rgba($pf-deep, .15);
+            span {
+                color: rgba($pf-deep, .6);
+            }
+            strong {
+                text-align: right;
+            }
+        }
+    }
+}
+
+// Mill process ----------------------------------------------------------------
+.s_pf_process {
+    .pf_steps {
+        position: relative;
+    }
+    .pf_step_icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 50%;
+        background-color: $pf-green;
+        color: #FFFFFF;
+        font-size: 1.9rem;
+        box-shadow: 0 0 0 .5rem rgba($pf-green, .12);
+        z-index: 1;
+    }
+    .pf_step_no {
+        position: absolute;
+        top: -.3rem;
+        right: -.3rem;
+        width: 1.6rem;
+        height: 1.6rem;
+        line-height: 1.6rem;
+        border-radius: 50%;
+        font-size: .75rem;
+        font-weight: 700;
+        background-color: $pf-gold;
+        color: #FFFFFF;
+    }
+    .pf_step h6 {
+        font-weight: 700;
+    }
+    &.pf_no_numbers .pf_step_no {
+        display: none;
+    }
+}
+@include media-breakpoint-up(lg) {
+    .s_pf_process:not(.pf_no_line) .pf_steps::before {
+        content: "";
+        position: absolute;
+        top: 2.25rem;
+        left: 7%;
+        right: 7%;
+        border-top: 2px dashed rgba($pf-gold, .7);
+    }
+}
+
+// Feeding guide ---------------------------------------------------------------
+.s_pf_feeding_guide {
+    .pf_table_wrap {
+        border-radius: $border-radius-lg;
+        box-shadow: $pf-shadow;
+    }
+    thead th {
+        background-color: $pf-green;
+        color: #FFFFFF;
+        font-family: $headings-font-family;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 1rem;
+    }
+    tbody td {
+        padding: .9rem 1rem;
+        &:first-child {
+            font-weight: 700;
+            color: $pf-gold;
+        }
+    }
+}
+
+// Farmers first ---------------------------------------------------------------
+.pf_rounded_img {
+    border-radius: $border-radius-lg;
+    box-shadow: $pf-shadow;
+}
+.s_pf_farmers {
+    .pf_support_item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        > .oi {
+            flex: 0 0 3rem;
+            height: 3rem;
+            line-height: 3rem;
+            text-align: center;
+            border-radius: $border-radius;
+            font-size: 1.4rem;
+            background-color: $pf-green;
+            color: #FFFFFF;
+        }
+        h6 {
+            font-weight: 700;
+            margin-bottom: .2rem;
+        }
+        p {
+            margin-bottom: 0;
+        }
+    }
+    .pf_targets {
+        strong {
+            display: block;
+            font-family: $headings-font-family;
+            font-size: 2rem;
+            color: $pf-gold;
+        }
+        span {
+            font-size: .9rem;
+        }
+    }
+}
+
+// Timeline --------------------------------------------------------------------
+.pf_timeline {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        border-left: 3px solid rgba($pf-gold, .5);
+    }
+    .pf_timeline_item {
+        position: relative;
+        width: 50%;
+        padding: 0 2.5rem 2rem 0;
+        &::after {
+            content: "";
+            position: absolute;
+            top: 1.6rem;
+            right: -.6rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            background-color: $pf-gold;
+            box-shadow: 0 0 0 .35rem rgba($pf-gold, .25);
+        }
+        &.pf_right {
+            margin-left: 50%;
+            padding: 0 0 2rem 2.5rem;
+            &::after {
+                left: -.6rem;
+                right: auto;
+            }
+        }
+    }
+    .pf_timeline_card {
+        @extend %pf-card;
+        padding: 1.5rem;
+        h5 {
+            font-weight: 700;
+            color: $pf-green;
+        }
+    }
+    .pf_timeline_year {
+        display: inline-block;
+        font-family: $headings-font-family;
+        font-weight: 800;
+        color: $pf-gold;
+        margin-bottom: .4rem;
+    }
+}
+@mixin pf-timeline-one-side {
+    &::before {
+        left: .6rem;
+    }
+    .pf_timeline_item, .pf_timeline_item.pf_right {
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 2rem 2.75rem;
+        &::after {
+            left: 0;
+            right: auto;
+        }
+    }
+}
+.s_pf_timeline.pf_timeline_left .pf_timeline {
+    @include pf-timeline-one-side;
+}
+@include media-breakpoint-down(md) {
+    .pf_timeline {
+        @include pf-timeline-one-side;
+    }
+}
+
+// Team ------------------------------------------------------------------------
+.pf_team_card {
+    padding: 2rem 1.5rem;
+    img {
+        width: 8rem;
+        height: 8rem;
+        object-fit: cover;
+        border: 4px solid $pf-cream;
+    }
+    .pf_role {
+        font-weight: 600;
+        color: $pf-gold;
+        margin-bottom: .5rem;
+    }
+}
+
+// Badges ----------------------------------------------------------------------
+.s_pf_badges .pf_badge img {
+    height: 5.5rem;
+    transition: transform .3s ease;
+    &:hover {
+        transform: rotate(-8deg) scale(1.05);
+    }
+}
+
+// Page banner and call to action ------------------------------------------------
+.s_pf_page_banner {
+    .pf_eyebrow {
+        margin-bottom: .3rem;
+    }
+    h1 {
+        font-weight: 800;
+    }
+}
+.s_pf_page_banner, .s_pf_hero, .s_pf_dealer_cta {
+    color: #FFFFFF;
+    :is(h1, h2, h3, .lead) {
+        color: #FFFFFF;
+    }
+}
+
+// Contact ---------------------------------------------------------------------
+.s_pf_contact {
+    .pf_office {
+        padding: 2rem;
+        border-radius: $border-radius-lg;
+        img {
+            border-radius: $border-radius;
+        }
+    }
+    .pf_office_list li {
+        display: flex;
+        gap: .75rem;
+        margin-bottom: .8rem;
+        .oi {
+            color: $pf-gold;
+            font-size: 1.25rem;
+        }
+    }
+    .s_website_form {
+        padding: 0;
+    }
+}
+
+// Footer ----------------------------------------------------------------------
+.pf_footer {
+    h5 {
+        font-weight: 700;
+        margin-bottom: 1.1rem;
+        color: #FFFFFF;
+    }
+    li {
+        margin-bottom: .5rem;
+    }
+    a {
+        opacity: .85;
+        &:hover {
+            opacity: 1;
+            color: $pf-gold;
+        }
+    }
+    .s_social_media a .oi {
+        width: 2.4rem;
+        height: 2.4rem;
+        line-height: 2.4rem;
+        text-align: center;
+        background-color: rgba(255, 255, 255, .1);
+        margin-right: .35rem;
+    }
+}

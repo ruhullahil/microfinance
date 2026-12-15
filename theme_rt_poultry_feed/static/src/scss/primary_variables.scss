@@ -1,0 +1,62 @@
+//------------------------------------------------------------------------------
+// Poultry & Fish Feed: fonts, colour palettes and website values
+//------------------------------------------------------------------------------
+
+$o-theme-font-configs: map-merge($o-theme-font-configs, (
+    'Montserrat': (
+        'family': ('Montserrat', sans-serif),
+        'url': 'Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i,800',
+    ),
+    'Open Sans': (
+        'family': ('Open Sans', sans-serif),
+        'url': 'Open+Sans:300,300i,400,400i,600,600i,700,700i',
+    ),
+));
+
+// o-color-1: feed green (buttons, links), o-color-2: grain gold (accents,
+// numbers), o-color-3: cream (light sections), o-color-4: white,
+// o-color-5: deep green (footer, dark bands).
+$o-color-palettes: map-merge($o-color-palettes, (
+    'poultry-feed-1': o-make-palette(#1F6B3A, #E8A317, (
+        'o-color-3': #F7F4EA,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #12301F,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+    // Aqua: for brands that lead with fish and shrimp feed
+    'poultry-feed-2': o-make-palette(#0E6E8C, #E8A317, (
+        'o-color-3': #EEF6F8,
+        'o-color-4': #FFFFFF,
+        'o-color-5': #0B2A3A,
+        'menu': 1,
+        'footer': 5,
+        'copyright': 5,
+    )),
+));
+$o-selected-color-palettes-names: join(('poultry-feed-1', 'poultry-feed-2'), $o-selected-color-palettes-names);
+
+$o-website-values-palettes: (
+    (
+        'color-palettes-name': 'poultry-feed-1',
+
+        'font': 'Open Sans',
+        'headings-font': 'Montserrat',
+        'navbar-font': 'Montserrat',
+        'buttons-font': 'Montserrat',
+
+        'header-template': 'default',
+        'logo-height': 3rem,
+        'menu-shadow-class': 'shadow-sm',
+        'footer-template': 'default',
+        'footer-scrolltop': true,
+
+        'btn-padding-y': .6rem,
+        'btn-padding-x': 1.5rem,
+        'btn-border-radius': 2rem,
+        'btn-border-radius-sm': 2rem,
+        'btn-border-radius-lg': 2rem,
+        'input-border-radius': .5rem,
+    ),
+);

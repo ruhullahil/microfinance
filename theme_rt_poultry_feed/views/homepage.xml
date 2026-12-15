@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- The homepage is assembled from the theme snippets. When the theme is
+     applied, these calls are rendered once into plain HTML (see
+     theme.utils._rt_poultry_render_pages), so every block stays editable. -->
+<template id="homepage" inherit_id="website.homepage" name="Poultry Feed Homepage">
+    <xpath expr="//div[@id='wrap']" position="replace">
+        <div id="wrap" class="oe_structure">
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_hero"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_story"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_feed_range"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_divisions"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_process"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_farmers"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_counters"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_badges"/>
+            <t t-snippet-call="theme_rt_poultry_feed.s_pf_dealer_cta"/>
+        </div>
+    </xpath>
+</template>
+
+</odoo>

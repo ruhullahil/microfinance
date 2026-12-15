@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- An ir.ui.view record, not a <template>: in a theme module a <template>
+     becomes a theme view that exists only as website copies, and the
+     editor's mega menu Template option renders its layouts with no website. -->
+
+<!-- Mega menu: one column per feed division with its picture and feeds, and
+     a dealer box. Picked from the mega menu Template option ("Feed Divisions"),
+     or created by the theme for the "Our Feeds" menu. -->
+<record id="mega_menu_layout_feeds" model="ir.ui.view">
+    <field name="name">Menu - Feed Divisions</field>
+    <field name="key">theme_rt_poultry_feed.s_mega_menu_pf_feeds</field>
+    <field name="type">qweb</field>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+    <field name="arch" type="xml">
+<t t-name="theme_rt_poultry_feed.s_mega_menu_pf_feeds">
+    <section class="s_mega_menu_pf_feeds pt32 pb32 o_colored_level o_cc o_cc1">
+        <div class="container">
+            <div class="row g-4">
+                <t t-foreach="[
+                    ('div_broiler', 'Poultry Feed', '/our-feeds#range', ['Broiler Pre-Starter', 'Broiler Starter', 'Broiler Finisher', 'Layer Production', 'Sonali Feed']),
+                    ('div_fish', 'Fish &amp; Shrimp Feed', '/our-feeds#range', ['Nursery Floating', 'Grower Floating', 'Finisher Floating', 'Sinking Fish Feed', 'Shrimp Grower']),
+                    ('div_cattle', 'Cattle Feed', '/our-feeds#range', ['Calf Starter', 'Dairy Booster', 'Beef Fattener', 'Mineral Mix']),
+                ]" t-as="col">
+                    <div class="col-md-6 col-lg-3 pf_mega_col">
+                        <a t-att-href="col[2]"><img t-att-src="'/theme_rt_poultry_feed/static/src/img/%s.svg' % col[0]" t-att-alt="col[1]"/></a>
+                        <h6 t-out="col[1]"/>
+                        <nav class="nav flex-column">
+                            <t t-foreach="col[3]" t-as="feed">
+                                <a class="nav-link" t-att-href="col[2]" t-out="feed"/>
+                            </t>
+                        </nav>
+                    </div>
+                </t>
+                <div class="col-md-6 col-lg-3">
+                    <div class="pf_mega_promo o_cc o_cc5 h-100">
+                        <h6>Not sure which feed?</h6>
+                        <p>Read our feeding guide or talk to one of our vets.</p>
+                        <nav class="nav flex-column mb-3">
+                            <a class="nav-link" href="/our-feeds#guide">Feeding guide</a>
+                            <a class="nav-link" href="/our-feeds#process">How we make feed</a>
+                        </nav>
+                        <a href="/contactus" class="btn btn-secondary btn-sm">Find a Dealer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</t>
+    </field>
+</record>
+
+</odoo>

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Hero: a cover with a dark filter, the mission, two buttons and three
+     standard Animated Numbers (the editor sets their start and end values).
+     The editor's background options can swap the picture for a video. -->
+<template id="s_pf_hero" name="Feed Hero">
+    <section class="s_pf_hero oe_img_bg o_bg_img_center o_full_screen_height pt96 pb64" data-snippet="s_pf_hero" data-name="Feed Hero"
+             style="background-image: url('/theme_rt_poultry_feed/static/src/img/hero_farm.svg');">
+        <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .35) 70%);"/>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="pf_eyebrow o_animate o_anim_fade_in o_anim_from_bottom">Poultry · Fish · Cattle Nutrition</p>
+                    <h1 class="pf_hero_title o_animate o_anim_fade_in o_anim_from_bottom">Better feed for stronger flocks and healthier ponds</h1>
+                    <p class="lead mt-3 o_animate o_anim_fade_in o_anim_from_bottom" style="animation-delay: .2s;">Balanced, lab tested feed made in our own mills, delivered to farmers through dealers in every district.</p>
+                    <p class="mt-4 o_animate o_anim_fade_in o_anim_from_bottom" style="animation-delay: .4s;">
+                        <a href="/our-feeds" class="btn btn-secondary btn-lg me-2 mb-2">Explore Our Feeds</a>
+                        <a href="/contactus" class="btn btn-outline-light btn-lg mb-2">Find a Dealer</a>
+                    </p>
+                </div>
+            </div>
+            <div class="row pf_hero_stats mt-5 g-0">
+                <div class="col-md-4 pf_stat">
+                    <div class="s_animated_number o_animable d-flex" data-name="Animated Number" data-start-value="0" data-end-value="35" style="animation-duration: 2s">
+                        <div class="s_animated_number_content d-flex flex-column-reverse me-auto">
+                            <div class="s_animated_number_label oe_unremovable"><span>Farmers served every year</span></div>
+                            <div class="s_animated_number_display pf_stat_value"><span class="s_animated_number_value oe_unremovable o_not_editable" contenteditable="false">0</span>K+</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 pf_stat">
+                    <div class="s_animated_number o_animable d-flex" data-name="Animated Number" data-start-value="0" data-end-value="450" style="animation-duration: 2s">
+                        <div class="s_animated_number_content d-flex flex-column-reverse me-auto">
+                            <div class="s_animated_number_label oe_unremovable"><span>Tonnes of feed every day</span></div>
+                            <div class="s_animated_number_display pf_stat_value"><span class="s_animated_number_value oe_unremovable o_not_editable" contenteditable="false">0</span>+</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 pf_stat">
+                    <div class="s_animated_number o_animable d-flex" data-name="Animated Number" data-start-value="0" data-end-value="25" style="animation-duration: 2s">
+                        <div class="s_animated_number_content d-flex flex-column-reverse me-auto">
+                            <div class="s_animated_number_label oe_unremovable"><span>Years of animal nutrition</span></div>
+                            <div class="s_animated_number_display pf_stat_value"><span class="s_animated_number_value oe_unremovable o_not_editable" contenteditable="false">0</span>+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Band of four Animated Numbers with icons -->
+<template id="s_pf_counters" name="Feed Numbers">
+    <section class="s_pf_counters o_cc o_cc5 pt64 pb64" data-snippet="s_pf_counters" data-name="Feed Numbers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb32">
+                    <p class="pf_eyebrow">Our impact</p>
+                    <h2>Growing with the farmers we feed</h2>
+                    <p>Every bag carries the work of our nutritionists, our mills and the dealers who bring it to the village.</p>
+                </div>
+            </div>
+            <div class="row text-center">
+                <t t-foreach="[('factory', 4, '', 'Feed mills'), ('local_shipping', 1200, '+', 'Dealers and retailers'), ('group', 35, 'K+', 'Farmers supported'), ('science', 24, '/7', 'Vet and nutrition advice')]" t-as="stat">
+                    <div class="col-6 col-lg-3 pb24 pf_counter">
+                        <i t-attf-class="oi oi-filled pf_icon_round" t-att-data-icon="stat[0]"/>
+                        <div class="s_animated_number o_animable d-flex" data-name="Animated Number" data-start-value="0" t-att-data-end-value="stat[1]" style="animation-duration: 2s">
+                            <div class="s_animated_number_content d-flex flex-column-reverse mx-auto">
+                                <div class="s_animated_number_label oe_unremovable"><span t-out="stat[3]"/></div>
+                                <div class="s_animated_number_display pf_stat_value"><span class="s_animated_number_value oe_unremovable o_not_editable" contenteditable="false">0</span><t t-out="stat[2]"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Picture and text with highlights and a button -->
+<template id="s_pf_story" name="Feed Story">
+    <section class="s_pf_story pt80 pb80" data-snippet="s_pf_story" data-name="Feed Story">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 pb24 o_animate o_anim_fade_in o_anim_from_left">
+                    <div class="pf_story_img">
+                        <img src="/theme_rt_poultry_feed/static/src/img/story_mill.svg" class="img-fluid" alt="Our feed mill"/>
+                        <div class="pf_story_badge o_cc o_cc3"><strong>25+</strong><span>years of feed making</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <p class="pf_eyebrow">Our story</p>
+                    <h2>From one small mill to the feed farmers trust</h2>
+                    <p class="lead">We started as a small mash mill serving the poultry farms of one district. Today our mills make poultry, fish and cattle feed for farmers across the country.</p>
+                    <p>Every formula is built by our nutritionists, checked in our own laboratory and made from raw materials we test on arrival. Farmers get the same quality in every bag, season after season.</p>
+                    <ul class="pf_checklist list-unstyled my-4">
+                        <li>Formulas for each breed and growth stage</li>
+                        <li>Raw materials tested before they enter the mill</li>
+                        <li>Free advice from our vets and fish experts</li>
+                    </ul>
+                    <p><a href="/about-us" class="btn btn-primary">Learn More</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Values cards and the three P circles -->
+<template id="s_pf_values" name="Feed Values">
+    <section class="s_pf_values o_cc o_cc2 pt80 pb80" data-snippet="s_pf_values" data-name="Feed Values">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb32">
+                    <p class="pf_eyebrow">Mission and values</p>
+                    <h2>What we stand for</h2>
+                    <p>Our mission is simple: affordable, reliable nutrition that helps every farmer earn more from every animal.</p>
+                </div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <t t-foreach="[('verified', 'Trust', 'We say what is in the bag, and the bag holds what we say.'), ('schedule', 'Reliability', 'Feed reaches the dealer on time, in every season.'), ('lightbulb', 'Innovation', 'New formulas from research, field trials and farmer feedback.'), ('handshake', 'Partnership', 'We grow when the farmers and dealers we work with grow.'), ('autorenew', 'Improvement', 'Every batch is measured, so every next batch is better.')]" t-as="value">
+                    <div class="col-sm-6 col-lg">
+                        <div class="pf_value_card h-100 o_animate o_anim_fade_in o_anim_from_bottom">
+                            <i class="oi oi-filled pf_icon_round" t-att-data-icon="value[0]"/>
+                            <h5 t-out="value[1]"/>
+                            <p class="mb-0" t-out="value[2]"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <div class="row pf_three_p text-center mt-5">
+                <t t-foreach="[('group', 'People', 'Better incomes for farmers, safer food for families.'), ('location_on', 'Place', 'Mills, jobs and dealers close to rural communities.'), ('eco', 'Planet', 'Less waste, cleaner water and responsible sourcing.')]" t-as="p">
+                    <div class="col-md-4 pb24">
+                        <div class="pf_p_circle"><i class="oi oi-filled" t-att-data-icon="p[0]"/><strong t-out="p[1]"/></div>
+                        <p class="mt-3 mb-0" t-out="p[2]"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Six picture cards: the business divisions -->
+<template id="s_pf_divisions" name="Feed Divisions">
+    <section class="s_pf_divisions pt80 pb80" data-snippet="s_pf_divisions" data-name="Feed Divisions">
+        <div class="container">
+            <div class="row align-items-end pb32">
+                <div class="col-lg-7">
+                    <p class="pf_eyebrow">Our businesses</p>
+                    <h2>Nutrition for every farm</h2>
+                </div>
+                <div class="col-lg-5">
+                    <p class="mb-0">From day old chicks to dairy cows, from nursery ponds to shrimp farms, each division has its own nutritionists and field team.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <t t-foreach="[('div_broiler', 'Broiler Feed', 'Fast, even growth with a better feed conversion ratio.'), ('div_layer', 'Layer Feed', 'Strong shells and steady laying through the whole cycle.'), ('div_sonali', 'Sonali &amp; Native Birds', 'Formulas for local breeds raised by small farmers.'), ('div_fish', 'Fish Feed', 'Floating and sinking feed for carp, tilapia and pangas.'), ('div_shrimp', 'Shrimp Feed', 'High protein pellets that hold their shape in water.'), ('div_cattle', 'Cattle &amp; Dairy Feed', 'More milk and healthier weight gain for cattle.')]" t-as="division">
+                    <div class="col-md-6 col-lg-4">
+                        <a href="/our-feeds" class="pf_division_card d-block o_animate o_anim_fade_in o_anim_from_bottom">
+                            <img t-att-src="'/theme_rt_poultry_feed/static/src/img/%s.svg' % division[0]" class="img-fluid" t-att-alt="division[1]"/>
+                            <div class="pf_division_body">
+                                <h4 t-out="division[1]"/>
+                                <p t-out="division[2]"/>
+                                <span class="pf_more">Discover <i class="oi" data-icon="east"/></span>
+                            </div>
+                        </a>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Feed range by growth stage, in standard tabs -->
+<template id="s_pf_feed_range" name="Feed Range">
+    <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+    <section class="s_tabs_common s_tabs s_pf_feed_range o_cc o_cc2 pt80 pb80" data-snippet="s_pf_feed_range" data-name="Feed Range" data-vcss="003" data-vxml="002">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb24">
+                    <p class="pf_eyebrow">Our feed range</p>
+                    <h2>The right feed for every stage</h2>
+                    <p>Each formula matches the age and needs of the animal, from the first day to market weight.</p>
+                </div>
+            </div>
+            <div class="s_tabs_main o_direction_horizontal">
+                <div class="s_tabs_nav mb-4 overflow-y-hidden overflow-x-auto" data-name="Tab Header" role="navigation">
+                    <ul class="nav nav-pills justify-content-center flex-nowrap" role="tablist">
+                        <t t-foreach="['Poultry Feed', 'Fish &amp; Shrimp Feed', 'Cattle Feed']" t-as="tab">
+                            <li class="nav-item" role="presentation">
+                                <a t-attf-class="oe_unremovable nav-link text-break {{'active' if tab_first else ''}}" t-attf-id="pf_range_link_{{uniq}}_{{tab_index}}" data-bs-toggle="tab"
+                                   t-attf-href="#pf_range_{{uniq}}_{{tab_index}}" role="tab" t-attf-aria-controls="pf_range_{{uniq}}_{{tab_index}}" t-att-aria-selected="'true' if tab_first else 'false'" t-out="tab"/>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+                <div class="s_tabs_content tab-content">
+                    <t t-foreach="[
+                        ('bag_poultry', [('Broiler Pre-Starter', 'Day 1 to 10', '23%', 'Crumble'), ('Broiler Starter', 'Day 11 to 21', '22%', 'Crumble / Pellet'), ('Broiler Finisher', 'Day 22 to market', '20%', 'Pellet'), ('Layer Production', 'From week 19', '17%', 'Mash')]),
+                        ('bag_fish', [('Nursery Floating', 'Fry, 0.5 to 1 mm', '35%', 'Floating crumble'), ('Grower Floating', 'Fingerling, 2 mm', '30%', 'Floating pellet'), ('Finisher Floating', 'Table fish, 3 to 4 mm', '26%', 'Floating pellet'), ('Shrimp Grower', 'Juvenile to harvest', '38%', 'Sinking pellet')]),
+                        ('bag_cattle', [('Calf Starter', 'Week 1 to 12', '18%', 'Pellet'), ('Dairy Booster', 'Milking cows', '20%', 'Pellet'), ('Beef Fattener', '90 day fattening', '16%', 'Pellet'), ('Mineral Mix', 'All cattle', 'Vit. + minerals', 'Powder')]),
+                    ]" t-as="pane">
+                        <div t-attf-class="tab-pane fade {{'show active' if pane_first else ''}}" t-attf-id="pf_range_{{uniq}}_{{pane_index}}" role="tabpanel" t-attf-aria-labelledby="pf_range_link_{{uniq}}_{{pane_index}}">
+                            <div class="oe_structure oe_empty">
+                                <section class="s_text_block" data-snippet="s_text_block" data-name="Text">
+                                    <div class="container-fluid p-0">
+                                        <div class="row g-4">
+                                            <t t-foreach="pane[1]" t-as="feed">
+                                                <div class="col-sm-6 col-lg-3">
+                                                    <div class="pf_feed_card h-100">
+                                                        <span class="pf_feed_stage" t-out="'Stage %s' % (feed_index + 1)"/>
+                                                        <img t-att-src="'/theme_rt_poultry_feed/static/src/img/%s.svg' % pane[0]" class="img-fluid" t-att-alt="feed[0]"/>
+                                                        <h5 t-out="feed[0]"/>
+                                                        <ul class="list-unstyled pf_feed_specs">
+                                                            <li><span>Age</span><strong t-out="feed[1]"/></li>
+                                                            <li><span>Protein</span><strong t-out="feed[2]"/></li>
+                                                            <li><span>Form</span><strong t-out="feed[3]"/></li>
+                                                        </ul>
+                                                        <a href="/contactus" class="btn btn-sm btn-outline-primary">Ask for Price</a>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Mill process: numbered steps joined by a line -->
+<template id="s_pf_process" name="Feed Mill Process">
+    <section class="s_pf_process pt80 pb80" data-snippet="s_pf_process" data-name="Feed Mill Process">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb32">
+                    <p class="pf_eyebrow">How we make it</p>
+                    <h2>From grain to bag in seven checked steps</h2>
+                    <p>Our mills are automated end to end, and every step is logged so each bag can be traced back to its batch.</p>
+                </div>
+            </div>
+            <div class="row pf_steps g-4">
+                <t t-foreach="[('grain', 'Raw Materials', 'Maize, soybean meal and fish meal tested on arrival.'), ('settings', 'Grinding', 'Ground to the right particle size for each animal.'), ('tune', 'Mixing', 'Weighed by computer and mixed to an exact formula.'), ('factory', 'Pelleting', 'Steam conditioned, pelleted or extruded to float.'), ('ac_unit', 'Cooling', 'Cooled and dried so pellets stay hard and fresh.'), ('science', 'Quality Check', 'Every batch sampled for protein, moisture and toxins.'), ('inventory_2', 'Bagging', 'Sealed, labelled with the batch and sent to dealers.')]" t-as="step">
+                    <div class="col-6 col-md-3 col-lg pf_step text-center">
+                        <div class="pf_step_icon"><i class="oi oi-filled" t-att-data-icon="step[0]"/><span class="pf_step_no" t-out="step_index + 1"/></div>
+                        <h6 class="mt-3" t-out="step[1]"/>
+                        <p class="small mb-0" t-out="step[2]"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Feeding guide: a standard table farmers can read on a phone -->
+<template id="s_pf_feeding_guide" name="Feeding Guide">
+    <section class="s_pf_feeding_guide pt80 pb80" data-snippet="s_pf_feeding_guide" data-name="Feeding Guide">
+        <div class="container">
+            <div class="row align-items-end pb24">
+                <div class="col-lg-7">
+                    <p class="pf_eyebrow">Feeding guide</p>
+                    <h2>Broiler feeding programme</h2>
+                </div>
+                <div class="col-lg-5">
+                    <p class="mb-0">Average intake per bird per day. Needs change with breed, weather and housing, so ask our vets for a plan for your farm.</p>
+                </div>
+            </div>
+            <div class="table-responsive pf_table_wrap">
+                <table class="table table-striped align-middle mb-0">
+                    <thead>
+                        <tr><th>Week</th><th>Feed</th><th>Intake per bird per day</th><th>Form</th><th>Water per 100 birds</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Broiler Pre-Starter</td><td>15 to 25 g</td><td>Crumble</td><td>4 to 6 L</td></tr>
+                        <tr><td>2</td><td>Broiler Pre-Starter</td><td>35 to 50 g</td><td>Crumble</td><td>8 to 10 L</td></tr>
+                        <tr><td>3</td><td>Broiler Starter</td><td>60 to 85 g</td><td>Crumble / Pellet</td><td>12 to 16 L</td></tr>
+                        <tr><td>4</td><td>Broiler Finisher</td><td>100 to 130 g</td><td>Pellet</td><td>18 to 22 L</td></tr>
+                        <tr><td>5</td><td>Broiler Finisher</td><td>140 to 170 g</td><td>Pellet</td><td>24 to 28 L</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small mt-3 mb-0"><i class="oi oi-filled me-1" data-icon="info"/>Keep fresh, clean water in front of the birds at all times.</p>
+        </div>
+    </section>
+</template>
+
+<!-- Farmer support with targets -->
+<template id="s_pf_farmers" name="Farmers First">
+    <section class="s_pf_farmers o_cc o_cc2 pt80 pb80" data-snippet="s_pf_farmers" data-name="Farmers First">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-1 pb24 o_animate o_anim_fade_in o_anim_from_right">
+                    <img src="/theme_rt_poultry_feed/static/src/img/farmers.svg" class="img-fluid pf_rounded_img" alt="Farmer with her flock"/>
+                </div>
+                <div class="col-lg-6 pe-lg-5">
+                    <p class="pf_eyebrow">Farmers first</p>
+                    <h2>We grow when farmers grow</h2>
+                    <p class="lead">Good feed is only half the job. Our field team stays with farmers from the first chick to the last sale.</p>
+                    <div class="pf_support mt-4">
+                        <div class="pf_support_item"><i class="oi oi-filled" data-icon="medical_services"/><div><h6>Vet and fish experts on call</h6><p>Farm visits, disease advice and a free helpline.</p></div></div>
+                        <div class="pf_support_item"><i class="oi oi-filled" data-icon="school"/><div><h6>Farmer training</h6><p>Courses on housing, biosecurity and pond care.</p></div></div>
+                        <div class="pf_support_item"><i class="oi oi-filled" data-icon="storefront"/><div><h6>Dealer credit and supply</h6><p>Feed close to the farm, with fair credit terms.</p></div></div>
+                    </div>
+                    <div class="row pf_targets mt-3">
+                        <div class="col-6"><strong>50,000</strong><span>farmers trained by 2028</span></div>
+                        <div class="col-6"><strong>33%</strong><span>of them women farmers</span></div>
+                    </div>
+                    <p class="mt-4"><a href="/farmers-first" class="btn btn-primary">How We Support Farmers</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Vertical timeline -->
+<template id="s_pf_timeline" name="Feed Timeline">
+    <section class="s_pf_timeline pt80 pb80" data-snippet="s_pf_timeline" data-name="Feed Timeline">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb32">
+                    <p class="pf_eyebrow">Our journey</p>
+                    <h2>Twenty five years of feeding the nation</h2>
+                </div>
+            </div>
+            <div class="pf_timeline">
+                <t t-foreach="[('2000 – 2005', 'The first mill', 'A ten tonne mash mill opens to serve local broiler farms.'), ('2006 – 2015', 'Growing with farmers', 'Pellet lines, a layer feed range and a dealer network across the region.'), ('2016 – 2020', 'Into the water', 'An extruder line brings floating fish feed and shrimp feed to pond farmers.'), ('2021 – Today', 'Science at scale', 'A feed laboratory, cattle nutrition and four automated mills.')]" t-as="item">
+                    <div t-attf-class="pf_timeline_item {{'pf_right' if item_index % 2 else ''}} o_animate o_anim_fade_in o_anim_from_bottom">
+                        <div class="pf_timeline_card">
+                            <span class="pf_timeline_year" t-out="item[0]"/>
+                            <h5 t-out="item[1]"/>
+                            <p class="mb-0" t-out="item[2]"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Leadership cards -->
+<template id="s_pf_team" name="Feed Leadership">
+    <section class="s_pf_team pt80 pb80" data-snippet="s_pf_team" data-name="Feed Leadership">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center pb32">
+                    <p class="pf_eyebrow">Leadership and governance</p>
+                    <h2>The people behind every bag</h2>
+                    <p>An experienced board and management team, with nutritionists and vets at the heart of every decision.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <t t-foreach="[('team_1', 'Managing Director', 'Leads strategy and the growth of our mills.'), ('team_2', 'Head of Nutrition', 'Designs every formula with our research team.'), ('team_3', 'Head of Aqua Feed', 'Runs the fish and shrimp feed division.'), ('team_4', 'Head of Farmer Services', 'Leads our vets and field advisers.')]" t-as="member">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="pf_team_card text-center h-100">
+                            <img t-att-src="'/theme_rt_poultry_feed/static/src/img/%s.svg' % member[0]" class="img-fluid rounded-circle" alt="Team member"/>
+                            <h5 class="mt-3">Full Name</h5>
+                            <p class="pf_role" t-out="member[1]"/>
+                            <p class="small mb-0" t-out="member[2]"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Quality badges -->
+<template id="s_pf_badges" name="Quality Badges">
+    <section class="s_pf_badges o_cc o_cc1 pt48 pb48" data-snippet="s_pf_badges" data-name="Quality Badges">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-4">
+                    <p class="pf_eyebrow">Certifications</p>
+                    <h3 class="mb-0">Quality you can check</h3>
+                </div>
+                <t t-foreach="[('badge_quality', 'Quality Assured'), ('badge_lab', 'Lab Tested'), ('badge_antibiotic', 'No Growth Antibiotics'), ('badge_trace', 'Batch Traceable')]" t-as="badge">
+                    <div class="col-6 col-md-3 col-lg-2 text-center pf_badge">
+                        <img t-att-src="'/theme_rt_poultry_feed/static/src/img/%s.svg' % badge[0]" class="img-fluid" t-att-alt="badge[1]"/>
+                        <p class="small mt-2 mb-0" t-out="badge[1]"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Call to action: find or become a dealer -->
+<template id="s_pf_dealer_cta" name="Dealer Call to Action">
+    <section class="s_pf_dealer_cta oe_img_bg o_bg_img_center pt64 pb64" data-snippet="s_pf_dealer_cta" data-name="Dealer Call to Action"
+             style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_field.svg');">
+        <div class="o_we_bg_filter" style="background-color: rgba(18, 48, 31, .82);"/>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 pb16">
+                    <h2>Become a NutriFarm dealer</h2>
+                    <p class="lead mb-0">Join more than 1,200 dealers who bring good feed to farmers, with training, credit and marketing support from us.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="/contactus" class="btn btn-secondary btn-lg mb-2">Apply Now</a>
+                    <p class="mb-0"><i class="oi oi-filled me-1" data-icon="phone"/><a href="tel:+8809600000000" class="text-white"><span class="o_force_ltr">+880 9600 000000</span></a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Page banner for inner pages -->
+<template id="s_pf_page_banner" name="Feed Page Banner">
+    <section class="s_pf_page_banner oe_img_bg o_bg_img_center pt96 pb80" data-snippet="s_pf_page_banner" data-name="Feed Page Banner"
+             style="background-image: url('/theme_rt_poultry_feed/static/src/img/banner_mill.svg');">
+        <div class="o_we_bg_filter" style="background-image: linear-gradient(90deg, rgba(10, 32, 20, .85) 0%, rgba(10, 32, 20, .4) 100%);"/>
+        <div class="container">
+            <p class="pf_eyebrow">NutriFarm Feeds</p>
+            <h1 class="display-5">Page Title</h1>
+            <p class="lead mb-0">A short sentence that says what this page is about.</p>
+        </div>
+    </section>
+</template>
+
+<!-- Contact: office details beside a standard website form -->
+<template id="s_pf_contact" name="Feed Contact">
+    <section class="s_pf_contact pt80 pb80" data-snippet="s_pf_contact" data-name="Feed Contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="pf_office o_cc o_cc5 h-100">
+                        <img src="/theme_rt_poultry_feed/static/src/img/office.svg" class="img-fluid mb-4" alt="Head office"/>
+                        <h4>Head Office</h4>
+                        <ul class="list-unstyled pf_office_list">
+                            <li><i class="oi oi-filled" data-icon="location_on"/><span>House 12, Road 7, Sector 4, Uttara, Dhaka 1230</span></li>
+                            <li><i class="oi oi-filled" data-icon="phone"/><a href="tel:+8809600000000"><span class="o_force_ltr">+880 9600 000000</span></a></li>
+                            <li><i class="oi oi-filled" data-icon="mail"/><a href="mailto:info@nutrifarm.example.com">info@nutrifarm.example.com</a></li>
+                            <li><i class="oi oi-filled" data-icon="schedule"/><span>Saturday to Thursday, 9:00 to 18:00</span></li>
+                        </ul>
+                        <a href="https://maps.google.com/?q=Uttara+Dhaka" target="_blank" class="btn btn-secondary">Get Directions</a>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <h3>Send us a message</h3>
+                    <p>Questions about our feed, prices or dealerships? We answer within one working day.</p>
+                    <section class="s_website_form" data-vcss="001" data-snippet="s_website_form" data-name="Form">
+                        <div class="container-fluid p-0">
+                            <form action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-pre-fill="true" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you">
+                                <div class="s_website_form_rows row s_col_no_bgcolor">
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_dnone">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor">
+                                            <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px"><span class="s_website_form_label_content"/></label>
+                                            <div class="col-sm"><input type="hidden" class="form-control s_website_form_input" name="email_to" t-att-value="env.company.email or ''"/></div>
+                                        </div>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-lg-6 s_website_form_custom s_website_form_required" data-type="char">
+                                        <label class="s_website_form_label w-100" for="pf_contact_name"><span class="s_website_form_label_content">Your Name</span><span class="s_website_form_mark"> *</span></label>
+                                        <input class="form-control s_website_form_input" type="text" name="name" required="1" data-fill-with="name" id="pf_contact_name"/>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-lg-6 s_website_form_custom" data-type="tel">
+                                        <label class="s_website_form_label w-100" for="pf_contact_phone"><span class="s_website_form_label_content">Phone Number</span></label>
+                                        <input class="form-control s_website_form_input" type="tel" name="phone" data-fill-with="phone" id="pf_contact_phone"/>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-lg-6 s_website_form_model_required" data-type="email">
+                                        <label class="s_website_form_label w-100" for="pf_contact_email"><span class="s_website_form_label_content">Your Email</span><span class="s_website_form_mark"> *</span></label>
+                                        <input class="form-control s_website_form_input" type="email" name="email_from" required="" data-fill-with="email" id="pf_contact_email"/>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-lg-6 s_website_form_custom" data-type="many2one">
+                                        <label class="s_website_form_label w-100" for="pf_contact_division"><span class="s_website_form_label_content">Inquiry Division</span></label>
+                                        <select class="form-select s_website_form_input" name="Inquiry Division" id="pf_contact_division">
+                                            <option id="pf_contact_division0" value="Poultry Feed" selected="selected">Poultry Feed</option>
+                                            <option id="pf_contact_division1" value="Fish &amp; Shrimp Feed">Fish &amp; Shrimp Feed</option>
+                                            <option id="pf_contact_division2" value="Cattle Feed">Cattle Feed</option>
+                                            <option id="pf_contact_division3" value="Dealership">Dealership</option>
+                                            <option id="pf_contact_division4" value="General Inquiry">General Inquiry</option>
+                                        </select>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_model_required" data-type="char">
+                                        <label class="s_website_form_label w-100" for="pf_contact_subject"><span class="s_website_form_label_content">Subject</span><span class="s_website_form_mark"> *</span></label>
+                                        <input class="form-control s_website_form_input" type="text" name="subject" required="" id="pf_contact_subject"/>
+                                    </div>
+                                    <div data-name="Field" class="s_website_form_field mb-3 col-12 s_website_form_custom s_website_form_required" data-type="text">
+                                        <label class="s_website_form_label w-100" for="pf_contact_message"><span class="s_website_form_label_content">Your Message</span><span class="s_website_form_mark"> *</span></label>
+                                        <textarea class="form-control s_website_form_input" name="description" required="1" id="pf_contact_message" rows="4"/>
+                                    </div>
+                                    <div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label" data-name="Submit Button">
+                                        <div style="width: 200px;" class="s_website_form_label"/>
+                                        <span id="s_website_form_result"/>
+                                        <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send">Send Message</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+</odoo>

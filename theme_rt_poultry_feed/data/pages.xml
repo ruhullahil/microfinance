@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The menus are created by the post copy hook (see MENUS in
+         models/theme_rt_poultry_feed.py). -->
+    <record id="page_about_page" model="theme.website.page">
+        <field name="url">/about-us</field>
+        <field name="view_id" ref="page_about"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="page_feeds_page" model="theme.website.page">
+        <field name="url">/our-feeds</field>
+        <field name="view_id" ref="page_feeds"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="page_sustainability_page" model="theme.website.page">
+        <field name="url">/sustainability</field>
+        <field name="view_id" ref="page_sustainability"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="page_farmers_page" model="theme.website.page">
+        <field name="url">/farmers-first</field>
+        <field name="view_id" ref="page_farmers"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+</odoo>

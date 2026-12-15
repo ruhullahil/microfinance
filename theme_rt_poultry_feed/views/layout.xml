@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- Header button -->
+<template id="header_call_to_action" inherit_id="website.header_call_to_action" name="Poultry Feed Header Button">
+    <xpath expr="//a[hasclass('btn_cta')]" position="replace">
+        <a href="/contactus" class="oe_unremovable btn btn-primary btn_cta">Get in Touch</a>
+    </xpath>
+</template>
+
+<!-- Footer: logo, about and social, three link columns, copyright -->
+<template id="footer" inherit_id="website.footer_custom" name="Poultry Feed Footer">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure oe_structure_solo" t-ignore="true" t-if="not no_footer">
+            <section class="pf_footer s_text_block pt64 pb32" data-snippet="s_text_block" data-name="Footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 pb24 pe-lg-5">
+                            <img src="/theme_rt_poultry_feed/static/src/img/logo_white.svg" alt="NutriFarm Feeds" class="img-fluid mb-3" style="height: 3.25rem;"/>
+                            <p>Balanced poultry, fish and cattle feed, made in our own mills and trusted by farmers for over 25 years.</p>
+                            <div class="s_social_media text-start o_not_editable" data-snippet="s_social_media" data-name="Social Media" contenteditable="false">
+                                <h5 class="s_social_media_title d-none" contenteditable="true">Follow us</h5>
+                                <a href="/website/social/linkedin" class="s_social_media_linkedin" target="_blank" aria-label="LinkedIn"><i class="oi rounded-circle o_editable_media" data-icon="oi_linkedin"/></a>
+                                <a href="/website/social/facebook" class="s_social_media_facebook" target="_blank" aria-label="Facebook"><i class="oi rounded-circle o_editable_media" data-icon="oi_facebook"/></a>
+                                <a href="/website/social/youtube" class="s_social_media_youtube" target="_blank" aria-label="YouTube"><i class="oi rounded-circle o_editable_media" data-icon="oi_youtube"/></a>
+                                <a href="/website/social/instagram" class="s_social_media_instagram" target="_blank" aria-label="Instagram"><i class="oi rounded-circle o_editable_media" data-icon="oi_instagram"/></a>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-2 pb24">
+                            <h5>About Us</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/about-us">Who we are</a></li>
+                                <li><a href="/about-us#journey">Our journey</a></li>
+                                <li><a href="/about-us#leadership">Leadership</a></li>
+                                <li><a href="/about-us#certifications">Certifications</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-2 pb24">
+                            <h5>Our Impact</h5>
+                            <ul class="list-unstyled">
+                                <li><a href="/our-feeds">Our feeds</a></li>
+                                <li><a href="/sustainability">Sustainability</a></li>
+                                <li><a href="/farmers-first">Farmers first</a></li>
+                                <li><a href="/farmers-first#dealer">Become a dealer</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4 pb24">
+                            <h5>Contact</h5>
+                            <ul class="list-unstyled pf_footer_contact">
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="location_on"/>House 12, Road 7, Sector 4, Uttara, Dhaka 1230</li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="phone"/><a href="tel:+8809600000000"><span class="o_force_ltr">+880 9600 000000</span></a></li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="mail"/><a href="mailto:info@nutrifarm.example.com">info@nutrifarm.example.com</a></li>
+                                <li><i class="oi oi-filled oi-fw me-2" data-icon="description"/><a href="/contactus">Product brochure (PDF)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </xpath>
+</template>
+
+</odoo>
